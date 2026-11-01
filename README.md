@@ -1,6 +1,6 @@
 # LCD Wizard examples
 
-28 LVGL designs for ESP32 display boards, made in [LCD Wizard](https://lcdwizard.com). Each folder holds the design as `design.json`, a picture of every screen, and the artwork where it has any. Open one in the designer with **File > Open project file**, change it, and export a project that builds for the board: Arduino or PlatformIO, ESP-IDF, MicroPython, or ESPHome, depending on the design.
+29 LVGL designs for ESP32 display boards, made in [LCD Wizard](https://lcdwizard.com). Each folder holds the design as `design.json`, a picture of every screen, and the artwork where it has any. Open one in the designer with **File > Open project file**, change it, and export a project that builds for the board: Arduino or PlatformIO, ESP-IDF, MicroPython, or ESPHome, depending on the design.
 
 | | Example | Board | Builds with | Screens |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@
 | <img src="examples/voice-notes-p4-43/screens/01-notes.png" width="160" alt=""> | [**Voice Notes**](examples/voice-notes-p4-43)<br>A voice recorder on a 4.3-inch portrait touchscreen: tap the key, say something, and the note is saved with its date and time - to the SD card, or the board's own flash. One list holds every note, newest first, to play back, name or delete, and a line at the top says where the next one goes and how much room is left. | [Custom / breadboard wiring](https://lcdwizard.com/boards/waveshare-p4-wifi6-touch-lcd-43) | Arduino (C++) | 3 |
 | <img src="examples/bertie-the-wizard-ai-voice/screens/01-screen1.png" width="160" alt=""> | [**Bertie the Wizard: an AI voice assistant with a face**](examples/bertie-the-wizard-ai-voice)<br>Say "Hi ESP" or press Talk to me, ask a question, and Bertie listens, thinks and answers out loud, with his face following along. For the LCDWIKI ES3C35P. | [LCDWIKI 3.5" ESP32-S3 (ES3C35P)](https://lcdwizard.com/boards/lcdwiki-es3c35p) | Arduino (C++) | 2 |
 | <img src="examples/block-explorer-unofficial/screens/01-explorer.png" width="160" alt=""> | [**Block Explorer (unofficial)**](examples/block-explorer-unofficial)<br>Swords, ores and suppers from a free web service, their pictures fetched live, with music from a stream. No Pro part, no key, no code. | [LCDWIKI 3.5" ESP32-S3 (ES3C35P)](https://lcdwizard.com/boards/lcdwiki-es3c35p) | Arduino (C++) | 1 |
+| <img src="examples/obs-stream-deck-4-inch-lcdwiki-cbff33/screens/01-deck.png" width="160" alt=""> | [**OBS Stream Deck - 4 inch LCDWIKI**](examples/obs-stream-deck-4-inch-lcdwiki-cbff33)<br>the OBS StreamDeck redone for a larger screen 4 inch capacitive. | [Custom / breadboard wiring](https://lcdwizard.com/boards/lcdwiki-es3c40p) | Arduino (C++) | 2 |
 
 ## Using a design
 

@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "name": "Spectrum Showcase",
+  "created": "2026-09-11T00:00:00.000Z",
+  "target": "arduino",
+  "lvglVersion": "9",
+  "theme": {
+    "mode": "light",
+    "primary": "#2196F3",
+    "secondary": "#EF6C00",
+    "fontDefault": 14
+  },
+  "hardware": {
+    "board": "lcdwiki-es3c35p",
+    "mcu": "esp32s3",
+    "gfxLib": "arduino_gfx",
+    "psram": true,
+    "flashMB": 16,
+    "psramMB": 8,
+    "usbCdc": true,
+    "display": {
+      "driver": "st77922",
+      "interface": "qspi",
+      "width": 320,
+      "height": 480,
+      "rotation": 0,
+      "colorDepth": 16,
+      "invert": true,
+      "rgbOrder": "rgb",
+      "pins": {
+        "cs": 10,
+        "sck": 12,
+        "d0": 11,
+        "d1": 13,
+        "d2": 14,
+        "d3": 9,
+        "rst": -1
+      },
+      "opts": {
+        "freqMhz": 40,
+        "spiHost": "SPI2_HOST",
+        "initSeq": "lw_st77922_lcdwiki_init_operations"
+      },
+      "backlight": {
+        "pin": 41,
+        "active": 1,
+        "pwm": true,
+        "freq": 5000,
+        "defaultLevel": 100
+      }
+    },
+    "touch": {
+      "driver": "st77922_t",
+      "pins": {
+        "sda": 38,
+        "scl": 39,
+        "int": 47,
+        "rst": 48
+      },
+      "opts": {
+        "i2cAddr": "0x55",
+        "freqKhz": 400,
+        "sharedI2C": true
+      },
+      "swapXY": false,
+      "invertX": false,
+      "invertY": false
+    },
+    "extraSetup": [],
+    "inputs": [],
+    "buses": [
+      {
+        "id": "bus_es3c35p_i2c",
+        "board": "lcdwiki-es3c35p",
+        "kind": "i2c",
+        "name": "I2C (GPIO 38 / 39, P4 header)",
+        "pins": {
+          "sda": 38,
+          "scl": 39
+        },
+        "opts": {
+          "freqKhz": 400,
+          "pullups": false
+        }
+      }
+    ],
+    "peripherals": [
+      {
+        "id": "per_es3c35p_sd",
+        "board": "lcdwiki-es3c35p",
+        "type": "sdmmc4",
+        "name": "SDCard",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "clk": 5,
+          "cmd": 4,
+          "d0": 6,
+          "d1": 7,
+          "d2": 2,
+          "d3": 3
+        },
+        "config": {},
+        "pollMs": 5000,
+        "enabled": true
+      },
+      {
+        "id": "per_es3c35p_led",
+        "board": "lcdwiki-es3c35p",
+        "type": "neopixel",
+        "name": "RgbLed",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "data": 40
+        },
+        "config": {
+          "pixels": 1,
+          "order": "NEO_GRB",
+          "speed": "NEO_KHZ800",
+          "brightness": 64
+        },
+        "pollMs": 5000,
+        "enabled": true
+      }
+    ],
+    "ioExtenders": [],
+    "analogInputs": [
+      {
+        "id": "ain_es3c35p_batt",
+        "board": "lcdwiki-es3c35p",
+        "name": "Battery",
+        "pin": 8,
+        "atten": "ADC_11db",
+        "bits": 12,
+        "samples": 8,
+        "pollMs": 2000,
+        "rawMin": 0,
+        "rawMax": 4095,
+        "scaleMin": 0,
+        "scaleMax": 6.2,
+        "formula": "",
+        "unit": "V",
+        "decimals": 2,
+        "smoothing": 0.2
+      }
+    ],
+    "digitalIO": [
+      {
+        "id": "dio_es3c35p_boot",
+        "board": "lcdwiki-es3c35p",
+        "dir": "in",
+        "name": "BootButton",
+        "source": "gpio",
+        "pin": 0,
+        "extenderId": "",
+        "extPin": 0,
+        "pullup": true,
+        "activeLow": true,
+        "debounceMs": 25,
+        "initial": false
+      }
+    ],
+    "audio": {
+      "enabled": false,
+      "output": "es8311",
+      "pins": {
+        "mclk": 17,
+        "bclk": 18,
+        "lrclk": 21,
+        "din": 15,
+        "pa": 1
+      },
+      "paActiveLow": true,
+      "busId": "bus_es3c35p_i2c",
+      "addr": "0x18",
+      "codec": "mp3",
+      "volume": 60,
+      "bufferKb": 32,
+      "ownTask": true,
+      "input": {
+        "enabled": true,
+        "kind": "es8311",
+        "pins": {
+          "data": 16,
+          "bclk": -1,
+          "ws": -1
+        },
+        "gainDb": 36,
+        "channel": "left"
+      }
+    },
+    "partitions": "big_app"
+  },
+  "screens": [
+    {
+      "id": "scr_1",
+      "name": "Spectra",
+      "type": "screen",
+      "width": 320,
+      "height": 480,
+      "params": {},
+      "styles": {
+        "main:default": {
+          "bgColor": "#0B0F1C",
+          "bgOpa": 255
+        }
+      },
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_label_0",
+          "type": "label",
+          "name": "Label0",
+          "x": 16,
+          "y": 10,
+          "w": 288,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "MICROPHONE SPECTRUM"
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#6B7AA6",
+              "textFont": 14,
+              "textLetterSpace": 3
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_spectrum_1",
+          "type": "spectrum",
+          "name": "Spectrumanalyser1",
+          "x": 10,
+          "y": 36,
+          "w": 300,
+          "h": 104,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "bands": 12,
+            "bend": 0,
+            "facing": 0,
+            "hole": 35,
+            "direction": "out",
+            "order": "lowhigh",
+            "barWidth": 0,
+            "gap": 8,
+            "minLength": 3,
+            "alongRow": true,
+            "highColor": "#00E5FF",
+            "byHeight": "gradient",
+            "loudColor": "#FFEA00",
+            "track": false,
+            "segments": false,
+            "segLen": 4,
+            "segGap": 2,
+            "capBase": "square",
+            "capTip": "round",
+            "peaks": true,
+            "peakHold": 500,
+            "peakFall": 900,
+            "peakSize": 3,
+            "peakWidth": 100,
+            "peakCap": "round",
+            "lowHz": 60,
+            "highHz": 8000,
+            "spacing": "log",
+            "range": 54,
+            "gain": 0,
+            "attack": 0,
+            "decay": 300,
+            "fps": 20,
+            "listen": "input"
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#0B0F1C",
+              "bgOpa": 255,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "spec_bars:default": {
+              "lineColor": "#FF1744",
+              "lineOpa": 255
+            },
+            "spec_peaks:default": {
+              "lineColor": "#FFFFFF",
+              "lineOpa": 230
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_spectrum_2",
+          "type": "spectrum",
+          "name": "Spectrumanalyser2",
+          "x": 10,
+          "y": 150,
+          "w": 300,
+          "h": 156,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "bands": 24,
+            "bend": 180,
+            "facing": 0,
+            "hole": 30,
+            "direction": "out",
+            "order": "lowhigh",
+            "barWidth": 0,
+            "gap": 2,
+            "minLength": 3,
+            "alongRow": true,
+            "highColor": "#00E676",
+            "byHeight": "off",
+            "loudColor": "#F44336",
+            "track": false,
+            "segments": true,
+            "segLen": 4,
+            "segGap": 2,
+            "capBase": "square",
+            "capTip": "square",
+            "peaks": true,
+            "peakHold": 600,
+            "peakFall": 900,
+            "peakSize": 2,
+            "peakWidth": 100,
+            "peakCap": "square",
+            "lowHz": 60,
+            "highHz": 8000,
+            "spacing": "log",
+            "range": 54,
+            "gain": 0,
+            "attack": 0,
+            "decay": 300,
+            "fps": 20,
+            "listen": "input"
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#0B0F1C",
+              "bgOpa": 255,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "spec_bars:default": {
+              "lineColor": "#FF9100",
+              "lineOpa": 255
+            },
+            "spec_peaks:default": {
+              "lineColor": "#FFFFFF",
+              "lineOpa": 230
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_spectrum_3",
+          "type": "spectrum",
+          "name": "Spectrumanalyser3",
+          "x": 10,
+          "y": 314,
+          "w": 300,
+          "h": 56,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "bands": 32,
+            "bend": 0,
+            "facing": 0,
+            "hole": 35,
+            "direction": "both",
+            "order": "lowhigh",
+            "barWidth": 0,
+            "gap": 3,
+            "minLength": 2,
+            "alongRow": true,
+            "highColor": "#00E5FF",
+            "byHeight": "bar",
+            "loudColor": "#FF4081",
+            "track": false,
+            "segments": false,
+            "segLen": 4,
+            "segGap": 2,
+            "capBase": "round",
+            "capTip": "round",
+            "peaks": false,
+            "peakHold": 600,
+            "peakFall": 1500,
+            "peakSize": 2,
+            "peakWidth": 100,
+            "peakCap": "square",
+            "lowHz": 60,
+            "highHz": 8000,
+            "spacing": "log",
+            "range": 54,
+            "gain": 0,
+            "attack": 0,
+            "decay": 300,
+            "fps": 20,
+            "listen": "input"
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#0B0F1C",
+              "bgOpa": 255,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "spec_bars:default": {
+              "lineColor": "#7C4DFF",
+              "lineOpa": 255
+            },
+            "spec_peaks:default": {
+              "lineColor": "#FFFFFF",
+              "lineOpa": 230
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_spectrum_4",
+          "type": "spectrum",
+          "name": "Spectrumanalyser4",
+          "x": 105,
+          "y": 374,
+          "w": 110,
+          "h": 104,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "bands": 16,
+            "bend": 360,
+            "facing": 0,
+            "hole": 36,
+            "direction": "out",
+            "order": "lowhigh",
+            "barWidth": 0,
+            "gap": 2,
+            "minLength": 2,
+            "alongRow": true,
+            "highColor": "#FF1744",
+            "byHeight": "gradient",
+            "loudColor": "#FFFFFF",
+            "track": false,
+            "segments": false,
+            "segLen": 4,
+            "segGap": 2,
+            "capBase": "square",
+            "capTip": "round",
+            "peaks": false,
+            "peakHold": 600,
+            "peakFall": 1500,
+            "peakSize": 2,
+            "peakWidth": 100,
+            "peakCap": "square",
+            "lowHz": 60,
+            "highHz": 8000,
+            "spacing": "log",
+            "range": 54,
+            "gain": 0,
+            "attack": 0,
+            "decay": 300,
+            "fps": 20,
+            "listen": "input"
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#0B0F1C",
+              "bgOpa": 255,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "spec_bars:default": {
+              "lineColor": "#FFEA00",
+              "lineOpa": 255
+            },
+            "spec_peaks:default": {
+              "lineColor": "#FFFFFF",
+              "lineOpa": 230
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        }
+      ],
+      "bindings": []
+    }
+  ],
+  "assets": [],
+  "fs": {
+    "type": "spiffs",
+    "letter": "S",
+    "autoFormat": true
+  },
+  "variables": [],
+  "automations": [],
+  "exportOpts": {
+    "uiPrefix": "ui",
+    "includeSketch": true,
+    "includeConfig": true,
+    "includePlatformIO": true,
+    "includeLvConf": true,
+    "bufferLines": 40,
+    "doubleBuffer": true,
+    "useDMA": true,
+    "psramBuffer": false,
+    "esphome": {
+      "homeAssistant": false
+    }
+  },
+  "userCode": {
+    "hooks": false
+  },
+  "fonts": [],
+  "config": [],
+  "webSources": [],
+  "spectrumListen": true
+}

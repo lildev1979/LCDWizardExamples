@@ -25,6 +25,7 @@
       "height": 240,
       "rotation": 0,
       "colorDepth": 16,
+      "round": true,
       "invert": true,
       "rgbOrder": "bgr",
       "pins": {
@@ -191,7 +192,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd101",
+              "id": "bnd103",
               "source": "variable",
               "variableId": "v_link",
               "sourceNodeId": "",
@@ -282,7 +283,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd102",
+              "id": "bnd104",
               "source": "variable",
               "variableId": "v_coolant",
               "sourceNodeId": "",
@@ -370,7 +371,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd103",
+              "id": "bnd105",
               "source": "variable",
               "variableId": "v_coolant",
               "sourceNodeId": "",
@@ -512,6 +513,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

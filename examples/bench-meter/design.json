@@ -343,7 +343,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd51",
+              "id": "bnd53",
               "source": "variable",
               "variableId": "v_volts",
               "sourceNodeId": "",
@@ -498,7 +498,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd52",
+              "id": "bnd54",
               "source": "variable",
               "variableId": "v_amps",
               "sourceNodeId": "",
@@ -653,7 +653,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd53",
+              "id": "bnd55",
               "source": "variable",
               "variableId": "v_watts",
               "sourceNodeId": "",
@@ -808,7 +808,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd54",
+              "id": "bnd56",
               "source": "variable",
               "variableId": "v_limit_a",
               "sourceNodeId": "",
@@ -937,7 +937,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd55",
+              "id": "bnd57",
               "source": "variable",
               "variableId": "v_amps",
               "sourceNodeId": "",
@@ -990,7 +990,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd50",
+              "id": "bnd52",
               "source": "variable",
               "variableId": "v_tripped",
               "sourceNodeId": "",
@@ -1052,7 +1052,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev116",
+              "id": "ev117",
               "trigger": "CLICKED",
               "action": "change_screen",
               "params": {
@@ -1274,7 +1274,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd56",
+              "id": "bnd58",
               "source": "variable",
               "variableId": "v_limit_a",
               "sourceNodeId": "",
@@ -1406,7 +1406,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev117",
+              "id": "ev118",
               "trigger": "CLICKED",
               "action": "step_spinbox",
               "params": {
@@ -1466,7 +1466,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev118",
+              "id": "ev119",
               "trigger": "CLICKED",
               "action": "step_spinbox",
               "params": {
@@ -1562,7 +1562,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev119",
+              "id": "ev120",
               "trigger": "CLICKED",
               "action": "change_screen",
               "params": {
@@ -1724,6 +1724,10 @@
     "esphome": {
       "homeAssistant": true
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

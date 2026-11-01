@@ -303,7 +303,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd80",
+              "id": "bnd82",
               "source": "variable",
               "variableId": "v_target",
               "sourceNodeId": "",
@@ -380,7 +380,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd81",
+              "id": "bnd83",
               "source": "variable",
               "variableId": "v_moist",
               "sourceNodeId": "",
@@ -465,7 +465,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd82",
+              "id": "bnd84",
               "source": "variable",
               "variableId": "v_moist",
               "sourceNodeId": "",
@@ -514,7 +514,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd79",
+              "id": "bnd81",
               "source": "variable",
               "variableId": "v_pump",
               "sourceNodeId": "",
@@ -598,7 +598,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd83",
+              "id": "bnd85",
               "source": "variable",
               "variableId": "v_target",
               "sourceNodeId": "",
@@ -682,7 +682,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd84",
+              "id": "bnd86",
               "source": "variable",
               "variableId": "v_runs",
               "sourceNodeId": "",
@@ -744,7 +744,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev128",
+              "id": "ev129",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -805,7 +805,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev129",
+              "id": "ev130",
               "trigger": "CLICKED",
               "action": "change_screen",
               "params": {
@@ -1007,7 +1007,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd85",
+              "id": "bnd87",
               "source": "variable",
               "variableId": "v_moist",
               "sourceNodeId": "",
@@ -1087,7 +1087,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd86",
+              "id": "bnd88",
               "source": "variable",
               "variableId": "v_target",
               "sourceNodeId": "",
@@ -1171,7 +1171,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd87",
+              "id": "bnd89",
               "source": "variable",
               "variableId": "v_target",
               "sourceNodeId": "",
@@ -1259,7 +1259,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd88",
+              "id": "bnd90",
               "source": "variable",
               "variableId": "v_auto",
               "sourceNodeId": "",
@@ -1343,7 +1343,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd89",
+              "id": "bnd91",
               "source": "variable",
               "variableId": "v_lock",
               "sourceNodeId": "",
@@ -1401,7 +1401,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd90",
+              "id": "bnd92",
               "source": "variable",
               "variableId": "v_lock",
               "sourceNodeId": "",
@@ -1498,7 +1498,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev130",
+              "id": "ev131",
               "trigger": "CLICKED",
               "action": "change_screen",
               "params": {
@@ -1642,9 +1642,8 @@
       "trigger": {
         "kind": "timer",
         "params": {
-          "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 5000
+          "intervalMs": 5000,
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1671,8 +1670,7 @@
         "kind": "timer",
         "params": {
           "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 1000
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1713,6 +1711,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

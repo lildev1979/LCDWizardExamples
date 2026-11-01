@@ -1,0 +1,504 @@
+{
+  "version": 1,
+  "name": "Hello LCD",
+  "created": "2026-09-11T00:00:00.000Z",
+  "target": "espidf",
+  "lvglVersion": "9",
+  "theme": {
+    "mode": "light",
+    "primary": "#2196F3",
+    "secondary": "#EF6C00",
+    "fontDefault": 14
+  },
+  "hardware": {
+    "board": "cyd-2432s028r",
+    "mcu": "esp32",
+    "gfxLib": "tft_espi",
+    "psram": false,
+    "flashMB": 4,
+    "psramMB": 0,
+    "usbCdc": false,
+    "display": {
+      "driver": "ili9341",
+      "interface": "spi",
+      "width": 320,
+      "height": 240,
+      "rotation": 1,
+      "colorDepth": 16,
+      "invert": false,
+      "rgbOrder": "rgb",
+      "pins": {
+        "sck": 14,
+        "mosi": 13,
+        "miso": 12,
+        "cs": 15,
+        "dc": 2,
+        "rst": -1
+      },
+      "opts": {
+        "freqMhz": 40,
+        "spiHost": "HSPI",
+        "spiMode": "0",
+        "threeWire": false
+      },
+      "backlight": {
+        "pin": 21,
+        "active": 1,
+        "pwm": true,
+        "freq": 5000,
+        "defaultLevel": 100
+      }
+    },
+    "touch": {
+      "driver": "xpt2046",
+      "pins": {
+        "sck": 25,
+        "mosi": 32,
+        "miso": 39,
+        "cs": 33,
+        "irq": 36
+      },
+      "opts": {
+        "freqKhz": 2500,
+        "sharedSPI": false
+      },
+      "swapXY": true,
+      "invertX": false,
+      "invertY": false,
+      "calib": {
+        "xMin": 200,
+        "xMax": 3700,
+        "yMin": 240,
+        "yMax": 3800
+      }
+    },
+    "extraSetup": [],
+    "inputs": [],
+    "buses": [],
+    "peripherals": [],
+    "ioExtenders": [],
+    "analogInputs": [],
+    "digitalIO": [],
+    "partitions": "big_app"
+  },
+  "screens": [
+    {
+      "id": "scr_screen1",
+      "name": "Screen1",
+      "type": "screen",
+      "width": 240,
+      "height": 320,
+      "params": {
+        "temporary": false,
+        "noExport": false
+      },
+      "styles": {
+        "main:default": {
+          "bgColor": "#F5F8FC",
+          "bgGradColor": "#E4EBF5",
+          "bgGradDir": "LV_GRAD_DIR_VER",
+          "bgOpa": 255
+        }
+      },
+      "flags": {},
+      "events": [],
+      "bindings": [],
+      "children": [
+        {
+          "id": "lbl_title",
+          "type": "label",
+          "name": "Title",
+          "x": 10,
+          "y": 16,
+          "w": 220,
+          "h": 28,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_WRAP",
+            "text": "Hello, LCD!",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 24,
+              "textAlign": "LV_TEXT_ALIGN_CENTER",
+              "textColor": "#101828"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "lbl_hint",
+          "type": "label",
+          "name": "Hint",
+          "x": 10,
+          "y": 48,
+          "w": 220,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_WRAP",
+            "text": "Drag the dial, then tap the button.",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 12,
+              "textAlign": "LV_TEXT_ALIGN_CENTER",
+              "textColor": "#667085"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "pnl_card",
+          "type": "panel",
+          "name": "Card",
+          "x": 16,
+          "y": 72,
+          "w": 208,
+          "h": 174,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 255,
+              "radius": 20,
+              "borderWidth": 1,
+              "borderColor": "#DDE5EF",
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "arc_gauge",
+          "type": "arc",
+          "name": "Gauge",
+          "x": 56,
+          "y": 84,
+          "w": 128,
+          "h": 128,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "bgStart": 135,
+            "bgEnd": 45,
+            "start": 135,
+            "end": 45,
+            "mode": "LV_ARC_MODE_NORMAL",
+            "rotation": 0,
+            "changeRate": 720,
+            "knobOffset": 0,
+            "follower": "",
+            "followMode": "move",
+            "followOffset": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "borderWidth": 0,
+              "arcColor": "#E4EAF2",
+              "arcOpa": 255,
+              "arcWidth": 12,
+              "arcRounded": true,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "indicator:default": {
+              "arcColor": "#2F6FED",
+              "arcOpa": 255,
+              "arcWidth": 12,
+              "arcRounded": true
+            },
+            "knob:default": {
+              "bgOpa": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd35",
+              "source": "widget",
+              "variableId": "",
+              "sourceNodeId": "sld_dial",
+              "sourceProperty": "value",
+              "property": "value",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "lbl_readout",
+          "type": "label",
+          "name": "Readout",
+          "x": 60,
+          "y": 128,
+          "w": 120,
+          "h": 35,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_WRAP",
+            "text": "40 %",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 32,
+              "textAlign": "LV_TEXT_ALIGN_CENTER",
+              "textColor": "#101828",
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd36",
+              "source": "widget",
+              "variableId": "",
+              "sourceNodeId": "sld_dial",
+              "sourceProperty": "value",
+              "property": "text",
+              "direction": "read",
+              "format": "%d",
+              "prefix": "",
+              "postfix": " %",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "lbl_status",
+          "type": "label",
+          "name": "Status",
+          "x": 54,
+          "y": 214,
+          "w": 132,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_WRAP",
+            "text": "Ready",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 14,
+              "textAlign": "LV_TEXT_ALIGN_CENTER",
+              "textColor": "#1D4FC4",
+              "bgColor": "#E8F0FE",
+              "bgOpa": 255,
+              "radius": 99,
+              "padTop": 3,
+              "padBottom": 3,
+              "padLeft": 8,
+              "padRight": 8
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "sld_dial",
+          "type": "slider",
+          "name": "Dial",
+          "x": 30,
+          "y": 262,
+          "w": 180,
+          "h": 8,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "min": 0,
+            "max": 100,
+            "mode": "LV_SLIDER_MODE_NORMAL",
+            "value": 40,
+            "valueLeft": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#E4EAF2",
+              "bgOpa": 255,
+              "radius": 4
+            },
+            "indicator:default": {
+              "bgColor": "#2F6FED",
+              "bgOpa": 255,
+              "radius": 4
+            },
+            "knob:default": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 255,
+              "radius": 99,
+              "borderWidth": 3,
+              "borderColor": "#2F6FED",
+              "borderOpa": 255,
+              "padTop": 6,
+              "padBottom": 6,
+              "padLeft": 6,
+              "padRight": 6
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "btn_go",
+          "type": "button",
+          "name": "Go",
+          "x": 50,
+          "y": 282,
+          "w": 140,
+          "h": 32,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "text": "Press me",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#2F6FED",
+              "bgGradColor": "#1D4FC4",
+              "bgGradDir": "LV_GRAD_DIR_VER",
+              "bgOpa": 255,
+              "radius": 99,
+              "borderWidth": 0,
+              "textColor": "#FFFFFF",
+              "textFont": 14,
+              "padTop": 7,
+              "padBottom": 7
+            },
+            "main:pressed": {
+              "bgColor": "#1D4FC4"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev68",
+              "trigger": "CLICKED",
+              "action": "set_property",
+              "params": {
+                "target": "lbl_status",
+                "property": "text",
+                "value": "You pressed it!"
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "fs": {
+    "type": "spiffs",
+    "letter": "S",
+    "autoFormat": true
+  },
+  "variables": [],
+  "automations": [],
+  "exportOpts": {
+    "uiPrefix": "ui",
+    "includeSketch": true,
+    "includeConfig": true,
+    "includePlatformIO": true,
+    "includeLvConf": true,
+    "bufferLines": 40,
+    "doubleBuffer": true,
+    "useDMA": true,
+    "psramBuffer": false,
+    "esphome": {
+      "homeAssistant": false
+    }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
+  },
+  "fonts": [],
+  "config": [],
+  "webSources": []
+}

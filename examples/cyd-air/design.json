@@ -395,7 +395,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd42",
+              "id": "bnd44",
               "source": "variable",
               "variableId": "v_co2",
               "sourceNodeId": "",
@@ -495,7 +495,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd43",
+              "id": "bnd45",
               "source": "variable",
               "variableId": "v_co2",
               "sourceNodeId": "",
@@ -719,7 +719,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd44",
+              "id": "bnd46",
               "source": "variable",
               "variableId": "v_temp",
               "sourceNodeId": "",
@@ -838,7 +838,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd45",
+              "id": "bnd47",
               "source": "variable",
               "variableId": "v_hum",
               "sourceNodeId": "",
@@ -957,7 +957,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd46",
+              "id": "bnd48",
               "source": "variable",
               "variableId": "v_lux",
               "sourceNodeId": "",
@@ -1181,7 +1181,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd47",
+              "id": "bnd49",
               "source": "variable",
               "variableId": "v_co2",
               "sourceNodeId": "",
@@ -1385,6 +1385,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

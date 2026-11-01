@@ -12,13 +12,13 @@ Built for the M5Stack Core2, which is the right size to sit next to a grinder. E
 
 ## Hardware and build
 
-- **Board:** [M5Stack Core2](https://lcdwizard.com/boards/m5stack-core2)
+- **Board:** [M5Stack Core2 (v1.0, AXP192)](https://lcdwizard.com/boards/m5stack-core2)
 - **MCU:** ESP32 (WROOM / WROVER)
 - **Display:** ILI9342 / ILI9342C 320 x 240, FT6236 / FT6336U touch
-- **Graphics library:** LovyanGFX
+- **Graphics library:** lvgl_micropython's own drivers
 - **LVGL:** 9
 - **Exports to:** MicroPython
-- **Libraries:** lvgl, LovyanGFX
+- **Peripherals:** AXP192 (power and battery)
 - **Screens:** 1
 
 ## Open it

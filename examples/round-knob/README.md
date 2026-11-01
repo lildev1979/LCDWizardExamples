@@ -17,10 +17,9 @@ Mute is a separate variable rather than level zero, so unmuting returns to where
 - **Board:** [ESP32-S3 + GC9A01 1.28" round](https://lcdwizard.com/boards/s3-gc9a01-round)
 - **MCU:** ESP32-S3
 - **Display:** GC9A01 / GC9A01A 240 x 240, CST816S touch
-- **Graphics library:** GFX Library for Arduino
+- **Graphics library:** lvgl_micropython's own drivers
 - **LVGL:** 9
 - **Exports to:** MicroPython
-- **Libraries:** lvgl, GFX Library for Arduino
 - **Screens:** 1
 
 ## Open it

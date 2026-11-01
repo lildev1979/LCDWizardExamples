@@ -303,7 +303,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd58",
+              "id": "bnd60",
               "source": "variable",
               "variableId": "v_set",
               "sourceNodeId": "",
@@ -388,7 +388,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd59",
+              "id": "bnd61",
               "source": "variable",
               "variableId": "v_set",
               "sourceNodeId": "",
@@ -473,7 +473,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd57",
+              "id": "bnd59",
               "source": "variable",
               "variableId": "v_heat",
               "sourceNodeId": "",
@@ -557,7 +557,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd60",
+              "id": "bnd62",
               "source": "variable",
               "variableId": "v_temp",
               "sourceNodeId": "",
@@ -641,7 +641,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd61",
+              "id": "bnd63",
               "source": "variable",
               "variableId": "v_hum",
               "sourceNodeId": "",
@@ -703,7 +703,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev120",
+              "id": "ev121",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -764,7 +764,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev121",
+              "id": "ev122",
               "trigger": "CLICKED",
               "action": "change_screen",
               "params": {
@@ -966,7 +966,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd62",
+              "id": "bnd64",
               "source": "variable",
               "variableId": "v_boost",
               "sourceNodeId": "",
@@ -1051,7 +1051,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd63",
+              "id": "bnd65",
               "source": "variable",
               "variableId": "v_boost",
               "sourceNodeId": "",
@@ -1289,7 +1289,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev122",
+              "id": "ev123",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1350,7 +1350,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev123",
+              "id": "ev124",
               "trigger": "CLICKED",
               "action": "change_screen",
               "params": {
@@ -1505,9 +1505,8 @@
       "trigger": {
         "kind": "timer",
         "params": {
-          "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 60000
+          "intervalMs": 60000,
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1540,6 +1539,10 @@
     "esphome": {
       "homeAssistant": true
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

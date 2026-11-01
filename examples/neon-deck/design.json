@@ -1125,6 +1125,10 @@
             "cardFolder": "",
             "cardEnds": "next",
             "cardGenre": "On the card",
+            "cardTypes": "mp3",
+            "cardControls": false,
+            "cardShuffle": false,
+            "cardRepeat": true,
             "playlistFrom": "none",
             "playlistUrl": "",
             "playlistList": "",
@@ -1894,6 +1898,10 @@
       "autoSave": true
     }
   ],
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
+  },
   "fonts": [],
   "webSources": []
 }

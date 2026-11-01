@@ -17,11 +17,10 @@ Exports as ESPHome, so there is no compiler to install - one command flashes it.
 - **Board:** [ESP32 + ILI9341 2.8" SPI](https://lcdwizard.com/boards/esp32-ili9341-spi)
 - **MCU:** ESP32 (WROOM / WROVER)
 - **Display:** ILI9341 240 x 320, XPT2046 touch
-- **Graphics library:** TFT_eSPI
+- **Graphics library:** ESPHome's own display drivers
 - **LVGL:** 9
 - **Exports to:** ESPHome
 - **Peripherals:** INA219 (current)
-- **Libraries:** lvgl, TFT_eSPI, Adafruit INA219
 - **Screens:** 2
 
 ## Open it

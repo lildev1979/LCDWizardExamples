@@ -1,0 +1,4364 @@
+{
+  "version": 1,
+  "name": "Voice Notes",
+  "created": "2026-09-11T00:00:00.000Z",
+  "target": "arduino",
+  "lvglVersion": "9",
+  "theme": {
+    "mode": "light",
+    "primary": "#2196F3",
+    "secondary": "#EF6C00",
+    "fontDefault": 14
+  },
+  "hardware": {
+    "board": "waveshare-p4-wifi6-touch-lcd-43",
+    "mcu": "esp32p4",
+    "gfxLib": "arduino_gfx",
+    "psram": true,
+    "flashMB": 32,
+    "psramMB": 32,
+    "usbCdc": false,
+    "display": {
+      "driver": "st7701_dsi",
+      "interface": "dsi",
+      "width": 480,
+      "height": 800,
+      "rotation": 0,
+      "colorDepth": 16,
+      "invert": false,
+      "rgbOrder": "rgb",
+      "cornerRadius": 0,
+      "colOffset": 0,
+      "rowOffset": 0,
+      "pins": {
+        "rst": 27
+      },
+      "opts": {
+        "initSeq": "st7701_waveshare_43_init",
+        "lanes": "2",
+        "laneMbps": 500,
+        "pclkMhz": 30,
+        "hsyncFrontPorch": 42,
+        "hsyncPulseWidth": 12,
+        "hsyncBackPorch": 42,
+        "vsyncFrontPorch": 60,
+        "vsyncPulseWidth": 8,
+        "vsyncBackPorch": 2
+      },
+      "backlight": {
+        "pin": 26,
+        "active": 0,
+        "pwm": true,
+        "freq": 5000,
+        "defaultLevel": 100
+      }
+    },
+    "touch": {
+      "driver": "gt911",
+      "pins": {
+        "sda": 7,
+        "scl": 8,
+        "int": -1,
+        "rst": -1
+      },
+      "opts": {
+        "i2cAddr": "0x5D",
+        "freqKhz": 400,
+        "sharedI2C": true
+      },
+      "swapXY": false,
+      "invertX": false,
+      "invertY": false
+    },
+    "extraSetup": [],
+    "inputs": [],
+    "buses": [
+      {
+        "id": "bus_waveshare_p4_wifi6_touch_lcd_43_i2c",
+        "board": "waveshare-p4-wifi6-touch-lcd-43",
+        "kind": "i2c",
+        "name": "I2C (GPIO 7 / 8)",
+        "pins": {
+          "sda": 7,
+          "scl": 8
+        },
+        "opts": {
+          "freqKhz": 400,
+          "pullups": false
+        }
+      }
+    ],
+    "peripherals": [
+      {
+        "id": "per_waveshare_p4_wifi6_touch_lcd_43_sd",
+        "board": "waveshare-p4-wifi6-touch-lcd-43",
+        "type": "sdmmc4",
+        "name": "SDCard",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "clk": 43,
+          "cmd": 44,
+          "d0": 39,
+          "d1": 40,
+          "d2": 41,
+          "d3": 42
+        },
+        "config": {},
+        "pollMs": 5000,
+        "enabled": true
+      },
+      {
+        "id": "per_waveshare_p4_wifi6_touch_lcd_43_wifi",
+        "board": "waveshare-p4-wifi6-touch-lcd-43",
+        "type": "wifi_hosted",
+        "name": "WiFiCoprocessor",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "clk": 18,
+          "cmd": 19,
+          "d0": 14,
+          "d1": 15,
+          "d2": 16,
+          "d3": 17,
+          "rst": 54
+        },
+        "config": {},
+        "pollMs": 1000,
+        "enabled": true,
+        "note": "The ESP32-C6 beside the P4 is this board's Wi-Fi, on the ESP32 core's own SDIO lines for the P4, which Waveshare's own Arduino Wi-Fi example relies on. It must run ESP-Hosted of the core's release (the README says how to tell). Waveshare's ESP-IDF examples are written for ESP-Hosted 1.4, so a C6 as it leaves the factory may be of that older line and need updating, through the 4-pin pads the board has for flashing it."
+      }
+    ],
+    "ioExtenders": [],
+    "analogInputs": [
+      {
+        "id": "ain_waveshare_p4_wifi6_touch_lcd_43_batt",
+        "board": "waveshare-p4-wifi6-touch-lcd-43",
+        "name": "Battery",
+        "pin": 20,
+        "atten": "ADC_11db",
+        "bits": 12,
+        "samples": 8,
+        "pollMs": 2000,
+        "rawMin": 0,
+        "rawMax": 4095,
+        "scaleMin": 0,
+        "scaleMax": 9.9,
+        "formula": "",
+        "unit": "V",
+        "decimals": 2,
+        "smoothing": 0.2
+      }
+    ],
+    "digitalIO": [
+      {
+        "id": "dio_waveshare_p4_wifi6_touch_lcd_43_boot",
+        "source": "gpio",
+        "pin": 35,
+        "extenderId": "",
+        "extPin": 0,
+        "board": "waveshare-p4-wifi6-touch-lcd-43",
+        "dir": "in",
+        "name": "BOOTButton",
+        "pullup": true,
+        "activeLow": true,
+        "debounceMs": 25,
+        "initial": false
+      }
+    ],
+    "p4rev": "v3",
+    "audio": {
+      "enabled": true,
+      "output": "es8311",
+      "pins": {
+        "mclk": 13,
+        "bclk": 12,
+        "lrclk": 10,
+        "din": 9,
+        "pa": 53
+      },
+      "busId": "bus_waveshare_p4_wifi6_touch_lcd_43_i2c",
+      "addr": "0x18",
+      "codec": "mp3",
+      "volume": 60,
+      "bufferKb": 32,
+      "ownTask": true,
+      "input": {
+        "enabled": true,
+        "kind": "es7210",
+        "pins": {
+          "data": 11,
+          "bclk": -1,
+          "ws": -1
+        },
+        "gainDb": 30,
+        "channel": "both",
+        "addr": "0x40"
+      },
+      "paActiveLow": false
+    },
+    "partitions": "big_app"
+  },
+  "screens": [
+    {
+      "id": "scr_1",
+      "name": "Notes",
+      "type": "screen",
+      "width": 480,
+      "height": 800,
+      "params": {},
+      "styles": {
+        "main:default": {
+          "bgColor": "#0A0E14",
+          "bgGradColor": "#121A24",
+          "bgGradDir": "LV_GRAD_DIR_VER"
+        }
+      },
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_label_0",
+          "type": "label",
+          "name": "Title",
+          "x": 28,
+          "y": 22,
+          "w": 300,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Voice Notes",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 32,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_1",
+          "type": "label",
+          "name": "Day",
+          "x": 28,
+          "y": 66,
+          "w": 300,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Sunday",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd1",
+              "source": "variable",
+              "variableId": "var_day",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_label_2",
+          "type": "label",
+          "name": "Date",
+          "x": 28,
+          "y": 88,
+          "w": 300,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "25 October 2026",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd2",
+              "source": "variable",
+              "variableId": "var_date",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_label_3",
+          "type": "label",
+          "name": "Clock",
+          "x": 332,
+          "y": 66,
+          "w": 120,
+          "h": 44,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "14:32",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 36,
+              "textColor": "#00E5C8",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd3",
+              "source": "variable",
+              "variableId": "var_time",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_wifiportal_4",
+          "type": "wifiportal",
+          "name": "WiFi",
+          "x": 416,
+          "y": 24,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "apSsid": "VoiceNotes",
+            "apPassword": "",
+            "when": "needed",
+            "title": "Voice Notes",
+            "brand": false,
+            "brandLogo": "",
+            "brandLogoH": 64,
+            "brandBg": "#F6F8F7",
+            "brandInk": "#0D1513",
+            "brandAccent": "#0A7D4F",
+            "brandCss": "portal.css",
+            "autoConnect": true,
+            "timeout": 20,
+            "size": 36,
+            "offColor": "#8A8F98",
+            "waitColor": "#2979FF",
+            "flashMs": 500,
+            "phoneColor": "#2979FF",
+            "joinColor": "#FFAA00",
+            "joinedColor": "#00C853",
+            "troubleColor": "#E53935"
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev1",
+              "trigger": "CLICKED",
+              "action": "wifi_setup",
+              "params": {
+                "mode": "open"
+              }
+            },
+            {
+              "id": "ev2",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_wifi",
+                "fadeMode": "LV_SCR_LOAD_ANIM_MOVE_LEFT",
+                "speed": 250,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": []
+        },
+        {
+          "id": "w_icon_5",
+          "type": "icon",
+          "name": "Cog",
+          "x": 368,
+          "y": 24,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "icon": "settings",
+            "size": 36
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#7E8FA3",
+              "imgRecolor": "#7E8FA3",
+              "imgRecolorOpa": 255
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev3",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_settings",
+                "fadeMode": "LV_SCR_LOAD_ANIM_MOVE_LEFT",
+                "speed": 250,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": []
+        },
+        {
+          "id": "w_icon_6",
+          "type": "icon",
+          "name": "OnCardIcon",
+          "x": 28,
+          "y": 120,
+          "w": 22,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "icon": "sd-card",
+            "size": 22
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#00E5C8",
+              "imgRecolor": "#00E5C8",
+              "imgRecolorOpa": 255
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd4",
+              "source": "variable",
+              "variableId": "var_tocard",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ]
+        },
+        {
+          "id": "w_icon_7",
+          "type": "icon",
+          "name": "OnFlashIcon",
+          "x": 28,
+          "y": 120,
+          "w": 22,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "icon": "chip",
+            "size": 22
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#FFC94D",
+              "imgRecolor": "#FFC94D",
+              "imgRecolorOpa": 255
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd5",
+              "source": "variable",
+              "variableId": "var_tocard",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_8",
+          "type": "label",
+          "name": "RoomLeft",
+          "x": 58,
+          "y": 122,
+          "w": 260,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "SD 14.2 GB free",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 14,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd6",
+              "source": "variable",
+              "variableId": "var_free",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_arc_9",
+          "type": "arc",
+          "name": "Mic1Idle",
+          "x": 110,
+          "y": 150,
+          "w": 260,
+          "h": 260,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "value": 62,
+            "bgStart": 100,
+            "bgEnd": 260,
+            "start": 100,
+            "end": 100,
+            "mode": "LV_ARC_MODE_NORMAL",
+            "rotation": 0,
+            "changeRate": 720,
+            "knobOffset": 0,
+            "follower": "",
+            "followMode": "move",
+            "followOffset": 0
+          },
+          "styles": {
+            "main:default": {
+              "arcColor": "#1C2836",
+              "arcWidth": 12,
+              "arcRounded": true,
+              "bgOpa": 0
+            },
+            "indicator:default": {
+              "arcColor": "#00E5C8",
+              "arcWidth": 12,
+              "arcRounded": true
+            },
+            "knob:default": {
+              "bgOpa": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd8",
+              "source": "audio",
+              "audioRef": "mic_level_1",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bnd7",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            }
+          ]
+        },
+        {
+          "id": "w_arc_10",
+          "type": "arc",
+          "name": "Mic2Idle",
+          "x": 110,
+          "y": 150,
+          "w": 260,
+          "h": 260,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "value": 48,
+            "bgStart": 280,
+            "bgEnd": 80,
+            "start": 80,
+            "end": 80,
+            "mode": "LV_ARC_MODE_REVERSE",
+            "rotation": 0,
+            "changeRate": 720,
+            "knobOffset": 0,
+            "follower": "",
+            "followMode": "move",
+            "followOffset": 0
+          },
+          "styles": {
+            "main:default": {
+              "arcColor": "#1C2836",
+              "arcWidth": 12,
+              "arcRounded": true,
+              "bgOpa": 0
+            },
+            "indicator:default": {
+              "arcColor": "#00E5C8",
+              "arcWidth": 12,
+              "arcRounded": true
+            },
+            "knob:default": {
+              "bgOpa": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd10",
+              "source": "audio",
+              "audioRef": "mic_level_2",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bnd9",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            }
+          ]
+        },
+        {
+          "id": "w_arc_11",
+          "type": "arc",
+          "name": "Mic1Live",
+          "x": 110,
+          "y": 150,
+          "w": 260,
+          "h": 260,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "value": 62,
+            "bgStart": 100,
+            "bgEnd": 260,
+            "start": 100,
+            "end": 100,
+            "mode": "LV_ARC_MODE_NORMAL",
+            "rotation": 0,
+            "changeRate": 720,
+            "knobOffset": 0,
+            "follower": "",
+            "followMode": "move",
+            "followOffset": 0
+          },
+          "styles": {
+            "main:default": {
+              "arcColor": "#1C2836",
+              "arcWidth": 12,
+              "arcRounded": true,
+              "bgOpa": 0
+            },
+            "indicator:default": {
+              "arcColor": "#FF3B5C",
+              "arcWidth": 12,
+              "arcRounded": true
+            },
+            "knob:default": {
+              "bgOpa": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd12",
+              "source": "audio",
+              "audioRef": "mic_level_1",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bnd11",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_arc_12",
+          "type": "arc",
+          "name": "Mic2Live",
+          "x": 110,
+          "y": 150,
+          "w": 260,
+          "h": 260,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "value": 48,
+            "bgStart": 280,
+            "bgEnd": 80,
+            "start": 80,
+            "end": 80,
+            "mode": "LV_ARC_MODE_REVERSE",
+            "rotation": 0,
+            "changeRate": 720,
+            "knobOffset": 0,
+            "follower": "",
+            "followMode": "move",
+            "followOffset": 0
+          },
+          "styles": {
+            "main:default": {
+              "arcColor": "#1C2836",
+              "arcWidth": 12,
+              "arcRounded": true,
+              "bgOpa": 0
+            },
+            "indicator:default": {
+              "arcColor": "#FF3B5C",
+              "arcWidth": 12,
+              "arcRounded": true
+            },
+            "knob:default": {
+              "bgOpa": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd14",
+              "source": "audio",
+              "audioRef": "mic_level_2",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bnd13",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_13",
+          "type": "button",
+          "name": "KeyRec",
+          "x": 152,
+          "y": 192,
+          "w": 176,
+          "h": 176,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#1C2836",
+              "radius": 2000,
+              "shadowColor": "#2A3A4C",
+              "shadowOpa": 140,
+              "shadowWidth": 48,
+              "shadowSpread": 2,
+              "borderWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#2A3A4C"
+            },
+            "main:disabled": {
+              "bgColor": "#121A24",
+              "shadowOpa": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev4",
+              "trigger": "CLICKED",
+              "action": "mic_record",
+              "params": {
+                "mode": "toggle",
+                "name": "stamped",
+                "file": "/recording.wav",
+                "folder": "/notes",
+                "store": "variable",
+                "storeVar": "var_sd",
+                "maxSeconds": 300
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "id": "bnd15",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            },
+            {
+              "id": "bnd16",
+              "source": "variable",
+              "variableId": "var_wait",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "disabled",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "w_button_14",
+          "type": "button",
+          "name": "KeyStop",
+          "x": 152,
+          "y": 192,
+          "w": 176,
+          "h": 176,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#FF3B5C",
+              "radius": 2000,
+              "shadowColor": "#FF6B84",
+              "shadowOpa": 140,
+              "shadowWidth": 48,
+              "shadowSpread": 2,
+              "borderWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FF6B84"
+            },
+            "main:disabled": {
+              "bgColor": "#121A24",
+              "shadowOpa": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev5",
+              "trigger": "CLICKED",
+              "action": "mic_record",
+              "params": {
+                "mode": "toggle",
+                "name": "stamped",
+                "file": "/recording.wav",
+                "folder": "/notes",
+                "store": "variable",
+                "storeVar": "var_sd",
+                "maxSeconds": 300
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "id": "bnd17",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "children": [],
+          "hidden": true
+        },
+        {
+          "id": "w_icon_15",
+          "type": "icon",
+          "name": "MarkMic",
+          "x": 204,
+          "y": 244,
+          "w": 72,
+          "h": 72,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "icon": "microphone",
+            "size": 72
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#00E5C8",
+              "imgRecolor": "#00E5C8",
+              "imgRecolorOpa": 255
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd18",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            }
+          ]
+        },
+        {
+          "id": "w_panel_16",
+          "type": "panel",
+          "name": "MarkStop",
+          "x": 214,
+          "y": 254,
+          "w": 52,
+          "h": 52,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#FFFFFF",
+              "radius": 10,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd19",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "children": [],
+          "hidden": true
+        },
+        {
+          "id": "w_panel_17",
+          "type": "panel",
+          "name": "CapBox",
+          "x": 28,
+          "y": 414,
+          "w": 424,
+          "h": 28,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd20",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            }
+          ],
+          "children": [
+            {
+              "id": "w_panel_18",
+              "type": "panel",
+              "name": "NoCard",
+              "x": 0,
+              "y": 0,
+              "w": 424,
+              "h": 28,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "params": {},
+              "styles": {
+                "main:default": {
+                  "bgColor": "#FFC94D",
+                  "radius": 14,
+                  "borderWidth": 0,
+                  "padTop": 0,
+                  "padBottom": 0,
+                  "padLeft": 0,
+                  "padRight": 0
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bnd21",
+                  "source": "variable",
+                  "variableId": "var_card",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x != 0"
+                }
+              ],
+              "children": [],
+              "hidden": true
+            },
+            {
+              "id": "w_label_19",
+              "type": "label",
+              "name": "NoCardSays",
+              "x": 0,
+              "y": 4,
+              "w": 424,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "params": {
+                "text": "No SD card - notes go to the flash",
+                "longMode": "LV_LABEL_LONG_DOT"
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": 16,
+                  "textColor": "#0A0E14",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bnd22",
+                  "source": "variable",
+                  "variableId": "var_card",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x != 0"
+                }
+              ],
+              "hidden": true
+            },
+            {
+              "id": "w_label_20",
+              "type": "label",
+              "name": "CapIdle",
+              "x": 0,
+              "y": 6,
+              "w": 424,
+              "h": 22,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "params": {
+                "text": "Tap to record a note",
+                "longMode": "LV_LABEL_LONG_DOT"
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": 18,
+                  "textColor": "#7E8FA3",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bnd23",
+                  "source": "variable",
+                  "variableId": "var_card",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x == 0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w_label_21",
+          "type": "label",
+          "name": "CapLive",
+          "x": 28,
+          "y": 420,
+          "w": 424,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Recording  0 s",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 18,
+              "textColor": "#FF3B5C",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd24",
+              "source": "variable",
+              "variableId": "var_secs",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "%d",
+              "prefix": "Recording  ",
+              "postfix": " s",
+              "formula": ""
+            },
+            {
+              "id": "bnd25",
+              "source": "variable",
+              "variableId": "var_rec",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_spectrum_22",
+          "type": "spectrum",
+          "name": "MicBars",
+          "x": 28,
+          "y": 460,
+          "w": 207,
+          "h": 56,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "bands": 20,
+            "bend": 0,
+            "facing": 0,
+            "hole": 35,
+            "direction": "out",
+            "order": "lowhigh",
+            "barWidth": 0,
+            "gap": 3,
+            "minLength": 4,
+            "alongRow": true,
+            "highColor": "#FF3B5C",
+            "byHeight": "off",
+            "loudColor": "#F44336",
+            "track": false,
+            "segments": false,
+            "segLen": 4,
+            "segGap": 2,
+            "capBase": "square",
+            "capTip": "round",
+            "peaks": true,
+            "peakHold": 500,
+            "peakFall": 900,
+            "peakSize": 2,
+            "peakWidth": 100,
+            "peakCap": "square",
+            "lowHz": 60,
+            "highHz": 8000,
+            "spacing": "log",
+            "range": 60,
+            "gain": 0,
+            "attack": 0,
+            "decay": 400,
+            "fps": 25,
+            "listen": "input"
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "bgOpa": 255,
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 8,
+              "padBottom": 8,
+              "padLeft": 12,
+              "padRight": 12
+            },
+            "indicator:default": {
+              "bgColor": "#00E5C8"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_spectrum_23",
+          "type": "spectrum",
+          "name": "PlayBars",
+          "x": 245,
+          "y": 460,
+          "w": 207,
+          "h": 56,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "bands": 20,
+            "bend": 0,
+            "facing": 0,
+            "hole": 35,
+            "direction": "out",
+            "order": "lowhigh",
+            "barWidth": 0,
+            "gap": 3,
+            "minLength": 4,
+            "alongRow": true,
+            "highColor": "#FFD54F",
+            "byHeight": "off",
+            "loudColor": "#F44336",
+            "track": false,
+            "segments": false,
+            "segLen": 4,
+            "segGap": 2,
+            "capBase": "square",
+            "capTip": "round",
+            "peaks": true,
+            "peakHold": 500,
+            "peakFall": 900,
+            "peakSize": 2,
+            "peakWidth": 100,
+            "peakCap": "square",
+            "lowHz": 60,
+            "highHz": 8000,
+            "spacing": "log",
+            "range": 60,
+            "gain": 0,
+            "attack": 0,
+            "decay": 400,
+            "fps": 25,
+            "listen": "output"
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "bgOpa": 255,
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 8,
+              "padBottom": 8,
+              "padLeft": 12,
+              "padRight": 12
+            },
+            "indicator:default": {
+              "bgColor": "#7C4DFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_24",
+          "type": "label",
+          "name": "MicBarsCap",
+          "x": 40,
+          "y": 444,
+          "w": 60,
+          "h": 14,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "MIC",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 10,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_25",
+          "type": "label",
+          "name": "PlayBarsCap",
+          "x": 257,
+          "y": 444,
+          "w": 80,
+          "h": 14,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "PLAYBACK",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 10,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_26",
+          "type": "label",
+          "name": "Saved",
+          "x": 28,
+          "y": 530,
+          "w": 200,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Saved notes",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd26",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            }
+          ]
+        },
+        {
+          "id": "w_itemtext_27",
+          "type": "itemtext",
+          "name": "Count",
+          "x": 292,
+          "y": 530,
+          "w": 160,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "list": "var_notes",
+            "field": "@count",
+            "before": "",
+            "after": " notes",
+            "decimals": 1,
+            "empty": "none yet",
+            "longMode": "LV_LABEL_LONG_CLIP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd27",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 1"
+            }
+          ]
+        },
+        {
+          "id": "w_icon_28",
+          "type": "icon",
+          "name": "PlayMark",
+          "x": 28,
+          "y": 532,
+          "w": 20,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "icon": "play",
+            "size": 20
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#00E5C8",
+              "imgRecolor": "#00E5C8",
+              "imgRecolorOpa": 255
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd28",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_itemtext_29",
+          "type": "itemtext",
+          "name": "NowName",
+          "x": 56,
+          "y": 530,
+          "w": 246,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "list": "var_notes",
+            "field": "f_name",
+            "before": "",
+            "after": "",
+            "decimals": 1,
+            "empty": "",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd29",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_30",
+          "type": "label",
+          "name": "PlayedMin",
+          "x": 306,
+          "y": 530,
+          "w": 36,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "0",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#00E5C8",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd30",
+              "source": "variable",
+              "variableId": "var_elapsed",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "%d",
+              "prefix": "",
+              "postfix": "",
+              "formula": "floor(x / 60)"
+            },
+            {
+              "id": "bnd31",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_31",
+          "type": "label",
+          "name": "PlayedColon",
+          "x": 342,
+          "y": 530,
+          "w": 8,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": ":",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#00E5C8"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd32",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_32",
+          "type": "label",
+          "name": "PlayedSec",
+          "x": 350,
+          "y": 530,
+          "w": 24,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "0",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#00E5C8",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd33",
+              "source": "variable",
+              "variableId": "var_elapsed",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "%02d",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x % 60"
+            },
+            {
+              "id": "bnd34",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_33",
+          "type": "label",
+          "name": "PlayedOf",
+          "x": 376,
+          "y": 530,
+          "w": 14,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "/",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd35",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_34",
+          "type": "label",
+          "name": "LenMin",
+          "x": 390,
+          "y": 530,
+          "w": 30,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "0",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd36",
+              "source": "variable",
+              "variableId": "var_len",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "%d",
+              "prefix": "",
+              "postfix": "",
+              "formula": "floor(x / 60)"
+            },
+            {
+              "id": "bnd37",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_35",
+          "type": "label",
+          "name": "LenColon",
+          "x": 420,
+          "y": 530,
+          "w": 8,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": ":",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd38",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_label_36",
+          "type": "label",
+          "name": "LenSec",
+          "x": 428,
+          "y": 530,
+          "w": 24,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "0",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#7E8FA3",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd39",
+              "source": "variable",
+              "variableId": "var_len",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "%02d",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x % 60"
+            },
+            {
+              "id": "bnd40",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_bar_37",
+          "type": "bar",
+          "name": "Played",
+          "x": 28,
+          "y": 556,
+          "w": 424,
+          "h": 4,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "mode": "LV_BAR_MODE_NORMAL",
+            "orientation": "LV_BAR_ORIENTATION_AUTO",
+            "value": 0,
+            "animate": false,
+            "valueStart": 0,
+            "animTime": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#1C2836",
+              "radius": 2,
+              "borderWidth": 0
+            },
+            "indicator:default": {
+              "bgColor": "#00E5C8",
+              "radius": 2
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd41",
+              "source": "variable",
+              "variableId": "var_elapsed",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bnd42",
+              "source": "variable",
+              "variableId": "var_len",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "max",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bnd43",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_datalist_38",
+          "type": "datalist",
+          "name": "Notes",
+          "x": 28,
+          "y": 566,
+          "w": 424,
+          "h": 146,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "list": "var_notes",
+            "titleField": "f_name",
+            "subField": "f_when",
+            "valueField": "f_secs",
+            "valueUnit": " s",
+            "decimals": 0,
+            "wrap": false,
+            "arrow": false,
+            "mark": true,
+            "rowHeight": 56,
+            "maxRows": 64,
+            "empty": "No notes yet - tap the key and say something",
+            "recFolder": "/notes",
+            "recStore": "both",
+            "recStoreVar": "",
+            "recName": "f_name",
+            "recWhen": "f_when",
+            "recSecs": "f_secs",
+            "recPath": "f_file",
+            "recCardEvents": true
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0,
+              "padRow": 8
+            },
+            "dl_row:default": {
+              "bgColor": "#161F2B",
+              "bgOpa": 255,
+              "radius": 14,
+              "borderWidth": 0,
+              "padTop": 8,
+              "padBottom": 8,
+              "padLeft": 16,
+              "padRight": 16,
+              "padColumn": 10
+            },
+            "dl_row:pressed": {
+              "bgColor": "#1C2836",
+              "bgOpa": 255
+            },
+            "dl_row:checked": {
+              "bgColor": "#1C2836",
+              "bgOpa": 255,
+              "borderColor": "#00E5C8",
+              "borderWidth": 1
+            },
+            "dl_title:default": {
+              "textColor": "#FFFFFF",
+              "textFont": 18
+            },
+            "dl_sub:default": {
+              "textColor": "#7E8FA3",
+              "textFont": 13,
+              "textOpa": 255
+            },
+            "dl_value:default": {
+              "textColor": "#00E5C8",
+              "textFont": 16,
+              "textOpa": 255
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_button_41",
+          "type": "button",
+          "name": "Play",
+          "x": 28,
+          "y": 724,
+          "w": 98,
+          "h": 52,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "PLAY",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#00E5C8",
+              "radius": 26,
+              "textColor": "#0A0E14",
+              "textFont": 16,
+              "borderWidth": 0,
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#1C2836"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev13",
+              "trigger": "CLICKED",
+              "action": "mic_play",
+              "params": {
+                "from": "chosen",
+                "file": "/recording.wav",
+                "store": "flash",
+                "list": "var_notes"
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "id": "bnd44",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "disabled",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "w_button_42",
+          "type": "button",
+          "name": "Stop",
+          "x": 136,
+          "y": 724,
+          "w": 98,
+          "h": 52,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "STOP",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 26,
+              "textColor": "#FFFFFF",
+              "textFont": 16,
+              "borderWidth": 0,
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#1C2836"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev14",
+              "trigger": "CLICKED",
+              "action": "audio_stop",
+              "params": {}
+            }
+          ],
+          "bindings": [
+            {
+              "id": "bnd45",
+              "source": "variable",
+              "variableId": "var_playing",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "disabled",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "w_button_43",
+          "type": "button",
+          "name": "Name",
+          "x": 244,
+          "y": 724,
+          "w": 98,
+          "h": 52,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "NAME",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 26,
+              "textColor": "#FFFFFF",
+              "textFont": 16,
+              "borderWidth": 0,
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#1C2836"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev15",
+              "trigger": "CLICKED",
+              "action": "set_flag",
+              "params": {
+                "target": "w_textarea_39",
+                "flag": "LV_OBJ_FLAG_HIDDEN",
+                "value": false
+              }
+            },
+            {
+              "id": "ev16",
+              "trigger": "CLICKED",
+              "action": "set_flag",
+              "params": {
+                "target": "w_keyboard_40",
+                "flag": "LV_OBJ_FLAG_HIDDEN",
+                "value": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_button_44",
+          "type": "button",
+          "name": "Delete",
+          "x": 352,
+          "y": 724,
+          "w": 98,
+          "h": 52,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "DELETE",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 26,
+              "textColor": "#FF3B5C",
+              "textFont": 16,
+              "borderWidth": 0,
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#1C2836"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev17",
+              "trigger": "CLICKED",
+              "action": "mic_delete",
+              "params": {
+                "list": "var_notes"
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_textarea_39",
+          "type": "textarea",
+          "name": "NameBox",
+          "x": 28,
+          "y": 372,
+          "w": 424,
+          "h": 52,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "placeholder": "Name this note",
+            "oneLine": true,
+            "password": false,
+            "passwordBullet": "",
+            "passwordShowTime": 0,
+            "textAlign": "LV_TEXT_ALIGN_AUTO",
+            "acceptedChars": "",
+            "maxLength": 0,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#1C2836",
+              "radius": 14,
+              "borderColor": "#00E5C8",
+              "borderWidth": 2,
+              "textColor": "#FFFFFF",
+              "textFont": 20,
+              "padTop": 12,
+              "padBottom": 12,
+              "padLeft": 16,
+              "padRight": 16
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "hidden": true
+        },
+        {
+          "id": "w_keyboard_40",
+          "type": "keyboard",
+          "name": "Keys",
+          "x": 0,
+          "y": 436,
+          "w": 480,
+          "h": 364,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "target": "w_textarea_39",
+            "mode": "LV_KEYBOARD_MODE_TEXT_LOWER",
+            "popovers": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#121A24",
+              "bgOpa": 255,
+              "radius": 0,
+              "borderWidth": 0,
+              "padTop": 10,
+              "padBottom": 10,
+              "padLeft": 8,
+              "padRight": 8,
+              "padRow": 8,
+              "padColumn": 8
+            },
+            "items:default": {
+              "bgColor": "#161F2B",
+              "radius": 12,
+              "textColor": "#FFFFFF",
+              "textFont": 22,
+              "borderWidth": 0,
+              "shadowWidth": 0
+            },
+            "items:pressed": {
+              "bgColor": "#00E5C8",
+              "textColor": "#0A0E14"
+            },
+            "items:checked": {
+              "bgColor": "#1C2836"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev6",
+              "trigger": "READY",
+              "action": "mic_rename",
+              "params": {
+                "list": "var_notes",
+                "source": "w_textarea_39"
+              }
+            },
+            {
+              "id": "ev7",
+              "trigger": "READY",
+              "action": "set_flag",
+              "params": {
+                "target": "w_textarea_39",
+                "flag": "LV_OBJ_FLAG_HIDDEN",
+                "value": true
+              }
+            },
+            {
+              "id": "ev8",
+              "trigger": "READY",
+              "action": "set_flag",
+              "params": {
+                "target": "w_keyboard_40",
+                "flag": "LV_OBJ_FLAG_HIDDEN",
+                "value": true
+              }
+            },
+            {
+              "id": "ev9",
+              "trigger": "READY",
+              "action": "set_property",
+              "params": {
+                "target": "w_textarea_39",
+                "property": "text",
+                "value": ""
+              }
+            },
+            {
+              "id": "ev10",
+              "trigger": "CANCEL",
+              "action": "set_flag",
+              "params": {
+                "target": "w_textarea_39",
+                "flag": "LV_OBJ_FLAG_HIDDEN",
+                "value": true
+              }
+            },
+            {
+              "id": "ev11",
+              "trigger": "CANCEL",
+              "action": "set_flag",
+              "params": {
+                "target": "w_keyboard_40",
+                "flag": "LV_OBJ_FLAG_HIDDEN",
+                "value": true
+              }
+            },
+            {
+              "id": "ev12",
+              "trigger": "CANCEL",
+              "action": "set_property",
+              "params": {
+                "target": "w_textarea_39",
+                "property": "text",
+                "value": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "hidden": true
+        },
+        {
+          "id": "w_label_45",
+          "type": "label",
+          "name": "MicErr",
+          "x": 28,
+          "y": 780,
+          "w": 424,
+          "h": 14,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 10,
+              "textColor": "#7E8FA3",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd46",
+              "source": "variable",
+              "variableId": "var_micerr",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        }
+      ],
+      "bindings": []
+    },
+    {
+      "id": "scr_settings",
+      "name": "Settings",
+      "type": "screen",
+      "width": 480,
+      "height": 800,
+      "params": {},
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_label_46",
+          "type": "label",
+          "name": "SetTitle",
+          "x": 28,
+          "y": 22,
+          "w": 300,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Settings",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 32,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_button_47",
+          "type": "button",
+          "name": "Back",
+          "x": 356,
+          "y": 26,
+          "w": 96,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "DONE",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#00E5C8",
+              "radius": 20,
+              "textColor": "#0A0E14",
+              "textFont": 16,
+              "borderWidth": 0,
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#1C2836"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev18",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_1",
+                "fadeMode": "LV_SCR_LOAD_ANIM_MOVE_RIGHT",
+                "speed": 250,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_panel_48",
+          "type": "panel",
+          "name": "Row90",
+          "x": 28,
+          "y": 90,
+          "w": 424,
+          "h": 132,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_49",
+          "type": "label",
+          "name": "RowT90",
+          "x": 46,
+          "y": 104,
+          "w": 294,
+          "h": 26,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Save new notes to the SD card",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 18,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_50",
+          "type": "label",
+          "name": "RowS90",
+          "x": 46,
+          "y": 134,
+          "w": 294,
+          "h": 80,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "On: the card, which holds hours. Off: the board's flash, a few minutes. With no card in, notes go to the flash and the front screen says so.",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 13,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_switch_51",
+          "type": "switch",
+          "name": "OnCard",
+          "x": 370,
+          "y": 140,
+          "w": 64,
+          "h": 32,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "checked": true,
+            "animTime": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#1C2836"
+            },
+            "indicator:checked": {
+              "bgColor": "#00E5C8"
+            },
+            "knob:default": {
+              "bgColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd47",
+              "source": "variable",
+              "variableId": "var_sd",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "checked",
+              "direction": "both",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_panel_52",
+          "type": "panel",
+          "name": "CardIn",
+          "x": 418,
+          "y": 110,
+          "w": 16,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#00E5C8",
+              "radius": 2000,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd48",
+              "source": "variable",
+              "variableId": "var_card",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 2"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "w_panel_53",
+          "type": "panel",
+          "name": "CardOut",
+          "x": 418,
+          "y": 110,
+          "w": 16,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#FF3B5C",
+              "radius": 2000,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd49",
+              "source": "variable",
+              "variableId": "var_card",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 2"
+            }
+          ],
+          "children": [],
+          "hidden": true
+        },
+        {
+          "id": "w_panel_54",
+          "type": "panel",
+          "name": "Row240",
+          "x": 28,
+          "y": 240,
+          "w": 424,
+          "h": 124,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_55",
+          "type": "label",
+          "name": "RowT240",
+          "x": 46,
+          "y": 254,
+          "w": 388,
+          "h": 26,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Notes are named by the clock",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 18,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_56",
+          "type": "label",
+          "name": "RowS240",
+          "x": 46,
+          "y": 284,
+          "w": 388,
+          "h": 72,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "The board sets its clock from the internet once it is on Wi-Fi - tap the Wi-Fi icon to set that up from a phone. Until then notes are numbered.",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 13,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_panel_57",
+          "type": "panel",
+          "name": "Row376",
+          "x": 28,
+          "y": 376,
+          "w": 424,
+          "h": 88,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_58",
+          "type": "label",
+          "name": "RowT376",
+          "x": 46,
+          "y": 390,
+          "w": 388,
+          "h": 26,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Recording stops by itself",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 18,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_59",
+          "type": "label",
+          "name": "RowS376",
+          "x": 46,
+          "y": 420,
+          "w": 388,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "After five minutes, or when the card or the flash is full. To name a note, choose it and tap NAME.",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 13,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_panel_60",
+          "type": "panel",
+          "name": "Row476",
+          "x": 28,
+          "y": 476,
+          "w": 424,
+          "h": 86,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_61",
+          "type": "label",
+          "name": "RowT476",
+          "x": 46,
+          "y": 490,
+          "w": 304,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Speaker volume",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_62",
+          "type": "label",
+          "name": "RowF476",
+          "x": 364,
+          "y": 490,
+          "w": 70,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "60 %",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#00E5C8",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd50",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "%d",
+              "prefix": "",
+              "postfix": " %",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_slider_63",
+          "type": "slider",
+          "name": "Volume",
+          "x": 46,
+          "y": 530,
+          "w": 388,
+          "h": 10,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "mode": "LV_SLIDER_MODE_NORMAL",
+            "value": 60,
+            "valueLeft": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#1C2836"
+            },
+            "indicator:default": {
+              "bgColor": "#00E5C8"
+            },
+            "knob:default": {
+              "bgColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd51",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "seriesIndex": 0,
+              "direction": "both",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_panel_64",
+          "type": "panel",
+          "name": "Row570",
+          "x": 28,
+          "y": 570,
+          "w": 424,
+          "h": 86,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_65",
+          "type": "label",
+          "name": "RowT570",
+          "x": 46,
+          "y": 584,
+          "w": 304,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Speaker gain (the codec's DAC)",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_66",
+          "type": "label",
+          "name": "RowF570",
+          "x": 364,
+          "y": 584,
+          "w": 70,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "0 %",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#00E5C8",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd52",
+              "source": "audio",
+              "audioRef": "spk_gain",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "%d",
+              "prefix": "",
+              "postfix": " %",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_slider_67",
+          "type": "slider",
+          "name": "SpkGain",
+          "x": 46,
+          "y": 624,
+          "w": 388,
+          "h": 10,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "mode": "LV_SLIDER_MODE_NORMAL",
+            "value": 0,
+            "valueLeft": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#1C2836"
+            },
+            "indicator:default": {
+              "bgColor": "#00E5C8"
+            },
+            "knob:default": {
+              "bgColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd53",
+              "source": "audio",
+              "audioRef": "spk_gain",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "seriesIndex": 0,
+              "direction": "both",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_panel_68",
+          "type": "panel",
+          "name": "Row664",
+          "x": 28,
+          "y": 664,
+          "w": 424,
+          "h": 86,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#161F2B",
+              "radius": 16,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_69",
+          "type": "label",
+          "name": "RowT664",
+          "x": 46,
+          "y": 678,
+          "w": 304,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Microphone sensitivity",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_70",
+          "type": "label",
+          "name": "RowF664",
+          "x": 364,
+          "y": 678,
+          "w": 70,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "83 %",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 16,
+              "textColor": "#00E5C8",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd54",
+              "source": "audio",
+              "audioRef": "mic_gain",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "%d",
+              "prefix": "",
+              "postfix": " %",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_slider_71",
+          "type": "slider",
+          "name": "MicGain",
+          "x": 46,
+          "y": 718,
+          "w": 388,
+          "h": 10,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "mode": "LV_SLIDER_MODE_NORMAL",
+            "value": 83,
+            "valueLeft": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#1C2836"
+            },
+            "indicator:default": {
+              "bgColor": "#00E5C8"
+            },
+            "knob:default": {
+              "bgColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd55",
+              "source": "audio",
+              "audioRef": "mic_gain",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "seriesIndex": 0,
+              "direction": "both",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_label_72",
+          "type": "label",
+          "name": "About",
+          "x": 28,
+          "y": 774,
+          "w": 424,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Voice Notes - made with LCD Wizard",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 11,
+              "textColor": "#7E8FA3",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        }
+      ],
+      "styles": {
+        "main:default": {
+          "bgColor": "#0A0E14",
+          "bgGradColor": "#121A24",
+          "bgGradDir": "LV_GRAD_DIR_VER"
+        }
+      },
+      "bindings": []
+    },
+    {
+      "id": "scr_wifi",
+      "name": "Phone",
+      "type": "screen",
+      "width": 480,
+      "height": 800,
+      "params": {},
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_label_73",
+          "type": "label",
+          "name": "WifiTitle",
+          "x": 28,
+          "y": 22,
+          "w": 300,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Wi-Fi by phone",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 32,
+              "textColor": "#FFFFFF"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_button_74",
+          "type": "button",
+          "name": "WifiBack",
+          "x": 356,
+          "y": 26,
+          "w": 96,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "DONE",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#00E5C8",
+              "radius": 20,
+              "textColor": "#0A0E14",
+              "textFont": 16,
+              "borderWidth": 0,
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#1C2836"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev19",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_1",
+                "fadeMode": "LV_SCR_LOAD_ANIM_MOVE_RIGHT",
+                "speed": 250,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_75",
+          "type": "label",
+          "name": "WifiLead",
+          "x": 28,
+          "y": 76,
+          "w": 424,
+          "h": 88,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Scan the code with a phone: it joins the board's own network and opens a page where you choose your Wi-Fi and type its password. The clock sets itself once the board is on.",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 15,
+              "textColor": "#7E8FA3"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_panel_76",
+          "type": "panel",
+          "name": "QrPlate",
+          "x": 74,
+          "y": 170,
+          "w": 332,
+          "h": 332,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#FFFFFF",
+              "radius": 24,
+              "borderWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_qrcode_77",
+          "type": "qrcode",
+          "name": "JoinCode",
+          "x": 90,
+          "y": 186,
+          "w": 300,
+          "h": 300,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "WIFI:T:nopass;S:VoiceNotes;;",
+            "dark": "#0A0E14",
+            "light": "#FFFFFF",
+            "quiet": 4
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd56",
+              "source": "variable",
+              "variableId": "var_join",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_label_78",
+          "type": "label",
+          "name": "WifiNet",
+          "x": 28,
+          "y": 530,
+          "w": 424,
+          "h": 26,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Network: VoiceNotes",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 18,
+              "textColor": "#FFFFFF",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_79",
+          "type": "label",
+          "name": "WifiSays",
+          "x": 28,
+          "y": 566,
+          "w": 424,
+          "h": 60,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Looking for a network",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 15,
+              "textColor": "#00E5C8",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd57",
+              "source": "variable",
+              "variableId": "var_says",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_wifiportal_80",
+          "type": "wifiportal",
+          "name": "WiFiBig",
+          "x": 216,
+          "y": 650,
+          "w": 48,
+          "h": 48,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "apSsid": "VoiceNotes",
+            "apPassword": "",
+            "when": "needed",
+            "title": "Voice Notes",
+            "brand": false,
+            "brandLogo": "",
+            "brandLogoH": 64,
+            "brandBg": "#F6F8F7",
+            "brandInk": "#0D1513",
+            "brandAccent": "#0A7D4F",
+            "brandCss": "portal.css",
+            "autoConnect": true,
+            "timeout": 20,
+            "size": 48,
+            "offColor": "#8A8F98",
+            "waitColor": "#2979FF",
+            "flashMs": 500,
+            "phoneColor": "#2979FF",
+            "joinColor": "#FFAA00",
+            "joinedColor": "#00C853",
+            "troubleColor": "#E53935"
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_81",
+          "type": "label",
+          "name": "WifiFoot",
+          "x": 28,
+          "y": 710,
+          "w": 424,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "The icon shows the board's state: looking, a phone on its network, joined.",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": 12,
+              "textColor": "#7E8FA3",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        }
+      ],
+      "styles": {
+        "main:default": {
+          "bgColor": "#0A0E14",
+          "bgGradColor": "#121A24",
+          "bgGradDir": "LV_GRAD_DIR_VER"
+        }
+      },
+      "bindings": []
+    }
+  ],
+  "assets": [],
+  "fs": {
+    "type": "spiffs",
+    "letter": "S",
+    "autoFormat": true
+  },
+  "variables": [
+    {
+      "id": "var_notes",
+      "name": "Notes",
+      "type": "list",
+      "of": "object",
+      "capacity": 64,
+      "fields": [
+        {
+          "id": "f_name",
+          "name": "Name",
+          "type": "string"
+        },
+        {
+          "id": "f_when",
+          "name": "When",
+          "type": "string"
+        },
+        {
+          "id": "f_secs",
+          "name": "Seconds",
+          "type": "int"
+        },
+        {
+          "id": "f_file",
+          "name": "File",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        {
+          "id": "note_0",
+          "values": {
+            "f_name": "Note 09:12",
+            "f_when": "Sun 25 Oct 2026, 09:12",
+            "f_secs": 41,
+            "f_file": "/notes/2026-10-25 09-12-30.wav"
+          }
+        },
+        {
+          "id": "note_1",
+          "values": {
+            "f_name": "Note 18:47",
+            "f_when": "Sat 24 Oct 2026, 18:47",
+            "f_secs": 12,
+            "f_file": "/notes/2026-10-24 18-47-05.wav"
+          }
+        },
+        {
+          "id": "note_2",
+          "values": {
+            "f_name": "Note 13:05",
+            "f_when": "Sat 24 Oct 2026, 13:05",
+            "f_secs": 128,
+            "f_file": "/notes/2026-10-24 13-05-51.wav"
+          }
+        },
+        {
+          "id": "note_3",
+          "values": {
+            "f_name": "Note 08:30",
+            "f_when": "Fri 23 Oct 2026, 08:30",
+            "f_secs": 7,
+            "f_file": "/notes/2026-10-23 08-30-00.wav"
+          }
+        }
+      ],
+      "saveToConfig": false
+    },
+    {
+      "id": "var_rec",
+      "name": "recording",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 1,
+      "source": {
+        "kind": "audio",
+        "ref": "mic_recording",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_secs",
+      "name": "seconds",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100000,
+      "source": {
+        "kind": "audio",
+        "ref": "mic_seconds",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_playing",
+      "name": "playing",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 1,
+      "source": {
+        "kind": "audio",
+        "ref": "playing",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_micerr",
+      "name": "micProblem",
+      "type": "string",
+      "len": 96,
+      "initial": "",
+      "source": {
+        "kind": "audio",
+        "ref": "mic_error",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_elapsed",
+      "name": "played",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100000,
+      "source": {
+        "kind": "audio",
+        "ref": "elapsed",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_len",
+      "name": "noteLength",
+      "type": "int",
+      "initial": 0,
+      "unit": "s",
+      "decimals": 0,
+      "min": 0,
+      "max": 100000,
+      "source": {
+        "kind": "item",
+        "ref": "var_notes",
+        "channel": "f_secs"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_day",
+      "name": "dayName",
+      "type": "string",
+      "len": 48,
+      "initial": "",
+      "source": {
+        "kind": "time",
+        "ref": "weekday_name",
+        "channel": "Europe/London"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_date",
+      "name": "today",
+      "type": "string",
+      "len": 48,
+      "initial": "",
+      "source": {
+        "kind": "time",
+        "ref": "date",
+        "channel": "Europe/London"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_time",
+      "name": "now",
+      "type": "string",
+      "len": 48,
+      "initial": "",
+      "source": {
+        "kind": "time",
+        "ref": "time",
+        "channel": "Europe/London"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_join",
+      "name": "wifiJoinCode",
+      "type": "string",
+      "len": 200,
+      "initial": "",
+      "source": {
+        "kind": "wifi",
+        "ref": "ap_join",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_says",
+      "name": "wifiSays",
+      "type": "string",
+      "len": 224,
+      "initial": "",
+      "source": {
+        "kind": "wifi",
+        "ref": "setup_status",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_card",
+      "name": "cardState",
+      "type": "int",
+      "initial": 2,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 3,
+      "source": {
+        "kind": "card",
+        "ref": "state",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_wait",
+      "name": "waitsForCard",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 1,
+      "source": {
+        "kind": "audio",
+        "ref": "mic_waits_card",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_sd",
+      "name": "notesOnCard",
+      "type": "bool",
+      "initial": 1,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 1,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": true
+    },
+    {
+      "id": "var_tocard",
+      "name": "toCard",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 1,
+      "source": {
+        "kind": "audio",
+        "ref": "mic_to_card",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_free",
+      "name": "roomLeft",
+      "type": "string",
+      "len": 96,
+      "initial": "",
+      "source": {
+        "kind": "audio",
+        "ref": "mic_free",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "auto_p91z1c0",
+      "name": "SD card in - refill Notes",
+      "enabled": true,
+      "trigger": {
+        "kind": "card_inserted",
+        "params": {}
+      },
+      "actions": [
+        {
+          "id": "act_p91z2z8",
+          "action": "card_list_refill",
+          "params": {
+            "list": "var_notes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto_p91z3lr",
+      "name": "SD card out - empty Notes",
+      "enabled": true,
+      "trigger": {
+        "kind": "card_removed",
+        "params": {}
+      },
+      "actions": [
+        {
+          "id": "act_p91z4xn",
+          "action": "card_list_empty",
+          "params": {
+            "list": "var_notes"
+          }
+        }
+      ]
+    }
+  ],
+  "exportOpts": {
+    "uiPrefix": "ui",
+    "includeSketch": true,
+    "includeConfig": true,
+    "includePlatformIO": true,
+    "includeLvConf": true,
+    "bufferLines": 40,
+    "doubleBuffer": true,
+    "useDMA": true,
+    "psramBuffer": false,
+    "esphome": {
+      "homeAssistant": false
+    }
+  },
+  "config": [
+    {
+      "key": "wifi.ssid",
+      "label": "Network",
+      "type": "string",
+      "len": 33,
+      "def": "",
+      "secret": false,
+      "store": "nvs",
+      "autoSave": true
+    },
+    {
+      "key": "wifi.pass",
+      "label": "Password",
+      "type": "string",
+      "len": 64,
+      "def": "",
+      "secret": true,
+      "store": "nvs",
+      "autoSave": true
+    }
+  ],
+  "userCode": {
+    "hooks": false
+  },
+  "fonts": [],
+  "webSources": [],
+  "spectrumListen": true
+}

@@ -202,7 +202,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd64",
+              "id": "bnd66",
               "source": "variable",
               "variableId": "v_anyon",
               "sourceNodeId": "",
@@ -252,7 +252,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd65",
+              "id": "bnd67",
               "source": "variable",
               "variableId": "v_living",
               "sourceNodeId": "",
@@ -333,7 +333,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd66",
+              "id": "bnd68",
               "source": "variable",
               "variableId": "v_living",
               "sourceNodeId": "",
@@ -454,7 +454,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd67",
+              "id": "bnd69",
               "source": "variable",
               "variableId": "v_kitchen",
               "sourceNodeId": "",
@@ -535,7 +535,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd68",
+              "id": "bnd70",
               "source": "variable",
               "variableId": "v_kitchen",
               "sourceNodeId": "",
@@ -656,7 +656,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd69",
+              "id": "bnd71",
               "source": "variable",
               "variableId": "v_hall",
               "sourceNodeId": "",
@@ -737,7 +737,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd70",
+              "id": "bnd72",
               "source": "variable",
               "variableId": "v_hall",
               "sourceNodeId": "",
@@ -858,7 +858,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd71",
+              "id": "bnd73",
               "source": "variable",
               "variableId": "v_bed",
               "sourceNodeId": "",
@@ -939,7 +939,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd72",
+              "id": "bnd74",
               "source": "variable",
               "variableId": "v_bed",
               "sourceNodeId": "",
@@ -1130,7 +1130,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd73",
+              "id": "bnd75",
               "source": "variable",
               "variableId": "v_bright",
               "sourceNodeId": "",
@@ -1232,7 +1232,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd74",
+              "id": "bnd76",
               "source": "variable",
               "variableId": "v_bright",
               "sourceNodeId": "",
@@ -1294,7 +1294,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev124",
+              "id": "ev125",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1304,7 +1304,7 @@
               }
             },
             {
-              "id": "ev125",
+              "id": "ev126",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1314,7 +1314,7 @@
               }
             },
             {
-              "id": "ev126",
+              "id": "ev127",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1324,7 +1324,7 @@
               }
             },
             {
-              "id": "ev127",
+              "id": "ev128",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1471,8 +1471,7 @@
         "kind": "timer",
         "params": {
           "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 1000
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1505,6 +1504,10 @@
     "esphome": {
       "homeAssistant": true
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

@@ -33,7 +33,10 @@
         "miso": 38,
         "cs": 5,
         "dc": 15,
-        "rst": -1
+        "rst": {
+          "pmu": "per_core2_pmic",
+          "rail": "gpio4"
+        }
       },
       "opts": {
         "freqMhz": 40,
@@ -64,12 +67,78 @@
       },
       "swapXY": false,
       "invertX": false,
-      "invertY": false
+      "invertY": false,
+      "keys": {
+        "y": 240,
+        "yMax": 279,
+        "width": 320,
+        "names": [
+          "A",
+          "B",
+          "C"
+        ],
+        "at": [
+          37,
+          163,
+          276
+        ],
+        "cy": 260,
+        "r": 10
+      }
     },
-    "extraSetup": [],
+    "extraSetup": [
+      {
+        "pin": {
+          "pmu": "per_core2_pmic",
+          "rail": "ldo2"
+        },
+        "level": 1,
+        "comment": "Panel and SD card supply (LDO2, 3.3 V)"
+      },
+      {
+        "pin": {
+          "pmu": "per_core2_pmic",
+          "rail": "dc3"
+        },
+        "level": 1,
+        "comment": "Backlight (DCDC3)"
+      }
+    ],
     "inputs": [],
-    "buses": [],
-    "peripherals": [],
+    "buses": [
+      {
+        "id": "bus_core2_i2c",
+        "board": "m5stack-core2",
+        "kind": "i2c",
+        "name": "Internal I2C (GPIO 21 / 22)",
+        "pins": {
+          "sda": 21,
+          "scl": 22
+        },
+        "opts": {
+          "freqKhz": 400,
+          "pullups": false
+        }
+      }
+    ],
+    "peripherals": [
+      {
+        "id": "per_core2_pmic",
+        "board": "m5stack-core2",
+        "type": "axp192",
+        "name": "Power",
+        "busId": "bus_core2_i2c",
+        "addr": "0x34",
+        "pins": {},
+        "config": {
+          "ldo2": "3300",
+          "dc3": "2800"
+        },
+        "pollMs": 2000,
+        "enabled": true,
+        "note": "The panel's supply (LDO2), its reset (GPIO4), the backlight (DCDC3) and the speaker amplifier's enable (GPIO2) are this chip's: it is started before the panel."
+      }
+    ],
     "ioExtenders": [],
     "analogInputs": [],
     "digitalIO": [],
@@ -274,7 +343,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd91",
+              "id": "bnd93",
               "source": "variable",
               "variableId": "v_good",
               "sourceNodeId": "",
@@ -358,7 +427,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd92",
+              "id": "bnd94",
               "source": "variable",
               "variableId": "v_elapsed",
               "sourceNodeId": "",
@@ -478,7 +547,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd93",
+              "id": "bnd95",
               "source": "variable",
               "variableId": "v_last",
               "sourceNodeId": "",
@@ -598,7 +667,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd94",
+              "id": "bnd96",
               "source": "variable",
               "variableId": "v_target",
               "sourceNodeId": "",
@@ -656,7 +725,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd95",
+              "id": "bnd97",
               "source": "variable",
               "variableId": "v_elapsed",
               "sourceNodeId": "",
@@ -719,7 +788,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd96",
+              "id": "bnd98",
               "source": "variable",
               "variableId": "v_target",
               "sourceNodeId": "",
@@ -781,7 +850,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev131",
+              "id": "ev132",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -790,7 +859,7 @@
               }
             },
             {
-              "id": "ev132",
+              "id": "ev133",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -851,7 +920,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev133",
+              "id": "ev134",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -980,9 +1049,8 @@
       "trigger": {
         "kind": "timer",
         "params": {
-          "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 100
+          "intervalMs": 100,
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1028,6 +1096,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

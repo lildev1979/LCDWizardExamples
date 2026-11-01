@@ -25,6 +25,7 @@
       "height": 240,
       "rotation": 0,
       "colorDepth": 16,
+      "round": true,
       "invert": true,
       "rgbOrder": "bgr",
       "pins": {
@@ -193,7 +194,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd98",
+              "id": "bnd100",
               "source": "variable",
               "variableId": "v_level",
               "sourceNodeId": "",
@@ -265,7 +266,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd99",
+              "id": "bnd101",
               "source": "variable",
               "variableId": "v_level",
               "sourceNodeId": "",
@@ -314,7 +315,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd100",
+              "id": "bnd102",
               "source": "variable",
               "variableId": "v_level",
               "sourceNodeId": "",
@@ -398,7 +399,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd97",
+              "id": "bnd99",
               "source": "variable",
               "variableId": "v_mute",
               "sourceNodeId": "",
@@ -452,7 +453,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev134",
+              "id": "ev135",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -546,6 +547,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

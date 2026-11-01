@@ -306,7 +306,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd35",
+              "id": "bnd37",
               "source": "variable",
               "variableId": "v_temp",
               "sourceNodeId": "",
@@ -355,7 +355,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd36",
+              "id": "bnd38",
               "source": "variable",
               "variableId": "v_temp",
               "sourceNodeId": "",
@@ -545,7 +545,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd38",
+              "id": "bnd40",
               "source": "variable",
               "variableId": "v_hum",
               "sourceNodeId": "",
@@ -638,7 +638,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd37",
+              "id": "bnd39",
               "source": "variable",
               "variableId": "v_hum",
               "sourceNodeId": "",
@@ -723,7 +723,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd40",
+              "id": "bnd42",
               "source": "variable",
               "variableId": "v_pres",
               "sourceNodeId": "",
@@ -816,7 +816,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd39",
+              "id": "bnd41",
               "source": "variable",
               "variableId": "v_pres",
               "sourceNodeId": "",
@@ -1005,7 +1005,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd41",
+              "id": "bnd43",
               "source": "variable",
               "variableId": "v_temp",
               "sourceNodeId": "",
@@ -1107,6 +1107,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

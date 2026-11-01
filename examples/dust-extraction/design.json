@@ -330,7 +330,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd122",
+              "id": "bnd124",
               "source": "variable",
               "variableId": "v_fan",
               "sourceNodeId": "",
@@ -379,7 +379,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd123",
+              "id": "bnd125",
               "source": "variable",
               "variableId": "v_saw",
               "sourceNodeId": "",
@@ -468,7 +468,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd124",
+              "id": "bnd126",
               "source": "variable",
               "variableId": "v_saw",
               "sourceNodeId": "",
@@ -552,7 +552,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd125",
+              "id": "bnd127",
               "source": "variable",
               "variableId": "v_planer",
               "sourceNodeId": "",
@@ -641,7 +641,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd126",
+              "id": "bnd128",
               "source": "variable",
               "variableId": "v_planer",
               "sourceNodeId": "",
@@ -725,7 +725,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd127",
+              "id": "bnd129",
               "source": "variable",
               "variableId": "v_sander",
               "sourceNodeId": "",
@@ -814,7 +814,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd128",
+              "id": "bnd130",
               "source": "variable",
               "variableId": "v_sander",
               "sourceNodeId": "",
@@ -898,7 +898,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd129",
+              "id": "bnd131",
               "source": "variable",
               "variableId": "v_lathe",
               "sourceNodeId": "",
@@ -987,7 +987,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd130",
+              "id": "bnd132",
               "source": "variable",
               "variableId": "v_lathe",
               "sourceNodeId": "",
@@ -1112,7 +1112,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd132",
+              "id": "bnd134",
               "source": "variable",
               "variableId": "v_fan",
               "sourceNodeId": "",
@@ -1161,7 +1161,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd133",
+              "id": "bnd135",
               "source": "variable",
               "variableId": "v_hours",
               "sourceNodeId": "",
@@ -1326,7 +1326,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd134",
+              "id": "bnd136",
               "source": "variable",
               "variableId": "v_dp",
               "sourceNodeId": "",
@@ -1375,7 +1375,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd135",
+              "id": "bnd137",
               "source": "variable",
               "variableId": "v_dp",
               "sourceNodeId": "",
@@ -1460,7 +1460,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd131",
+              "id": "bnd133",
               "source": "variable",
               "variableId": "v_service",
               "sourceNodeId": "",
@@ -1522,7 +1522,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev140",
+              "id": "ev141",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1532,7 +1532,7 @@
               }
             },
             {
-              "id": "ev141",
+              "id": "ev142",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1542,7 +1542,7 @@
               }
             },
             {
-              "id": "ev142",
+              "id": "ev143",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1552,7 +1552,7 @@
               }
             },
             {
-              "id": "ev143",
+              "id": "ev144",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1768,8 +1768,7 @@
         "kind": "timer",
         "params": {
           "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 1000
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1846,6 +1845,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

@@ -1,0 +1,3188 @@
+{
+  "version": 1,
+  "name": "Blocky radio: inventory",
+  "created": "2026-09-11T00:00:00.000Z",
+  "target": "arduino",
+  "lvglVersion": "9",
+  "theme": {
+    "mode": "light",
+    "primary": "#2196F3",
+    "secondary": "#EF6C00",
+    "fontDefault": 14
+  },
+  "hardware": {
+    "board": "cyd-2432s028r",
+    "mcu": "esp32",
+    "gfxLib": "tft_espi",
+    "psram": false,
+    "flashMB": 4,
+    "psramMB": 0,
+    "usbCdc": false,
+    "display": {
+      "driver": "ili9341",
+      "interface": "spi",
+      "width": 320,
+      "height": 240,
+      "rotation": 0,
+      "colorDepth": 16,
+      "invert": false,
+      "rgbOrder": "rgb",
+      "pins": {
+        "sck": 14,
+        "mosi": 13,
+        "miso": 12,
+        "cs": 15,
+        "dc": 2,
+        "rst": -1
+      },
+      "opts": {
+        "freqMhz": 40,
+        "spiHost": "HSPI",
+        "spiMode": "0",
+        "threeWire": false
+      },
+      "backlight": {
+        "pin": 21,
+        "active": 1,
+        "pwm": true,
+        "freq": 5000,
+        "defaultLevel": 100
+      }
+    },
+    "touch": {
+      "driver": "xpt2046",
+      "pins": {
+        "sck": 25,
+        "mosi": 32,
+        "miso": 39,
+        "cs": 33,
+        "irq": 36
+      },
+      "opts": {
+        "freqKhz": 2500,
+        "sharedSPI": false
+      },
+      "swapXY": true,
+      "invertX": false,
+      "invertY": false,
+      "calib": {
+        "xMin": 200,
+        "xMax": 3700,
+        "yMin": 240,
+        "yMax": 3800
+      }
+    },
+    "extraSetup": [],
+    "inputs": [],
+    "buses": [
+      {
+        "id": "bus_cyd_cn1",
+        "board": "cyd-2432s028r",
+        "kind": "i2c",
+        "name": "CN1 I2C (GPIO 27 / 22)",
+        "pins": {
+          "sda": 27,
+          "scl": 22
+        },
+        "opts": {
+          "freqKhz": 400,
+          "pullups": false
+        }
+      }
+    ],
+    "peripherals": [],
+    "ioExtenders": [],
+    "analogInputs": [],
+    "digitalIO": [],
+    "audio": {
+      "enabled": true,
+      "output": "dac_internal",
+      "pins": {
+        "dac": 26,
+        "mclk": -1,
+        "pa": -1
+      },
+      "codec": "mp3",
+      "volume": 60,
+      "bufferKb": 20,
+      "ownTask": true,
+      "busId": "",
+      "paActiveLow": false,
+      "addr": "0x18",
+      "input": {
+        "enabled": false,
+        "kind": "i2s_mic",
+        "pins": {
+          "data": -1,
+          "bclk": -1,
+          "ws": -1
+        },
+        "gainDb": 12,
+        "channel": "left"
+      }
+    },
+    "partitions": "big_app"
+  },
+  "screens": [
+    {
+      "id": "scr_radio",
+      "name": "Radio",
+      "type": "screen",
+      "width": 320,
+      "height": 240,
+      "params": {},
+      "styles": {
+        "main:default": {
+          "bgColor": "#000000",
+          "bgOpa": 255
+        }
+      },
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_image_0",
+          "type": "image",
+          "name": "Face",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 240,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_main",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_1",
+          "type": "label",
+          "name": "Brand",
+          "x": 14,
+          "y": 6,
+          "w": 120,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Radio",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:24",
+              "textColor": "#3F3F3F",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_wifiportal_2",
+          "type": "wifiportal",
+          "name": "WifiSetup",
+          "x": 288,
+          "y": 7,
+          "w": 21,
+          "h": 21,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "apSsid": "BLOCKY-RADIO",
+            "apPassword": "play a disc",
+            "when": "needed",
+            "title": "Blocky radio",
+            "autoConnect": true,
+            "timeout": 20,
+            "size": 21,
+            "offColor": "#6A6A6A",
+            "waitColor": "#3060E0",
+            "flashMs": 400,
+            "phoneColor": "#3060E0",
+            "joinColor": "#FFD24A",
+            "joinedColor": "#2E8A10",
+            "troubleColor": "#FF4B3E"
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_button_3",
+          "type": "button",
+          "name": "OpenWifi",
+          "x": 284,
+          "y": 4,
+          "w": 30,
+          "h": 26,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev1",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_join",
+                "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+                "speed": 150,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_4",
+          "type": "image",
+          "name": "Disc",
+          "x": 18,
+          "y": 36,
+          "w": 64,
+          "h": 64,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_disc",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd1",
+              "source": "audio",
+              "audioRef": "playing",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_label_5",
+          "type": "label",
+          "name": "Station",
+          "x": 104,
+          "y": 36,
+          "w": 196,
+          "h": 26,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Groove Salad",
+            "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:24",
+              "textColor": "#FFFFFF",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd2",
+              "source": "audio",
+              "audioRef": "station",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_label_6",
+          "type": "label",
+          "name": "Genre",
+          "x": 104,
+          "y": 62,
+          "w": 196,
+          "h": 18,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "AMBIENT DOWNTEMPO",
+            "longMode": "LV_LABEL_LONG_DOT"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:16",
+              "textColor": "#55FFFF",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd3",
+              "source": "audio",
+              "audioRef": "genre",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_label_7",
+          "type": "label",
+          "name": "Title",
+          "x": 104,
+          "y": 80,
+          "w": 196,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Tycho - A Walk",
+            "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:20",
+              "textColor": "#AAAAAA",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd4",
+              "source": "audio",
+              "audioRef": "title",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_button_8",
+          "type": "button",
+          "name": "OpenStations",
+          "x": 96,
+          "y": 30,
+          "w": 212,
+          "h": 76,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev2",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_stations",
+                "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+                "speed": 150,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_9",
+          "type": "image",
+          "name": "Heart1",
+          "x": 14,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd5",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 15"
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_image_10",
+          "type": "image",
+          "name": "HalfHeart1",
+          "x": 14,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart_half",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd6",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 5 || x >= 15"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_image_11",
+          "type": "image",
+          "name": "Heart2",
+          "x": 36,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd7",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 35"
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_image_12",
+          "type": "image",
+          "name": "HalfHeart2",
+          "x": 36,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart_half",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd8",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 25 || x >= 35"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_image_13",
+          "type": "image",
+          "name": "Heart3",
+          "x": 58,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd9",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 55"
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_image_14",
+          "type": "image",
+          "name": "HalfHeart3",
+          "x": 58,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart_half",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd10",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 45 || x >= 55"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_image_15",
+          "type": "image",
+          "name": "Heart4",
+          "x": 80,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd11",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 75"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_image_16",
+          "type": "image",
+          "name": "HalfHeart4",
+          "x": 80,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart_half",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd12",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 65 || x >= 75"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_image_17",
+          "type": "image",
+          "name": "Heart5",
+          "x": 102,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd13",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 95"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_image_18",
+          "type": "image",
+          "name": "HalfHeart5",
+          "x": 102,
+          "y": 114,
+          "w": 18,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_heart_half",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd14",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x < 85 || x >= 95"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_slider_19",
+          "type": "slider",
+          "name": "Volume",
+          "x": 10,
+          "y": 108,
+          "w": 114,
+          "h": 28,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 100,
+            "mode": "LV_SLIDER_MODE_NORMAL",
+            "value": 60,
+            "valueLeft": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "indicator:default": {
+              "bgOpa": 0
+            },
+            "knob:default": {
+              "bgOpa": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd15",
+              "source": "audio",
+              "audioRef": "volume",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "direction": "both",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_label_20",
+          "type": "label",
+          "name": "Rate",
+          "x": 132,
+          "y": 114,
+          "w": 100,
+          "h": 18,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "128 KBPS",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:16",
+              "textColor": "#5A5A5A",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd16",
+              "source": "audio",
+              "audioRef": "bitrate",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "%d KBPS",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_bar_21",
+          "type": "bar",
+          "name": "Level",
+          "x": 14,
+          "y": 140,
+          "w": 292,
+          "h": 6,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "min": 0,
+            "max": 20,
+            "mode": "LV_BAR_MODE_NORMAL",
+            "orientation": "LV_BAR_ORIENTATION_AUTO",
+            "value": 13,
+            "animate": false,
+            "valueStart": 0,
+            "animTime": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "",
+              "bgOpa": 0,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "indicator:default": {
+              "bgColor": "#7EFC20",
+              "bgOpa": 255,
+              "radius": 0
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd17",
+              "source": "audio",
+              "audioRef": "level_l",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "value",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "round(x * 20 / 100)"
+            }
+          ]
+        },
+        {
+          "id": "w_image_22",
+          "type": "image",
+          "name": "LevelGaps",
+          "x": 14,
+          "y": 140,
+          "w": 292,
+          "h": 6,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_gaps",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_image_23",
+          "type": "image",
+          "name": "PlayLit",
+          "x": 12,
+          "y": 154,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_stop",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd18",
+              "source": "audio",
+              "audioRef": "playing",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x == 0"
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_button_24",
+          "type": "button",
+          "name": "Play",
+          "x": 12,
+          "y": 154,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev3",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "toggle",
+                "station": "",
+                "sound": "",
+                "url": "http://ice1.somafm.com/groovesalad-128-mp3",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_button_25",
+          "type": "button",
+          "name": "Previous",
+          "x": 52,
+          "y": 154,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev4",
+              "trigger": "CLICKED",
+              "action": "audio_station_step",
+              "params": {
+                "dir": "prev"
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_button_26",
+          "type": "button",
+          "name": "Next",
+          "x": 92,
+          "y": 154,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev5",
+              "trigger": "CLICKED",
+              "action": "audio_station_step",
+              "params": {
+                "dir": "next"
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_button_27",
+          "type": "button",
+          "name": "WifiKey",
+          "x": 132,
+          "y": 154,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev6",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_join",
+                "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+                "speed": 150,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_label_28",
+          "type": "label",
+          "name": "VolCap",
+          "x": 182,
+          "y": 163,
+          "w": 46,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "VOL",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:20",
+              "textColor": "#3F3F3F",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "hidden": false
+        },
+        {
+          "id": "w_button_29",
+          "type": "button",
+          "name": "Quieter",
+          "x": 232,
+          "y": 154,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev7",
+              "trigger": "CLICKED",
+              "action": "audio_volume",
+              "params": {
+                "mode": "decrease",
+                "source": "",
+                "level": 60,
+                "step": 10
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_button_30",
+          "type": "button",
+          "name": "Louder",
+          "x": 272,
+          "y": 154,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev8",
+              "trigger": "CLICKED",
+              "action": "audio_volume",
+              "params": {
+                "mode": "increase",
+                "source": "",
+                "level": 60,
+                "step": 10
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_31",
+          "type": "image",
+          "name": "HotbarFrame1",
+          "x": 10,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd19",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 0"
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_button_32",
+          "type": "button",
+          "name": "Hotbar1",
+          "x": 12,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev9",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_groove",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_33",
+          "type": "image",
+          "name": "HotbarFrame2",
+          "x": 46,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd20",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 1"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_34",
+          "type": "button",
+          "name": "Hotbar2",
+          "x": 48,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev10",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_deep",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_35",
+          "type": "image",
+          "name": "HotbarFrame3",
+          "x": 82,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd21",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 2"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_36",
+          "type": "button",
+          "name": "Hotbar3",
+          "x": 84,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev11",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_ssoma",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_37",
+          "type": "image",
+          "name": "HotbarFrame4",
+          "x": 118,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd22",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 3"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_38",
+          "type": "button",
+          "name": "Hotbar4",
+          "x": 120,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev12",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_mission",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_39",
+          "type": "image",
+          "name": "HotbarFrame5",
+          "x": 154,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd23",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 4"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_40",
+          "type": "button",
+          "name": "Hotbar5",
+          "x": 156,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev13",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_night",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_41",
+          "type": "image",
+          "name": "HotbarFrame6",
+          "x": 190,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd24",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 5"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_42",
+          "type": "button",
+          "name": "Hotbar6",
+          "x": 192,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev14",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_chill",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_43",
+          "type": "image",
+          "name": "HotbarFrame7",
+          "x": 226,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd25",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 6"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_44",
+          "type": "button",
+          "name": "Hotbar7",
+          "x": 228,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev15",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_data",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        },
+        {
+          "id": "w_image_45",
+          "type": "image",
+          "name": "HotbarFrame8",
+          "x": 262,
+          "y": 194,
+          "w": 40,
+          "h": 40,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_frame",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd26",
+              "source": "audio",
+              "audioRef": "station_index",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "hidden",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "x != 7"
+            }
+          ],
+          "hidden": true
+        },
+        {
+          "id": "w_button_46",
+          "type": "button",
+          "name": "Hotbar8",
+          "x": 264,
+          "y": 196,
+          "w": 36,
+          "h": 36,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "radius": 0,
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "outlineWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 50
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev16",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "station",
+                "station": "st_tay",
+                "sound": "",
+                "url": "http://",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        }
+      ],
+      "bindings": []
+    },
+    {
+      "id": "scr_stations",
+      "name": "Stations",
+      "type": "screen",
+      "width": 320,
+      "height": 240,
+      "params": {},
+      "styles": {
+        "main:default": {
+          "bgColor": "#000000",
+          "bgOpa": 255
+        }
+      },
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_image_47",
+          "type": "image",
+          "name": "Backdrop",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 240,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_second",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_48",
+          "type": "label",
+          "name": "ListTitle",
+          "x": 20,
+          "y": 12,
+          "w": 200,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "STATIONS",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:24",
+              "textColor": "#3F3F3F",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_radio_49",
+          "type": "radio",
+          "name": "StationList",
+          "x": 20,
+          "y": 36,
+          "w": 280,
+          "h": 156,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "list": "var_stations",
+            "nameField": "f_name",
+            "urlField": "f_url",
+            "genreField": "f_genre",
+            "cardFolder": "",
+            "cardEnds": "next",
+            "cardGenre": "On the card",
+            "playlistFrom": "none",
+            "playlistUrl": "",
+            "playlistList": "",
+            "playlistField": "",
+            "playlistGenre": "From the playlist",
+            "showGenre": true,
+            "rowHeight": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "borderWidth": 0,
+              "textColor": "#1E1E1E",
+              "textFont": "vt323:20",
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev17",
+              "trigger": "RADIO_STATION",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_radio",
+                "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+                "speed": 150,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": []
+        },
+        {
+          "id": "w_button_50",
+          "type": "button",
+          "name": "ListBack",
+          "x": 224,
+          "y": 198,
+          "w": 76,
+          "h": 28,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "BACK",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#8B8B8B",
+              "bgOpa": 255,
+              "radius": 0,
+              "borderWidth": 2,
+              "borderColor": "#373737",
+              "borderOpa": 255,
+              "textColor": "#FFFFFF",
+              "textFont": "vt323:20",
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#7EFC20",
+              "textColor": "#0A2A00"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev18",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_radio",
+                "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+                "speed": 150,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        }
+      ],
+      "bindings": []
+    },
+    {
+      "id": "scr_join",
+      "name": "Join",
+      "type": "screen",
+      "width": 320,
+      "height": 240,
+      "params": {},
+      "styles": {
+        "main:default": {
+          "bgColor": "#000000",
+          "bgOpa": 255
+        }
+      },
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_image_64",
+          "type": "image",
+          "name": "Backdrop",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 240,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "src": "as_inv_second",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_qrcode_65",
+          "type": "qrcode",
+          "name": "JoinCode",
+          "x": 22,
+          "y": 20,
+          "w": 132,
+          "h": 132,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "WIFI:T:WPA;S:BLOCKY-RADIO;P:play a disc;;",
+            "dark": "#000000",
+            "light": "#FFFFFF",
+            "quiet": 6
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd31",
+              "source": "variable",
+              "variableId": "var_join",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_wifiportal_66",
+          "type": "wifiportal",
+          "name": "WifiSetup",
+          "x": 166,
+          "y": 20,
+          "w": 21,
+          "h": 21,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "apSsid": "BLOCKY-RADIO",
+            "apPassword": "play a disc",
+            "when": "needed",
+            "title": "Blocky radio",
+            "autoConnect": true,
+            "timeout": 20,
+            "size": 21,
+            "offColor": "#6A6A6A",
+            "waitColor": "#3060E0",
+            "flashMs": 400,
+            "phoneColor": "#3060E0",
+            "joinColor": "#FFD24A",
+            "joinedColor": "#2E8A10",
+            "troubleColor": "#FF4B3E"
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_67",
+          "type": "label",
+          "name": "JoinTitle",
+          "x": 192,
+          "y": 18,
+          "w": 110,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "WI-FI",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:24",
+              "textColor": "#3F3F3F",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_label_68",
+          "type": "label",
+          "name": "JoinSays",
+          "x": 166,
+          "y": 48,
+          "w": 132,
+          "h": 80,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Join \"BLOCKY-RADIO\" on a phone to set up Wi-Fi",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:20",
+              "textColor": "#1E1E1E",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bnd32",
+              "source": "variable",
+              "variableId": "var_says",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "w_label_69",
+          "type": "label",
+          "name": "JoinHint",
+          "x": 22,
+          "y": 158,
+          "w": 186,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "Scan it with a phone.",
+            "longMode": "LV_LABEL_LONG_WRAP"
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:16",
+              "textColor": "#5A5A5A",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_button_70",
+          "type": "button",
+          "name": "JoinBack",
+          "x": 224,
+          "y": 198,
+          "w": 76,
+          "h": 28,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "params": {
+            "text": "BACK",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#8B8B8B",
+              "bgOpa": 255,
+              "radius": 0,
+              "borderWidth": 2,
+              "borderColor": "#373737",
+              "borderOpa": 255,
+              "textColor": "#FFFFFF",
+              "textFont": "vt323:20",
+              "shadowWidth": 0
+            },
+            "main:pressed": {
+              "bgColor": "#7EFC20",
+              "textColor": "#0A2A00"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev25",
+              "trigger": "CLICKED",
+              "action": "change_screen",
+              "params": {
+                "screen": "scr_radio",
+                "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+                "speed": 150,
+                "delay": 0,
+                "autoDelete": false
+              }
+            }
+          ],
+          "bindings": [],
+          "children": []
+        }
+      ],
+      "bindings": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "as_inv_main",
+      "name": "inv_main.png",
+      "varName": "ui_img_inv_main",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAADwCAIAAAD+Tyo8AAAKT0lEQVR42u3dP2gj2RkA8NmwhQwp5M6GLeKwRQzX+LgUFmyZ4gxJcYGFw3BNSrNpzDbhyiNNfFsEUqY5WA5uyRY58BUpF+yDhHMTcIqQTbFgdVYRsDoFe/bs79Ya+Y3kGWs0v18le0bzSU9673uf5t+9lQcr2feWOkvZON1u9/LxcDgcu87p4HTs/5e7y2Of2+l0xq4f/3/SP7l8vLqyOnb9uM2i7afETXkv8TUMBoMbY50Nz8a2Q1w/bqeozeM68f9RUVvF1xPfV1wnPje+zrh+/G4UvbYovvcobqfos4ivuej9Fil6PUVS2rNIyneyqA1j+xS1SdH3Kj7+UQY0lg4MOjBwF+6tv7f+ztz69b9faxeYQ3lvVQPDgrgf/8hz72g00i4wVw6/PcyyrLfZy7Js7eGaDAwLkYGL9nnmPR6YB3vP9i4fx33XMjA0mA4MOjBwJzVwPPa1/6avRWDOxeO0ZWAwhQZ0YKBcDZxyfiwgAwM6MKADwyLUwCnX/gHmR7wWlwwMptCADgyUq4HjfNqx0DD/4rWvZWAwhQZ0YKBcDVz2XjLA3XJNLFiUDJyy0s6TnQVugu3H2+dX3H3UG7t0a3PLt4Q7sX+4rwaGhc7A6ecD55lq8ew+3b3xOthbP3HEODXm3v+uTljq3kjQphqYweAoy7KDgXqYavW6+6XWl4FBBgbqEu9nJgNDg+nAoAMDamDgRvF+ZjIwmEIDOjBQrgaO+5SA+Wc/MJhCAzowMH0N7LrQIAMDOjCgA0NbamBNAM2y1FmSgcEUGtCBAR0YdGBABwZ0YGCS+yd9d/2BJjkbnsnAYAoN6MDAlDWw84GhWWKflYHBFBrQgYFyNbAmgGaJx27IwGAKDejAQLkaeDgcagVoENfEAlNoQAcGpq+BO52OVoAGiX1WBgZTaEAHBsrVwIPBQCtAg8RjN2RgMIUGdGCgXA3c7Xa1AjRI7LMyMJhCAzowUK4Gdm8kaBbXxAJTaEAHBnRg0IEBHRjQgYEb3F/uLl/+4f7AMP/cHxhMoQEdGJi+BnZvJJCBgbvIwJogXa+7rxGQgYFbysAp18TafrydZdnu093WNtPBYMt3hTkRr+UuA8Oi18C9R70syw6/PWxhA+0fqntRAwNVZGD7gaFZ3B8YTKEBHRhQA4MaGGhWBi77hI8u9gnnXr46KLXUFkANDHyfgdPvD5xnlfdXVt75T55h4tLuj5feWWoL8jC3xbHQ0NYaOMrzzPWMNPjfmS2U2gKogUEGnjYP28LsW4AU9gND+zLw9V9Zi3zX74/93dUWQA0MvHVv5cFVDsnvjTQajW68/kZR/knPObYA6fae7Z1/o168zLJs7eGaDAwtq4En14Flc44tgBoY2p2B471Gy94fOOaf6XKOLYAMDGrgac2ec2wBZGCQgYH5Fs/hl4HBFBrQgYFyNfBJ/0QrgAwM1J6BU1bqbfa0FNTs4PDmIwtkYGhyBl7qLCWuuvKzrvaCGvT/NVADw+LTgUEHBnRgQAeGtihxNlL6L2OADAzclIFT7g+cckQIUI94/oIMDKbQgA4MlKuBh8OhVoAGiecvyMDQ5AycstLOk50aXsr24+3zc48f9cStOW4T+YxkYGhHBo6jQnV2n+6OvS+xuPXEbaJ2fkadTkcGhkWgA4MODNxJDXw6ONUK0CDx2A0ZGJqcgWd8/vOvnucPqv5d7sZwKa9k6lc748ZrbiV0YObR8+MS/X97/bkWu+PP66t3P4JbH8HvL3eXL//ov+lrdGhjBq5hsEmMO9069cylwRS6vTPnUrPi6Z5Fs/gVGpqcgeNxlQ2q4GueOc84l4ZbdDY8M4Vu9sx5ws/RlytfPmjbXHq6cXP27DJdUpkxrik0NHkKfbdDYxW/09Y8cTVPpi0dmHKTuuKZ84TJ8PV1/Aq9YFZXVk2hQQau/XeCUlHqmdzWHA5MoRdnUj3dOgveSnd0ANyEk1iqe233431WgPkX+2yFGbjSgTBl4lrp5Dbl3ZldYwrNJA54bjm/QoMMPAe/HNQzly41cwZTaCYOFmbO8/zpVD+Um0JDizNwzdPFCeEqndzOuHGTaqrqwK6JBc1lCg06MKADA+Vq4JSV8t9g8nuW1klcfEbXOR8YFsS99ffWL/84/udxlmWj0Whh7uAOi2Hv2V6WZS9fvMyybOODDRkYFqIGru660EAV3B8YFoQODDowcCc1cMpKO092angp+R62Oi8lKZZY8xCr96inBgYZOGG0KPLZ7z+7cQuf/u7TCUvzo1vykU8ssdoTa5ZjLmRgaHIGjvPpsuIItPpgtdT6k0cmscQSq0i325WBoWU18PVxJR+BNjbOj8w8Ojo6v2b8m/H3ecjXjCNWvoWUMUkssdoWSw0MauC0cWj/6/0bq4I4SsWRafKYJJZYbYuVYjAYyMDQ4ho4jkNxBJpcD8R1Un7BE0usdsZSA4MMXFwJFM34X/98fezStb8fj31urAridYZSYp38cXys1d9WEOto/NGqqxsHtx7r11+Pj/WXX95+rPUvjscuPf5k/dZjbX84Ptbzb24/1ncf7o9d+v43W7ce6/h4/PtaXy/3vtLFc/hlYGhfDRwrgcm5N5cvjXk4vSq4Hqso974dFy+Wxjw8U6yjSWeK5EtjHp4lVlHuzeVLYx6eJVZR7n2bPS6Wxjw8S6yi3JvLl8Y8PEusotyby5fGPDxLrKLc+3YWc7E05uEqKmEZGJqcgeNxlbdl+W9XZ1ec/mKz0jew9MlVrLMvKo61djW6n73eqjTWnx9dxfrNq2pjHf7qKids/vWk0lh/+vIq1s7H1cb66ZdXM5r/fHxQaazV1fCb88lJbR1YBoYG04FBBwbupAauYqNV171R1XXvD2JVXPdGVde9UdV1b1R13RtVXfdGdda9MjC0OwNf36+V7+NNORKr7N6w68/K9/GmHIl1C7Eu9vGmHIk1e6x8H2/KkVizx8r38aYciTV7rHwfb8qRWLPHyvfxphyJNXusfB9vypFYjoUGxmXgeG7hZPkZjEVHh8Y8XDR6jakcLkam6+dGpsTKM21NsTYOaouVZ9p6YuWZtp5YeaatJ1aeaeuJlWfa2WOlcyw0tLsGvl4VpIw6k9cRSyyx1MDQpgxc9v7A16uCslcnSK8ExBKrbbFSnPRPZGBocQ0cx6Q43kye68exKn0cEkustsVSA0M7MvDp4HTqJ8cRZfY7tYklllgyMLTIvZUHK5d/9N/0sywbjUbv3LP04NXB1FfQK+vzP3wullitipVyf+C9Z3tZlr188TLLsthnZWBocgbe+GDj8o+jf5zfbe3g8OCyxwPzQwaGhfKD/cB5z+5t9rQLzKGYe2VgWKwMvNRZOj+n9+HahCcUHTtddJ/hs+HZ5ePVlXAEaTies+j/y93lUq+h6Llx/fg64+N4fex4jnR8/Sli3Lj9uJ28ndPbM64T99sXtU/Rc+Pj+B7jey9qw5T3kvIeiz6LIvH9FsVK+SyKvj9Fn3WMVXTt9KJz6ct+l+L3v+izK9qODAwNpgODDgzchf8DhHVqGikg9UMAAAAASUVORK5CYII=",
+      "width": 320,
+      "height": 240,
+      "storage": "c_array",
+      "format": "RGB565",
+      "path": "inv_main.bin"
+    },
+    {
+      "id": "as_inv_second",
+      "name": "inv_second.png",
+      "varName": "ui_img_inv_second",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAADwCAIAAAD+Tyo8AAAFEUlEQVR42u3dwWrbQBAGYKX0IN9WNxt6CfQS6Au0zxj6Wumh0JcIWDfrZt3SQ0EMTbbyLpRo7e87OcZJ5E1/ZqaSV3f7T/vuLYf9oVszTdPy+Dyfl8e7fvfm61NKq98bf+9xPC6PhzQsj/u+X/058fXRaTqt/q54/PF3xce5dYjvcZ7n1WO45H3F5y/53kvkji0+f8nvja+P7/2Sv1383tzxRLl/Y6XHWfo3zb0m/q7cv/lSuSzk1upDBzRLgEGAgfdwd//5/q8Z5tfPX9YFNujhy4MZGK7Hx/jFn9r78vJiXWBTnn48dV337eu3ruti16wCQ8sVOJ53ep14YAsevz8uj2NmVWBomACDAAPvMgNbAmhLvMZbBQYtNCDAQNkMHD9zOD6PVgQ2Ln4OWQUGLTQgwEDZDHzJXkSACgwIMCDAcA0zcOl+woAKDAgwCDDQ6gwc7wEDbF+8D5MKDFpoQICBshk4ty80sE32hQYtNCDAQP0MHPeYtScWbF/cx04FBi00IMBA2QxsCaAtcR87FRi00IAAA2UzcLzPCmAGBrTQgADDNc/A7g8MbYl7uavAoIUGBBgom4HdHxjaEq/dUIFBCw0IMFA2A7sWGlRgQIABAYZbmYFdCw1tcX9g0EIDAgzUz8DH8WgVoCEpJRUYtNCAAAOVM3A8pwSowIAAAwIM1zwDxz1mARUYEGBAgMEMDKjAgAADAgztz8DTNFkFaEj8DL8KDFpoQICBshn4PJ+tAjRkSIMKDFpoQIABAQYBBgQYEGDgXz5aAmjLaTqpwKCFBgQYqJyB3RsJ2uJaaNBCAwIM1M/AKSWrAA2Je7mrwKCFBgQYKJuB53m2CqACAwIMCDDcxAwcP1sIqMCAAAMCDNc8A8fPFo7PoxWBjYv39FaBQQsNCDBQNgM7DwwqMCDAgADDrczAh/1h+cJ5YNi+uI+dCgxaaECAgbIZ2J5Y0JaYWRUYtNCAAANlM3C8zwqwfe6NBFpoQICB+hnYeWBoiz2xQAsNCDBQPwM7DwwqMCDAgADDrczAzgNDW+yJBVpoQIABAQYBBgQYEGBghfsDQ2PsCw1aaECAgfoZeEjD8oX7A4MZGNBCAwIM1zwDOw8MbTnPZxUYtNCAAAOVM/Cu31kFaEi8dkMFBi00IMBA2Qwc95gFts+10KCFBgQYqJ+Bp2myCtAQ90YCLTQgwED9DBw/Wwhsn/PAoIUGBBion4EP+8PyhX2hwQwMaKEBAYZrnoEtAbTFtdCghQYEGKifgeM5JWD7nAcGLTQgwIAZGMzAgBYaEGBgbQa2Jxa0xbXQoIUGBBion4GHNCxf2BMLti/ez0wFBi00IMBA2QzsWmhoS7x2QwUGLTQgwEDZDGwJoC27fqcCgxYaEGCgcgbu+94qgAoMCDAgwGAGBjbHtdCghQYEGKifgS0BtOWwP6jAoIUGBBionIHtiQUqMCDAgADDrczAlgDaEv/fSgUGLTQgwEDZDOw8MKjAgAADAgy3MgPH/XX+ePrx1HXd4/dHqwMqMPC/3O0/7f96anwerQts0MOXBxUYrqgC33++X76I83Dcd+c4Ht/85nif0tz+0vH5aZrefD6ei47P535m7vXxOOPxx9efptPqe4nrkHuPuWPIHWfuZ77+P4jX4nuJa5hSWv0bDWko+lvE9ckdZ+m/jXiccU1ya5hbt9zPj3LrHMXjyckdZ/z5cW1LX3PJMcfjzP29VGBomACDAAPv4TfRAoM+SpEjFwAAAABJRU5ErkJggg==",
+      "width": 320,
+      "height": 240,
+      "storage": "c_array",
+      "format": "RGB565",
+      "path": "inv_second.bin"
+    },
+    {
+      "id": "as_inv_disc",
+      "name": "inv_disc.png",
+      "varName": "ui_img_inv_disc",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABR0lEQVR42u2boQ7CMBRFN8IHDLkEg0ROIPgAvphkhg9AICaRGJJJ9gdDkjXLXpr7OkHPcwukNCc9ty3tysK5qqoai4Q1DEPp2d6myLwAkDuArbfj9b5O3efRMyNQAACZVxnrfOh40zST567rJs/9u5c6GJsp4e9ZmYACACADNOfba+vqsOV0bPtWJqAAANgLLJflfKyD3uuAsP3YzEEBAOSeAda8r87br9NRau/weEqOz3x/ZAQAAAC/vYCVAdY86+28mgmx/UUBALAXWLd2t/vi55/LmREAAAAAAAAAAMCfrgPWnucZAQAAgJYBsfvtcL+e+j9BzgVQAABaBszcoZHOCaxMiC3vcwruB6AAALS9gDUPp3bYu30UAEDmJd8VVh32XgdwVxgFAOCbAVYmeM/LaqbwzhAKACBtBqgZoRbvDqMAAFzrC69NfOoxeYEqAAAAAElFTkSuQmCC",
+      "width": 64,
+      "height": 64,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "inv_disc.bin"
+    },
+    {
+      "id": "as_inv_frame",
+      "name": "inv_frame.png",
+      "varName": "ui_img_inv_frame",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAASUlEQVR42u3YsQ0AIAwDQYzYf+XQMoKF7rt0JyVVMjOziturvHrgeYckaUC9Z2fFgICAgICAgICAgICAgICAgICAgLXFE/134AWn7QxJABux4gAAAABJRU5ErkJggg==",
+      "width": 40,
+      "height": 40,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "inv_frame.bin"
+    },
+    {
+      "id": "as_inv_stop",
+      "name": "inv_stop.png",
+      "varName": "ui_img_inv_stop",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAaklEQVR42mM0NDH8zzAIgNfpD2CaiWGQARZ0Fw4UaGG4NzhDaNRBow4adg5iIUbRXK/7VLEseZviaJSNOmjUQaMOGnXQqINGHTTqoFEHDcsWIzEtvdEoG3XQqIOGTLaHjQvBxmdGQwgNAABFcQ7ybQPCUgAAAABJRU5ErkJggg==",
+      "width": 36,
+      "height": 36,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "inv_stop.bin"
+    },
+    {
+      "id": "as_inv_gaps",
+      "name": "inv_gaps.png",
+      "varName": "ui_img_inv_gaps",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASQAAAAGCAYAAABq6uNlAAAAQElEQVR42u3UsQkAIAxFweAElo7g/gsqmUC0EIU7sJTAL17EodbryHfr3283bWQjG+0rAfAIQQIECUCQAEECWJmg2zHFgg0twwAAAABJRU5ErkJggg==",
+      "width": 292,
+      "height": 6,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "inv_gaps.bin"
+    },
+    {
+      "id": "as_heart",
+      "name": "heart.png",
+      "varName": "ui_img_heart",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAQCAYAAAAbBi9cAAAAcElEQVR42mNkgAIJFob/DEjgxR8GRgYsAJc6JgYqAUaYDedVJFAkDO+8QLERXZ1E31wwLennzUAfF6G7jJA81VzEQkgBLpegA+qFEXr6INYF6LFKfRcR6zJ0l9AujAi5DJdLqO4iggDkMvQcT1MXAQCaaSySi6tUSgAAAABJRU5ErkJggg==",
+      "width": 18,
+      "height": 16,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "heart.bin"
+    },
+    {
+      "id": "as_heart_half",
+      "name": "heart_half.png",
+      "varName": "ui_img_heart_half",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAQCAYAAAAbBi9cAAAAgUlEQVR42mNkgAIJFob/DEjgxR8GRgYsAJc6JgYqAUaYDedVJFAkDO+8QLERps5IAlXduRcQdVRzEQsuCZgLDe+8wOoSdEA1FxE0COQy9PCjqYtYYLECCwtibEeOLaqnIxb0FErIZeguoXoYMeKSQE/x6CmdZrFGEIBchp7jaeoiAIRPM7iptn9yAAAAAElFTkSuQmCC",
+      "width": 18,
+      "height": 16,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "heart_half.bin"
+    }
+  ],
+  "fs": {
+    "type": "spiffs",
+    "letter": "S",
+    "autoFormat": true
+  },
+  "variables": [
+    {
+      "id": "var_stations",
+      "name": "Stations",
+      "type": "list",
+      "of": "object",
+      "fields": [
+        {
+          "id": "f_name",
+          "name": "Name",
+          "type": "string"
+        },
+        {
+          "id": "f_url",
+          "name": "URL",
+          "type": "string"
+        },
+        {
+          "id": "f_genre",
+          "name": "Genre",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        {
+          "id": "st_groove",
+          "values": {
+            "f_name": "Groove Salad",
+            "f_url": "http://ice1.somafm.com/groovesalad-128-mp3",
+            "f_genre": "AMBIENT DOWNTEMPO"
+          }
+        },
+        {
+          "id": "st_deep",
+          "values": {
+            "f_name": "Deep Space One",
+            "f_url": "http://ice1.somafm.com/deepspaceone-128-mp3",
+            "f_genre": "AMBIENT SPACE"
+          }
+        },
+        {
+          "id": "st_ssoma",
+          "values": {
+            "f_name": "Space Station",
+            "f_url": "http://ice1.somafm.com/spacestation-128-mp3",
+            "f_genre": "SPACE ELECTRONICA"
+          }
+        },
+        {
+          "id": "st_mission",
+          "values": {
+            "f_name": "Mission Control",
+            "f_url": "http://ice1.somafm.com/missioncontrol-128-mp3",
+            "f_genre": "AMBIENT + NASA"
+          }
+        },
+        {
+          "id": "st_night",
+          "values": {
+            "f_name": "Nightride FM",
+            "f_url": "http://stream.nightride.fm/nightride.mp3",
+            "f_genre": "SYNTHWAVE"
+          }
+        },
+        {
+          "id": "st_chill",
+          "values": {
+            "f_name": "Chillsynth",
+            "f_url": "http://stream.nightride.fm/chillsynth.mp3",
+            "f_genre": "CHILLWAVE"
+          }
+        },
+        {
+          "id": "st_data",
+          "values": {
+            "f_name": "Datawave",
+            "f_url": "http://stream.nightride.fm/datawave.mp3",
+            "f_genre": "DARKSYNTH"
+          }
+        },
+        {
+          "id": "st_tay",
+          "values": {
+            "f_name": "Tay FM",
+            "f_url": "http://stream-mz.hellorayo.co.uk/tayfm.mp3?aw_0_1st.skey=1602676850&aw_0_1st.playerid=BMUK_ukrp",
+            "f_genre": "DUNDEE HITS"
+          }
+        }
+      ],
+      "saveToConfig": false
+    },
+    {
+      "id": "var_join",
+      "name": "wifiJoinCode",
+      "type": "string",
+      "len": 200,
+      "initial": "WIFI:T:WPA;S:BLOCKY-RADIO;P:play a disc;;",
+      "source": {
+        "kind": "wifi",
+        "ref": "ap_join",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_says",
+      "name": "wifiSays",
+      "type": "string",
+      "len": 224,
+      "initial": "On Home network",
+      "source": {
+        "kind": "wifi",
+        "ref": "setup_status",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_ap",
+      "name": "setupOpen",
+      "type": "bool",
+      "initial": 0,
+      "min": 0,
+      "max": 1,
+      "unit": "",
+      "decimals": 0,
+      "source": {
+        "kind": "wifi",
+        "ref": "ap_active",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_conn",
+      "name": "online",
+      "type": "bool",
+      "initial": 1,
+      "min": 0,
+      "max": 1,
+      "unit": "",
+      "decimals": 0,
+      "source": {
+        "kind": "wifi",
+        "ref": "connected",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "auto_setup",
+      "name": "ShowTheCode",
+      "enabled": true,
+      "trigger": {
+        "kind": "variable_changed",
+        "params": {
+          "variable": "var_ap",
+          "mode": "equals",
+          "value": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "act1",
+          "action": "change_screen",
+          "params": {
+            "screen": "scr_join",
+            "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+            "speed": 150,
+            "delay": 0,
+            "autoDelete": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto_online",
+      "name": "BackToTheRadio",
+      "enabled": true,
+      "trigger": {
+        "kind": "variable_changed",
+        "params": {
+          "variable": "var_conn",
+          "mode": "equals",
+          "value": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "act2",
+          "action": "change_screen",
+          "params": {
+            "screen": "scr_radio",
+            "fadeMode": "LV_SCR_LOAD_ANIM_FADE_IN",
+            "speed": 150,
+            "delay": 0,
+            "autoDelete": false
+          }
+        }
+      ]
+    }
+  ],
+  "exportOpts": {
+    "uiPrefix": "ui",
+    "includeSketch": true,
+    "includeConfig": true,
+    "includePlatformIO": true,
+    "includeLvConf": true,
+    "bufferLines": 10,
+    "doubleBuffer": true,
+    "useDMA": true,
+    "psramBuffer": false,
+    "esphome": {
+      "homeAssistant": false
+    }
+  },
+  "config": [
+    {
+      "key": "wifi.ssid",
+      "label": "Network",
+      "type": "string",
+      "len": 33,
+      "def": "",
+      "secret": false,
+      "store": "nvs",
+      "autoSave": true
+    },
+    {
+      "key": "wifi.pass",
+      "label": "Password",
+      "type": "string",
+      "len": 64,
+      "def": "",
+      "secret": true,
+      "store": "nvs",
+      "autoSave": true
+    }
+  ],
+  "fonts": [],
+  "webSources": [],
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
+  }
+}

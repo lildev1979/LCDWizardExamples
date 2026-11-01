@@ -494,6 +494,10 @@
       "homeAssistant": false
     }
   },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
+  },
   "fonts": [],
   "config": [],
   "webSources": []

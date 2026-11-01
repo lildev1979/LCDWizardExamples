@@ -15,11 +15,10 @@ Exports as ESPHome. The panel is 8-bit parallel, which ESPHome drives as an octa
 - **Board:** [LilyGO T-Display-S3](https://lcdwizard.com/boards/lilygo-tdisplay-s3)
 - **MCU:** ESP32-S3
 - **Display:** ST7789 170 x 320, CST816S touch
-- **Graphics library:** GFX Library for Arduino
+- **Graphics library:** ESPHome's own display drivers
 - **LVGL:** 9
 - **Exports to:** ESPHome
 - **Peripherals:** SHT31 / SHT35
-- **Libraries:** lvgl, GFX Library for Arduino, Adafruit SHT31 Library
 - **Screens:** 1
 
 ## Open it

@@ -17,10 +17,9 @@ No I2C parts at all: an analog input, a digital output and some arithmetic. That
 - **Board:** [ESP32-S3 + ILI9341 SPI](https://lcdwizard.com/boards/s3-ili9341-spi)
 - **MCU:** ESP32-S3
 - **Display:** ILI9341 240 x 320, XPT2046 touch
-- **Graphics library:** LovyanGFX
+- **Graphics library:** lvgl_micropython's own drivers
 - **LVGL:** 9
 - **Exports to:** MicroPython
-- **Libraries:** lvgl, LovyanGFX
 - **Screens:** 2
 
 ## Open it

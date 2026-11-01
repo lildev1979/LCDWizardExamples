@@ -19,11 +19,10 @@ Exported with Home Assistant turned on, the setpoint, the temperature and the he
 - **Board:** [ESP32-2432S028C (capacitive CYD)](https://lcdwizard.com/boards/cyd-2432s028c)
 - **MCU:** ESP32 (WROOM / WROVER)
 - **Display:** ILI9341 320 x 240, CST820 touch
-- **Graphics library:** TFT_eSPI
+- **Graphics library:** ESPHome's own display drivers
 - **LVGL:** 9
 - **Exports to:** ESPHome
 - **Peripherals:** BME280
-- **Libraries:** lvgl, TFT_eSPI, Adafruit BME280 Library
 - **Screens:** 2
 
 ## Open it

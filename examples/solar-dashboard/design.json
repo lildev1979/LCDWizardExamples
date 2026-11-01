@@ -299,7 +299,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd136",
+              "id": "bnd138",
               "source": "variable",
               "variableId": "v_charging",
               "sourceNodeId": "",
@@ -385,7 +385,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd137",
+              "id": "bnd139",
               "source": "variable",
               "variableId": "v_pv_w",
               "sourceNodeId": "",
@@ -469,7 +469,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd138",
+              "id": "bnd140",
               "source": "variable",
               "variableId": "v_pv_v",
               "sourceNodeId": "",
@@ -554,7 +554,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd139",
+              "id": "bnd141",
               "source": "variable",
               "variableId": "v_soc",
               "sourceNodeId": "",
@@ -647,7 +647,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd140",
+              "id": "bnd142",
               "source": "variable",
               "variableId": "v_soc",
               "sourceNodeId": "",
@@ -696,7 +696,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd141",
+              "id": "bnd143",
               "source": "variable",
               "variableId": "v_bat_v",
               "sourceNodeId": "",
@@ -746,7 +746,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd142",
+              "id": "bnd144",
               "source": "variable",
               "variableId": "v_charging",
               "sourceNodeId": "",
@@ -831,7 +831,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd143",
+              "id": "bnd145",
               "source": "variable",
               "variableId": "v_load_w",
               "sourceNodeId": "",
@@ -916,7 +916,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd144",
+              "id": "bnd146",
               "source": "variable",
               "variableId": "v_net",
               "sourceNodeId": "",
@@ -1385,7 +1385,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd145",
+              "id": "bnd147",
               "source": "variable",
               "variableId": "v_pv_w",
               "sourceNodeId": "",
@@ -1399,7 +1399,7 @@
               "seriesIndex": 0
             },
             {
-              "id": "bnd146",
+              "id": "bnd148",
               "source": "variable",
               "variableId": "v_load_w",
               "sourceNodeId": "",
@@ -1564,9 +1564,8 @@
       "trigger": {
         "kind": "timer",
         "params": {
-          "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 2000
+          "intervalMs": 2000,
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1599,6 +1598,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

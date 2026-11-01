@@ -19,10 +19,9 @@ The WT32-SC01 is 320 x 480 with capacitive touch, so the tiles are big enough to
 - **Board:** [WT32-SC01](https://lcdwizard.com/boards/wt32-sc01)
 - **MCU:** ESP32 (WROOM / WROVER)
 - **Display:** ST7796 / ST7796S 320 x 480, FT6236 / FT6336U touch
-- **Graphics library:** LovyanGFX
+- **Graphics library:** ESPHome's own display drivers
 - **LVGL:** 9
 - **Exports to:** ESPHome
-- **Libraries:** lvgl, LovyanGFX
 - **Screens:** 1
 
 ## Open it

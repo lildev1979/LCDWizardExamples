@@ -392,7 +392,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd113",
+              "id": "bnd115",
               "source": "variable",
               "variableId": "v_temp",
               "sourceNodeId": "",
@@ -512,7 +512,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd114",
+              "id": "bnd116",
               "source": "variable",
               "variableId": "v_setpoint",
               "sourceNodeId": "",
@@ -632,7 +632,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd115",
+              "id": "bnd117",
               "source": "variable",
               "variableId": "v_sec",
               "sourceNodeId": "",
@@ -716,7 +716,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd116",
+              "id": "bnd118",
               "source": "variable",
               "variableId": "v_stage",
               "sourceNodeId": "",
@@ -800,7 +800,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd117",
+              "id": "bnd119",
               "source": "variable",
               "variableId": "v_stage",
               "sourceNodeId": "",
@@ -884,7 +884,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd118",
+              "id": "bnd120",
               "source": "variable",
               "variableId": "v_stage",
               "sourceNodeId": "",
@@ -968,7 +968,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd119",
+              "id": "bnd121",
               "source": "variable",
               "variableId": "v_stage",
               "sourceNodeId": "",
@@ -1052,7 +1052,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd120",
+              "id": "bnd122",
               "source": "variable",
               "variableId": "v_heat",
               "sourceNodeId": "",
@@ -1160,7 +1160,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd121",
+              "id": "bnd123",
               "source": "variable",
               "variableId": "v_temp",
               "sourceNodeId": "",
@@ -1222,7 +1222,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev135",
+              "id": "ev136",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1232,7 +1232,7 @@
               }
             },
             {
-              "id": "ev136",
+              "id": "ev137",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1242,7 +1242,7 @@
               }
             },
             {
-              "id": "ev137",
+              "id": "ev138",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1303,7 +1303,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev138",
+              "id": "ev139",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1313,7 +1313,7 @@
               }
             },
             {
-              "id": "ev139",
+              "id": "ev140",
               "trigger": "CLICKED",
               "action": "set_variable",
               "params": {
@@ -1460,8 +1460,7 @@
         "kind": "timer",
         "params": {
           "intervalMs": 1000,
-          "runAtStart": false,
-          "everyMs": 1000
+          "runAtStart": false
         }
       },
       "actions": [
@@ -1556,6 +1555,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

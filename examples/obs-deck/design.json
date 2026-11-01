@@ -3815,7 +3815,12 @@
     "speakerName": "",
     "findAtStart": true,
     "output": "bluetooth",
-    "speakerKeys": true
+    "speakerKeys": true,
+    "handsFree": false
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

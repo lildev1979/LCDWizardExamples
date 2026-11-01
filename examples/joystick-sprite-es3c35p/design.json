@@ -1,0 +1,757 @@
+{
+  "version": 1,
+  "name": "Joystick sprite",
+  "created": "2026-10-23 19:43",
+  "target": "arduino",
+  "lvglVersion": "9",
+  "theme": {
+    "mode": "light",
+    "primary": "#2196F3",
+    "secondary": "#EF6C00",
+    "fontDefault": 14
+  },
+  "hardware": {
+    "board": "lcdwiki-es3c35p",
+    "mcu": "esp32s3",
+    "gfxLib": "arduino_gfx",
+    "psram": true,
+    "flashMB": 16,
+    "psramMB": 8,
+    "partitions": "big_app",
+    "usbCdc": true,
+    "display": {
+      "driver": "st77922",
+      "interface": "qspi",
+      "width": 320,
+      "height": 480,
+      "rotation": 0,
+      "colorDepth": 16,
+      "invert": true,
+      "rgbOrder": "rgb",
+      "pins": {
+        "cs": 10,
+        "sck": 12,
+        "d0": 11,
+        "d1": 13,
+        "d2": 14,
+        "d3": 9,
+        "rst": -1
+      },
+      "opts": {
+        "freqMhz": 40,
+        "spiHost": "SPI2_HOST",
+        "initSeq": "lw_st77922_lcdwiki_init_operations"
+      },
+      "backlight": {
+        "pin": 41,
+        "active": 1,
+        "pwm": true,
+        "freq": 5000,
+        "defaultLevel": 100
+      },
+      "orderCorrected": true,
+      "invertCorrected": true,
+      "timingCorrected": true,
+      "controllerCorrected": true
+    },
+    "touch": {
+      "driver": "st77922_t",
+      "pins": {
+        "sda": 38,
+        "scl": 39,
+        "int": 47,
+        "rst": 48
+      },
+      "opts": {
+        "i2cAddr": "0x55",
+        "freqKhz": 400,
+        "sharedI2C": true
+      },
+      "swapXY": false,
+      "invertX": false,
+      "invertY": false,
+      "swapCorrected": true,
+      "directionCorrected": true
+    },
+    "inputs": [],
+    "extraSetup": [],
+    "buses": [
+      {
+        "id": "bus_es3c35p_i2c",
+        "board": "lcdwiki-es3c35p",
+        "kind": "i2c",
+        "name": "I2C (GPIO 38 / 39, P4 header)",
+        "pins": {
+          "sda": 38,
+          "scl": 39
+        },
+        "opts": {
+          "freqKhz": 400,
+          "pullups": false
+        }
+      }
+    ],
+    "peripherals": [
+      {
+        "id": "per_es3c35p_sd",
+        "board": "lcdwiki-es3c35p",
+        "type": "sdmmc4",
+        "name": "SDCard",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "clk": 5,
+          "cmd": 4,
+          "d0": 6,
+          "d1": 7,
+          "d2": 2,
+          "d3": 3
+        },
+        "config": {},
+        "pollMs": 5000,
+        "enabled": true
+      },
+      {
+        "id": "per_es3c35p_led",
+        "board": "lcdwiki-es3c35p",
+        "type": "neopixel",
+        "name": "RgbLed",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "data": 40
+        },
+        "config": {
+          "pixels": 1,
+          "order": "NEO_GRB",
+          "speed": "NEO_KHZ800",
+          "brightness": 64
+        },
+        "pollMs": 5000,
+        "enabled": true
+      }
+    ],
+    "ioExtenders": [],
+    "analogInputs": [
+      {
+        "id": "ain_es3c35p_batt",
+        "board": "lcdwiki-es3c35p",
+        "name": "Battery",
+        "pin": 8,
+        "atten": "ADC_11db",
+        "bits": 12,
+        "samples": 8,
+        "pollMs": 2000,
+        "rawMin": 0,
+        "rawMax": 4095,
+        "scaleMin": 0,
+        "scaleMax": 6.2,
+        "formula": "",
+        "unit": "V",
+        "decimals": 2,
+        "smoothing": 0.2
+      }
+    ],
+    "digitalIO": [
+      {
+        "id": "dio_es3c35p_boot",
+        "board": "lcdwiki-es3c35p",
+        "dir": "in",
+        "name": "BootButton",
+        "source": "gpio",
+        "pin": 0,
+        "extenderId": "",
+        "extPin": 0,
+        "pullup": true,
+        "activeLow": true,
+        "debounceMs": 25,
+        "initial": false
+      }
+    ],
+    "audio": {
+      "enabled": false,
+      "output": "es8311",
+      "pins": {
+        "mclk": 17,
+        "bclk": 18,
+        "lrclk": 21,
+        "din": 15,
+        "pa": 1
+      },
+      "paActiveLow": true,
+      "busId": "bus_es3c35p_i2c",
+      "addr": "0x18",
+      "codec": "mp3",
+      "volume": 60,
+      "bufferKb": 32,
+      "ownTask": true,
+      "input": {
+        "enabled": false,
+        "kind": "es8311",
+        "pins": {
+          "data": 16,
+          "bclk": -1,
+          "ws": -1
+        },
+        "gainDb": 36,
+        "channel": "left"
+      }
+    }
+  },
+  "screens": [
+    {
+      "id": "scr_jh9t1qj",
+      "name": "Screen1",
+      "type": "screen",
+      "width": 320,
+      "height": 480,
+      "params": {
+        "temporary": false,
+        "noExport": false
+      },
+      "styles": {
+        "main:default": {
+          "bgColor": "#10141A",
+          "bgOpa": 255
+        }
+      },
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_jimi2o9",
+          "type": "panel",
+          "name": "Pen",
+          "x": 10,
+          "y": 34,
+          "w": 300,
+          "h": 270,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {},
+          "styles": {
+            "main:default": {
+              "bgColor": "#1B222C",
+              "bgOpa": 255,
+              "borderWidth": 2,
+              "borderColor": "#4FC3F7",
+              "borderOpa": 255,
+              "radius": 8,
+              "shadowWidth": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": [
+            {
+              "id": "w_jok04m1",
+              "type": "image",
+              "name": "Ship",
+              "x": 128,
+              "y": 113,
+              "w": 40,
+              "h": 40,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "src": "as_jn1m3g9",
+                "pivotX": 20,
+                "pivotY": 20,
+                "rotation": 0,
+                "scale": 256,
+                "antialias": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "scaleX": 256,
+                "scaleY": 256,
+                "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+              },
+              "styles": {},
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_jxyjg4g",
+                  "source": "variable",
+                  "variableId": "var_jswgbpj",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "x",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": ""
+                },
+                {
+                  "id": "bind_jy67h6s",
+                  "source": "variable",
+                  "variableId": "var_jt41cvf",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "y",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": ""
+                },
+                {
+                  "id": "bind_jyduiq9",
+                  "source": "variable",
+                  "variableId": "var_jtbndfa",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "rotation",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w_jrk25y1",
+          "type": "joystick",
+          "name": "Stick",
+          "x": 90,
+          "y": 336,
+          "w": 140,
+          "h": 140,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "dead": 5,
+            "axes": "both",
+            "knob": 40,
+            "spring": true,
+            "returnMs": 150
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bind_jrk27qk",
+              "source": "variable",
+              "variableId": "var_jrk267s",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "joyX",
+              "seriesIndex": 0,
+              "direction": "write",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bind_jrk29n",
+              "source": "variable",
+              "variableId": "var_jrk28dy",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "joyY",
+              "seriesIndex": 0,
+              "direction": "write",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            },
+            {
+              "id": "bind_jvo6fpd",
+              "source": "variable",
+              "variableId": "var_jsowahq",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "joyAngle",
+              "seriesIndex": 0,
+              "direction": "write",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_k0prjsj",
+          "type": "label",
+          "name": "Title",
+          "x": 10,
+          "y": 8,
+          "w": 300,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_CLIP",
+            "text": "JOYSTICK SPRITE",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#CFD8DC",
+              "textAlign": "LV_TEXT_ALIGN_CENTER"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_k0prktt",
+          "type": "label",
+          "name": "ReadX",
+          "x": 20,
+          "y": 312,
+          "w": 140,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_CLIP",
+            "text": "X 0",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#CFD8DC",
+              "textAlign": "LV_TEXT_ALIGN_RIGHT"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bind_k0ptly3",
+              "source": "variable",
+              "variableId": "var_jrk267s",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "%.2f",
+              "prefix": "X ",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        },
+        {
+          "id": "w_k0pumuz",
+          "type": "label",
+          "name": "ReadY",
+          "x": 180,
+          "y": 312,
+          "w": 120,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_CLIP",
+            "text": "Y 0",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#CFD8DC",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bind_k0pvna2",
+              "source": "variable",
+              "variableId": "var_jrk28dy",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "%.2f",
+              "prefix": "Y ",
+              "postfix": "",
+              "formula": ""
+            }
+          ]
+        }
+      ],
+      "bindings": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "as_jn1m3g9",
+      "name": "ship.png",
+      "varName": "ui_img_ship",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAADt0lEQVR42u1YTWjUQBT+qmmd4IIJqDQHcQtWXPHQEQ+bxUp3RQ+equJBRajWWz34U1SkoIdFUKpW0ZvVguhFtN4EhVZYsHsQ05MVetiKSgoekqKwA66svmRX011t3XZMPfTBhMnLmy8f728mARblP5KmFrOdhkzMOllAsS1mSwrCovkQGB97NTIqA1eRRW6Xgmx36Z4BWWwx4zJILpFCUMGjLoiG8j3NSScDe6mEvDt+RRH7VwXSpR6o24iCPrSyacqd/JBdMII8mdI6UXi2DYUqHJ1CrSipT83rb05O5MSChNh18sdTEPV/ep6CaCCbBcvBPQxnjRmeG77NwhCMtZgdKYhls9klCmIF2YZOUFPEzs1/YZdQfNvQ+6Cr6Nt7kyZ6TvfMaJe+nIY7PLI9VA9SYxYivzrRmpjdg60JkC2tCc2DooCoVwSr/BIZGhnC/YePkRvP+b2xuQldhzqxmXNoTA+uGQ0rBz1vxNbFPHLd59LIQYN+JO0Nmh89eQqvLcsjGVwTGkEtonoT8pzGE3h0oxe395lgzRzGkbSnu3Wv3y8o3zYaGkFNV9dSGEks6w301r1VNqQLhlyLqJtCrWI9ok27PzYqZrTN1c9tW51biL8iEit5kPONcDLVB5f8+GuUvVy2DY2g+yW/rjw/uG8PXOsl7Ds9EONj3nCe9WPy6X2vkgP7dkuoIf55IDBT6L3oF0vuTvfPnEtfvRKs4PBO1HacdyRENUka/aWq7Qx4rnKtkbUG/lmI7TinMN2diycaI+pHANdKGPIJOskUle2g12YY3FoJqvX4RksJo4Qll6DIO4PlZmuoas0nZAaUv1miIu/clUrQjvMLANoCbaZhDlFWA/P2Eub8CdpxTh/i56e706m9PX12ihWa8/ZWs21eVWwnzSjyoiocGrCcDgJA/zT9S0+HKj3ZNvn5N10KYtBOmtwYHpmo+c8CJbLIO8O/OYW8u1lgfQ8Kv17YtWPyDBNgeMt8xQYBwSBuPW+8VLY5oMA9pgj6PllbgTdqZC1eM0E7zslzwW+JqR+XC0bW6gvaFTOsHRCDGNOA5/7ZDzscIEaFznbXtYonFbhEkvJvRUA9YGStw7XmYHADvc5UPVpJrryLeddIoLB/zavaEWEQFmH+4V1/2ZS3mm12nL/w8nAWKWbYQDGDYvFEoz9onmGz7hiE7b1jhmKR8neraGkavrgTeM/8sK0RU4ho0TruuvPFlvLzyCfC+rBGwBtgfTLISZdihk3QkImpSObYgUVZlNrkO5UQTZ+A/6ABAAAAAElFTkSuQmCC",
+      "width": 40,
+      "height": 40,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "ship.bin"
+    }
+  ],
+  "fonts": [],
+  "fs": {
+    "type": "spiffs",
+    "letter": "S",
+    "autoFormat": true
+  },
+  "variables": [
+    {
+      "id": "var_jrk267s",
+      "name": "JoyX",
+      "type": "float",
+      "initial": 0,
+      "unit": "",
+      "decimals": 2,
+      "min": -1,
+      "max": 1,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_jrk28dy",
+      "name": "JoyY",
+      "type": "float",
+      "initial": 0,
+      "unit": "",
+      "decimals": 2,
+      "min": -1,
+      "max": 1,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_jsowahq",
+      "name": "JoyAngle",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 359,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_jswgbpj",
+      "name": "ShipX",
+      "type": "float",
+      "initial": 128,
+      "unit": "",
+      "decimals": 2,
+      "min": 0,
+      "max": 256,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_jt41cvf",
+      "name": "ShipY",
+      "type": "float",
+      "initial": 113,
+      "unit": "",
+      "decimals": 2,
+      "min": 0,
+      "max": 226,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_jtbndfa",
+      "name": "Heading",
+      "type": "float",
+      "initial": 0,
+      "unit": "",
+      "decimals": 2,
+      "min": 0,
+      "max": 359,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_jtj6ek6",
+      "name": "Speed",
+      "type": "float",
+      "initial": 4,
+      "unit": "",
+      "decimals": 2,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "auto_k303okz",
+      "name": "MoveShip",
+      "enabled": true,
+      "trigger": {
+        "kind": "timer",
+        "params": {
+          "intervalMs": 20,
+          "runAtStart": false
+        }
+      },
+      "actions": [
+        {
+          "id": "act_k304p61",
+          "action": "set_variable",
+          "params": {
+            "variable": "var_jswgbpj",
+            "mode": "formula",
+            "value": 0,
+            "text": "",
+            "delta": 1,
+            "expr": "clamp(ShipX + JoyX * Speed, 0, 256)",
+            "source": ""
+          }
+        },
+        {
+          "id": "act_k305qm",
+          "action": "set_variable",
+          "params": {
+            "variable": "var_jt41cvf",
+            "mode": "formula",
+            "value": 0,
+            "text": "",
+            "delta": 1,
+            "expr": "clamp(ShipY - JoyY * Speed, 0, 226)",
+            "source": ""
+          }
+        },
+        {
+          "id": "act_k305r79",
+          "action": "set_variable",
+          "params": {
+            "variable": "var_jtbndfa",
+            "mode": "formula",
+            "value": 0,
+            "text": "",
+            "delta": 1,
+            "expr": "(JoyX != 0 || JoyY != 0) * JoyAngle + (JoyX == 0 && JoyY == 0) * Heading",
+            "source": ""
+          }
+        }
+      ]
+    }
+  ],
+  "config": [],
+  "userCode": {
+    "hooks": false
+  },
+  "exportOpts": {
+    "uiPrefix": "ui",
+    "includeSketch": true,
+    "includeConfig": true,
+    "includePlatformIO": true,
+    "includeLvConf": true,
+    "bufferLines": 40,
+    "doubleBuffer": true,
+    "useDMA": true,
+    "psramBuffer": false,
+    "esphome": {
+      "homeAssistant": false,
+      "bufferSize": "25%"
+    }
+  },
+  "cardLogs": [],
+  "webSources": [],
+  "spectrumListen": true
+}

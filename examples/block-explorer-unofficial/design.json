@@ -1,0 +1,5302 @@
+{
+  "version": 1,
+  "name": "Block Explorer (unofficial)",
+  "created": "2026-10-13 00:08",
+  "target": "arduino",
+  "lvglVersion": "9",
+  "theme": {
+    "mode": "light",
+    "primary": "#2196F3",
+    "secondary": "#EF6C00",
+    "fontDefault": 14
+  },
+  "hardware": {
+    "board": "lcdwiki-es3c35p",
+    "mcu": "esp32s3",
+    "gfxLib": "arduino_gfx",
+    "psram": true,
+    "flashMB": 16,
+    "psramMB": 8,
+    "partitions": "big_app",
+    "usbCdc": true,
+    "display": {
+      "driver": "st77922",
+      "interface": "qspi",
+      "width": 320,
+      "height": 480,
+      "rotation": 0,
+      "colorDepth": 16,
+      "invert": true,
+      "rgbOrder": "rgb",
+      "pins": {
+        "cs": 10,
+        "sck": 12,
+        "d0": 11,
+        "d1": 13,
+        "d2": 14,
+        "d3": 9,
+        "rst": -1
+      },
+      "opts": {
+        "freqMhz": 40,
+        "spiHost": "SPI2_HOST",
+        "initSeq": "lw_st77922_lcdwiki_init_operations"
+      },
+      "backlight": {
+        "pin": 41,
+        "active": 1,
+        "pwm": true,
+        "freq": 5000,
+        "defaultLevel": 100
+      },
+      "orderCorrected": true,
+      "invertCorrected": true,
+      "timingCorrected": true,
+      "controllerCorrected": true
+    },
+    "touch": {
+      "driver": "st77922_t",
+      "pins": {
+        "sda": 38,
+        "scl": 39,
+        "int": 47,
+        "rst": 48
+      },
+      "opts": {
+        "i2cAddr": "0x55",
+        "freqKhz": 400,
+        "sharedI2C": true
+      },
+      "swapXY": false,
+      "invertX": false,
+      "invertY": false,
+      "swapCorrected": true,
+      "directionCorrected": true
+    },
+    "inputs": [],
+    "extraSetup": [],
+    "buses": [
+      {
+        "id": "bus_es3c35p_i2c",
+        "board": "lcdwiki-es3c35p",
+        "kind": "i2c",
+        "name": "I2C (GPIO 38 / 39, P4 header)",
+        "pins": {
+          "sda": 38,
+          "scl": 39
+        },
+        "opts": {
+          "freqKhz": 400,
+          "pullups": false
+        }
+      }
+    ],
+    "peripherals": [
+      {
+        "id": "per_es3c35p_sd",
+        "board": "lcdwiki-es3c35p",
+        "type": "sdmmc4",
+        "name": "SDCard",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "clk": 5,
+          "cmd": 4,
+          "d0": 6,
+          "d1": 7,
+          "d2": 2,
+          "d3": 3
+        },
+        "config": {},
+        "pollMs": 5000,
+        "enabled": true
+      },
+      {
+        "id": "per_es3c35p_led",
+        "board": "lcdwiki-es3c35p",
+        "type": "neopixel",
+        "name": "RgbLed",
+        "busId": "",
+        "addr": "",
+        "pins": {
+          "data": 40
+        },
+        "config": {
+          "pixels": 1,
+          "order": "NEO_GRB",
+          "speed": "NEO_KHZ800",
+          "brightness": 64
+        },
+        "pollMs": 5000,
+        "enabled": true
+      }
+    ],
+    "ioExtenders": [],
+    "analogInputs": [
+      {
+        "id": "ain_es3c35p_batt",
+        "board": "lcdwiki-es3c35p",
+        "name": "Battery",
+        "pin": 8,
+        "atten": "ADC_11db",
+        "bits": 12,
+        "samples": 8,
+        "pollMs": 2000,
+        "rawMin": 0,
+        "rawMax": 4095,
+        "scaleMin": 0,
+        "scaleMax": 6.2,
+        "formula": "",
+        "unit": "V",
+        "decimals": 2,
+        "smoothing": 0.2
+      }
+    ],
+    "digitalIO": [
+      {
+        "id": "dio_es3c35p_boot",
+        "board": "lcdwiki-es3c35p",
+        "dir": "in",
+        "name": "BootButton",
+        "source": "gpio",
+        "pin": 0,
+        "extenderId": "",
+        "extPin": 0,
+        "pullup": true,
+        "activeLow": true,
+        "debounceMs": 25,
+        "initial": false
+      }
+    ],
+    "audio": {
+      "enabled": true,
+      "output": "es8311",
+      "pins": {
+        "mclk": 17,
+        "bclk": 18,
+        "lrclk": 21,
+        "din": 15,
+        "pa": 1
+      },
+      "paActiveLow": true,
+      "busId": "bus_es3c35p_i2c",
+      "addr": "0x18",
+      "codec": "mp3",
+      "volume": 60,
+      "bufferKb": 32,
+      "ownTask": true,
+      "input": {
+        "enabled": false,
+        "kind": "es8311",
+        "pins": {
+          "data": 16,
+          "bclk": -1,
+          "ws": -1
+        },
+        "gainDb": 36,
+        "channel": "left"
+      }
+    }
+  },
+  "screens": [
+    {
+      "id": "scr_5n0r1hc",
+      "name": "Explorer",
+      "type": "screen",
+      "width": 320,
+      "height": 480,
+      "params": {
+        "temporary": false,
+        "noExport": false
+      },
+      "styles": {
+        "main:default": {
+          "bgColor": "#3A2718"
+        }
+      },
+      "flags": {},
+      "events": [],
+      "children": [
+        {
+          "id": "w_6uv921yo",
+          "type": "image",
+          "name": "Ground",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 480,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "src": "as_6rw61viu",
+            "pivotX": 0,
+            "pivotY": 0,
+            "rotation": 0,
+            "scale": 256,
+            "antialias": true,
+            "offsetX": 0,
+            "offsetY": 0,
+            "scaleX": 256,
+            "scaleY": 256,
+            "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+          },
+          "styles": {},
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_6vae22yz",
+          "type": "label",
+          "name": "Title",
+          "x": 8,
+          "y": 2,
+          "w": 278,
+          "h": 30,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+            "text": "BLOCK EXPLORER",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:32",
+              "textColor": "#FFFFFF",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_6xn924x8",
+          "type": "tabview",
+          "name": "Tabs",
+          "x": 7,
+          "y": 54,
+          "w": 306,
+          "h": 348,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "tabPos": "LV_DIR_TOP",
+            "tabSize": 36,
+            "tabs": "GEAR\nBLOCKS\nFOOD",
+            "tabPad": 0,
+            "activeTab": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "borderWidth": 0,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "btn_main:default": {
+              "bgOpa": 0,
+              "borderWidth": 0,
+              "radius": 0,
+              "padTop": 0,
+              "padBottom": 0,
+              "padLeft": 0,
+              "padRight": 0
+            },
+            "btn_items:default": {
+              "bgOpa": 0,
+              "textFont": "vt323:24",
+              "textColor": "#3C3C3C",
+              "borderWidth": 0,
+              "radius": 0
+            },
+            "btn_items:checked": {
+              "bgColor": "#FFFFFF",
+              "bgOpa": 120,
+              "textColor": "#101010",
+              "borderWidth": 0
+            },
+            "btn_items:pressed": {
+              "bgColor": "#000000",
+              "bgOpa": 40
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": [],
+          "children": [
+            {
+              "id": "w_71mk25t4",
+              "type": "button",
+              "name": "GearPrev",
+              "x": 12,
+              "y": 40,
+              "w": 60,
+              "h": 64,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "<",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6sb41xdv",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:48",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_71mp26fn",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_5xlc51s",
+                    "which": "prev",
+                    "wrap": true
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_71uf27kc",
+              "type": "button",
+              "name": "GearNext",
+              "x": 234,
+              "y": 40,
+              "w": 60,
+              "h": 64,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": ">",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6sb41xdv",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:48",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_71uk2890",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_5xlc51s",
+                    "which": "next",
+                    "wrap": true
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_72292956",
+              "type": "image",
+              "name": "GearIcon",
+              "x": 89,
+              "y": 8,
+              "w": 128,
+              "h": 128,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "src": "as_6sit1yv",
+                "pivotX": 0,
+                "pivotY": 0,
+                "rotation": 0,
+                "scale": 256,
+                "antialias": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "scaleX": 256,
+                "scaleY": 256,
+                "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+              },
+              "styles": {},
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_722d2anx",
+                  "source": "variable",
+                  "variableId": "var_62laj1o",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "url",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "https://blocksitems.com/api/v1/items/minecraft:",
+                  "postfix": "/icon?size=128",
+                  "formula": "",
+                  "audioRef": "",
+                  "fit": "none",
+                  "maxKB": 64
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_729q2bvt",
+              "type": "label",
+              "name": "GearLoading",
+              "x": 89,
+              "y": 112,
+              "w": 128,
+              "h": 24,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "LOADING...",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#FFF3C4",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER",
+                  "bgColor": "#000000",
+                  "bgOpa": 170,
+                  "padTop": 2
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_729u2c1r",
+                  "source": "variable",
+                  "variableId": "var_617tguu",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x == 0",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_72hj2d3p",
+              "type": "label",
+              "name": "GearName",
+              "x": 4,
+              "y": 144,
+              "w": 298,
+              "h": 30,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+                "text": "Iron Sword",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:32",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_72hm2eer",
+                  "source": "variable",
+                  "variableId": "var_62dri9r",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_72pf2fje",
+              "type": "label",
+              "name": "GearSays1",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Flimsy. Bring a spare.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#A32020",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_72pi2gwm",
+                  "source": "variable",
+                  "variableId": "var_62snkob",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x <= 0 || x >= 100",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_72wv2h9d",
+              "type": "label",
+              "name": "GearSays2",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Solid and dependable.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#A85A00",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_72wz2ibc",
+                  "source": "variable",
+                  "variableId": "var_62snkob",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x < 100 || x >= 1000",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_734p2js2",
+              "type": "label",
+              "name": "GearSays3",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Built to outlast you.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#1E7A1E",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_734t2kjo",
+                  "source": "variable",
+                  "variableId": "var_62snkob",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x < 1000",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_73ci2lqs",
+              "type": "label",
+              "name": "GearCap1",
+              "x": 10,
+              "y": 201,
+              "w": 100,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "USES",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_73jz2m0",
+              "type": "bar",
+              "name": "GearBar1",
+              "x": 112,
+              "y": 204,
+              "w": 132,
+              "h": 14,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "min": 0,
+                "max": 2100,
+                "mode": "LV_BAR_MODE_NORMAL",
+                "orientation": "LV_BAR_ORIENTATION_AUTO",
+                "value": 250,
+                "animate": false,
+                "valueStart": 0,
+                "animTime": 0
+              },
+              "styles": {
+                "main:default": {
+                  "bgColor": "#2B2B2B",
+                  "bgOpa": 255,
+                  "radius": 0,
+                  "borderColor": "#141414",
+                  "borderWidth": 2,
+                  "padTop": 2,
+                  "padBottom": 2,
+                  "padLeft": 2,
+                  "padRight": 2
+                },
+                "indicator:default": {
+                  "bgColor": "#7FD12E",
+                  "bgOpa": 255,
+                  "radius": 0
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_73k62n4q",
+                  "source": "variable",
+                  "variableId": "var_62snkob",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "value",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_73ru2oqp",
+              "type": "label",
+              "name": "GearVal1",
+              "x": 248,
+              "y": 201,
+              "w": 50,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "250",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_73ry2ptz",
+                  "source": "variable",
+                  "variableId": "var_62snkob",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_73zb2q13",
+              "type": "label",
+              "name": "GearCap2",
+              "x": 10,
+              "y": 223,
+              "w": 100,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "MAGIC",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_74722rnu",
+              "type": "bar",
+              "name": "GearBar2",
+              "x": 112,
+              "y": 226,
+              "w": 132,
+              "h": 14,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "min": 0,
+                "max": 25,
+                "mode": "LV_BAR_MODE_NORMAL",
+                "orientation": "LV_BAR_ORIENTATION_AUTO",
+                "value": 14,
+                "animate": false,
+                "valueStart": 0,
+                "animTime": 0
+              },
+              "styles": {
+                "main:default": {
+                  "bgColor": "#2B2B2B",
+                  "bgOpa": 255,
+                  "radius": 0,
+                  "borderColor": "#141414",
+                  "borderWidth": 2,
+                  "padTop": 2,
+                  "padBottom": 2,
+                  "padLeft": 2,
+                  "padRight": 2
+                },
+                "indicator:default": {
+                  "bgColor": "#3FA7E0",
+                  "bgOpa": 255,
+                  "radius": 0
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_74792sc9",
+                  "source": "variable",
+                  "variableId": "var_6303lzi",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "value",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_74ey2t65",
+              "type": "label",
+              "name": "GearVal2",
+              "x": 248,
+              "y": 223,
+              "w": 50,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "14",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_74f12u9z",
+                  "source": "variable",
+                  "variableId": "var_6303lzi",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_74mq2v3m",
+              "type": "label",
+              "name": "GearLine",
+              "x": 10,
+              "y": 244,
+              "w": 200,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_DOT",
+                "text": "Rarity: common",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#6A2FB5",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_74mt2w3d",
+                  "source": "variable",
+                  "variableId": "var_6385myt",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "Rarity: ",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_74uj2xbq",
+              "type": "label",
+              "name": "GearAt",
+              "x": 206,
+              "y": 244,
+              "w": 44,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "1",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_74un2yc5",
+                  "source": "variable",
+                  "variableId": "var_63frn9p",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x + 1",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_752c2zxo",
+              "type": "label",
+              "name": "GearOf",
+              "x": 254,
+              "y": 244,
+              "w": 46,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "/ 6",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_752g30ej",
+                  "source": "variable",
+                  "variableId": "var_63nlo9a",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "/ ",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_75a531pq",
+              "type": "button",
+              "name": "GearKey1",
+              "x": 6,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "SWORD",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_75ab32ab",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_5po62bc",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "sword",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_75ae338u",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_5s684id"
+                  }
+                },
+                {
+                  "id": "ev_75af34ed",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_5xlc51s",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_75hz35k9",
+              "type": "button",
+              "name": "GearKey2",
+              "x": 80,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "PICK",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_75i536jh",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_5po62bc",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "pickaxe",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_75i837w8",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_5s684id"
+                  }
+                },
+                {
+                  "id": "ev_75i938oe",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_5xlc51s",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_75pt39oc",
+              "type": "button",
+              "name": "GearKey3",
+              "x": 154,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "SHOVEL",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_75pz3a86",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_5po62bc",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "shovel",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_75q23bv7",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_5s684id"
+                  }
+                },
+                {
+                  "id": "ev_75q43cbx",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_5xlc51s",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_75xo3dlg",
+              "type": "button",
+              "name": "GearKey4",
+              "x": 228,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "HELMET",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_75xu3ebm",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_5po62bc",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "helmet",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_75xy3f7c",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_5s684id"
+                  }
+                },
+                {
+                  "id": "ev_75xz3gzd",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_5xlc51s",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_765l3h6b",
+              "type": "label",
+              "name": "GearProblem",
+              "x": 10,
+              "y": 262,
+              "w": 286,
+              "h": 16,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+                "text": "",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:16",
+                  "textColor": "#A32020",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_765p3ivj",
+                  "source": "variable",
+                  "variableId": "var_61oth9x",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 0
+            },
+            {
+              "id": "w_7qnd3j5q",
+              "type": "button",
+              "name": "BlockPrev",
+              "x": 12,
+              "y": 40,
+              "w": 60,
+              "h": 64,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "<",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6sb41xdv",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:48",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7qnk3khj",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6cdzsf",
+                    "which": "prev",
+                    "wrap": true
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7qv33l67",
+              "type": "button",
+              "name": "BlockNext",
+              "x": 234,
+              "y": 40,
+              "w": 60,
+              "h": 64,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": ">",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6sb41xdv",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:48",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7qva3m86",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6cdzsf",
+                    "which": "next",
+                    "wrap": true
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7r2v3nho",
+              "type": "image",
+              "name": "BlockIcon",
+              "x": 89,
+              "y": 8,
+              "w": 128,
+              "h": 128,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "src": "as_6sqi1zxv",
+                "pivotX": 0,
+                "pivotY": 0,
+                "rotation": 0,
+                "scale": 256,
+                "antialias": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "scaleX": 256,
+                "scaleY": 256,
+                "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+              },
+              "styles": {},
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7r313o72",
+                  "source": "variable",
+                  "variableId": "var_6o7s1i87",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "url",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "https://blocksitems.com/api/v1/blocks/minecraft:",
+                  "postfix": "/icon?size=128",
+                  "formula": "",
+                  "audioRef": "",
+                  "fit": "none",
+                  "maxKB": 64
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7rao3pp3",
+              "type": "label",
+              "name": "BlockLoading",
+              "x": 89,
+              "y": 112,
+              "w": 128,
+              "h": 24,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "LOADING...",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#FFF3C4",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER",
+                  "bgColor": "#000000",
+                  "bgOpa": 170,
+                  "padTop": 2
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7rau3qd",
+                  "source": "variable",
+                  "variableId": "var_6dx812wd",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x == 0",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7rih3rb0",
+              "type": "label",
+              "name": "BlockName",
+              "x": 4,
+              "y": 144,
+              "w": 298,
+              "h": 30,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+                "text": "Copper Ore",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:32",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7ril3sej",
+                  "source": "variable",
+                  "variableId": "var_6o031hav",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7rqa3tq1",
+              "type": "label",
+              "name": "BlockSays1",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Crumbles in your hands.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#1E7A1E",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7rqf3uqc",
+                  "source": "variable",
+                  "variableId": "var_6ofj1j7k",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x <= 0 || x >= 1",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7ry03vcm",
+              "type": "label",
+              "name": "BlockSays2",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Takes a proper swing.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#A85A00",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7ry53wqp",
+                  "source": "variable",
+                  "variableId": "var_6ofj1j7k",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x < 1 || x >= 10",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7s5u3xuw",
+              "type": "label",
+              "name": "BlockSays3",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Tough as bedrock, nearly.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#A32020",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7s5z3yug",
+                  "source": "variable",
+                  "variableId": "var_6ofj1j7k",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x < 10",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7sdm3ze9",
+              "type": "label",
+              "name": "BlockCap1",
+              "x": 10,
+              "y": 201,
+              "w": 100,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "TOUGH",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7slg40mc",
+              "type": "bar",
+              "name": "BlockBar1",
+              "x": 112,
+              "y": 204,
+              "w": 132,
+              "h": 14,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "min": 0,
+                "max": 50,
+                "mode": "LV_BAR_MODE_NORMAL",
+                "orientation": "LV_BAR_ORIENTATION_AUTO",
+                "value": 3,
+                "animate": false,
+                "valueStart": 0,
+                "animTime": 0
+              },
+              "styles": {
+                "main:default": {
+                  "bgColor": "#2B2B2B",
+                  "bgOpa": 255,
+                  "radius": 0,
+                  "borderColor": "#141414",
+                  "borderWidth": 2,
+                  "padTop": 2,
+                  "padBottom": 2,
+                  "padLeft": 2,
+                  "padRight": 2
+                },
+                "indicator:default": {
+                  "bgColor": "#F08A24",
+                  "bgOpa": 255,
+                  "radius": 0
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7slq41fe",
+                  "source": "variable",
+                  "variableId": "var_6ofj1j7k",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "value",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7sta42sh",
+              "type": "label",
+              "name": "BlockVal1",
+              "x": 248,
+              "y": 201,
+              "w": 50,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "3.0",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7ste434z",
+                  "source": "variable",
+                  "variableId": "var_6ofj1j7k",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%.1f",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7t1244qy",
+              "type": "label",
+              "name": "BlockCap2",
+              "x": 10,
+              "y": 223,
+              "w": 100,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "BLAST",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7t8t45li",
+              "type": "bar",
+              "name": "BlockBar2",
+              "x": 112,
+              "y": 226,
+              "w": 132,
+              "h": 14,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "min": 0,
+                "max": 30,
+                "mode": "LV_BAR_MODE_NORMAL",
+                "orientation": "LV_BAR_ORIENTATION_AUTO",
+                "value": 3,
+                "animate": false,
+                "valueStart": 0,
+                "animTime": 0
+              },
+              "styles": {
+                "main:default": {
+                  "bgColor": "#2B2B2B",
+                  "bgOpa": 255,
+                  "radius": 0,
+                  "borderColor": "#141414",
+                  "borderWidth": 2,
+                  "padTop": 2,
+                  "padBottom": 2,
+                  "padLeft": 2,
+                  "padRight": 2
+                },
+                "indicator:default": {
+                  "bgColor": "#E0352B",
+                  "bgOpa": 255,
+                  "radius": 0
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7t9346o4",
+                  "source": "variable",
+                  "variableId": "var_6one1kio",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "value",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7tgn477g",
+              "type": "label",
+              "name": "BlockVal2",
+              "x": 248,
+              "y": 223,
+              "w": 50,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "3.0",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7tgt48n5",
+                  "source": "variable",
+                  "variableId": "var_6one1kio",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%.1f",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7tog491p",
+              "type": "label",
+              "name": "BlockLine",
+              "x": 10,
+              "y": 244,
+              "w": 200,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_DOT",
+                "text": "Needs the right tool.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7tol4abx",
+                  "source": "variable",
+                  "variableId": "var_6ov71lf9",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x == 0",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7tw94bgi",
+              "type": "label",
+              "name": "BlockAt",
+              "x": 206,
+              "y": 244,
+              "w": 44,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "1",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7twe4chz",
+                  "source": "variable",
+                  "variableId": "var_6p2z1mly",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x + 1",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7u414dsj",
+              "type": "label",
+              "name": "BlockOf",
+              "x": 254,
+              "y": 244,
+              "w": 46,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "/ 12",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7u474es2",
+                  "source": "variable",
+                  "variableId": "var_6pal1n2b",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "/ ",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7ubt4fmm",
+              "type": "button",
+              "name": "BlockKey1",
+              "x": 6,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "ORE",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7uc24gbi",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_66pvp6f",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "ore",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_7uc64htf",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_68ixrzh"
+                  }
+                },
+                {
+                  "id": "ev_7uc84icq",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6cdzsf",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7ujl4jw2",
+              "type": "button",
+              "name": "BlockKey2",
+              "x": 80,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "PLANKS",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7ujt4kz4",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_66pvp6f",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "planks",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_7ujy4lrm",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_68ixrzh"
+                  }
+                },
+                {
+                  "id": "ev_7ujz4m5e",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6cdzsf",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7urf4new",
+              "type": "button",
+              "name": "BlockKey3",
+              "x": 154,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "WOOL",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7uro4osg",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_66pvp6f",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "wool",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_7urt4pvb",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_68ixrzh"
+                  }
+                },
+                {
+                  "id": "ev_7urv4q2j",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6cdzsf",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7uz94rwi",
+              "type": "button",
+              "name": "BlockKey4",
+              "x": 228,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "STONE",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7uzi4s2a",
+                  "trigger": "CLICKED",
+                  "action": "set_variable",
+                  "params": {
+                    "variable": "var_66pvp6f",
+                    "mode": "text",
+                    "value": 0,
+                    "text": "stone",
+                    "delta": 1,
+                    "expr": "",
+                    "source": ""
+                  }
+                },
+                {
+                  "id": "ev_7uzn4tuh",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_68ixrzh"
+                  }
+                },
+                {
+                  "id": "ev_7uzp4udz",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6cdzsf",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7v734vb",
+              "type": "label",
+              "name": "BlockProblem",
+              "x": 10,
+              "y": 262,
+              "w": 286,
+              "h": 16,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+                "text": "",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:16",
+                  "textColor": "#A32020",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7v784wca",
+                  "source": "variable",
+                  "variableId": "var_6eeg13gv",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 1
+            },
+            {
+              "id": "w_7xsd4x12",
+              "type": "button",
+              "name": "FoodPrev",
+              "x": 12,
+              "y": 40,
+              "w": 60,
+              "h": 64,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "<",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6sb41xdv",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:48",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7xsm4yep",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6log163d",
+                    "which": "prev",
+                    "wrap": true
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7y044zis",
+              "type": "button",
+              "name": "FoodNext",
+              "x": 234,
+              "y": 40,
+              "w": 60,
+              "h": 64,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": ">",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6sb41xdv",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:48",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_7y0e506m",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6log163d",
+                    "which": "next",
+                    "wrap": true
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7y7z518u",
+              "type": "image",
+              "name": "FoodIcon",
+              "x": 89,
+              "y": 8,
+              "w": 128,
+              "h": 128,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "src": "as_6sy020tj",
+                "pivotX": 0,
+                "pivotY": 0,
+                "rotation": 0,
+                "scale": 256,
+                "antialias": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "scaleX": 256,
+                "scaleY": 256,
+                "innerAlign": "LV_IMAGE_ALIGN_DEFAULT"
+              },
+              "styles": {},
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7y8752hu",
+                  "source": "variable",
+                  "variableId": "var_6pqd1pxd",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "url",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "https://blocksitems.com/api/v1/items/minecraft:",
+                  "postfix": "/icon?size=128",
+                  "formula": "",
+                  "audioRef": "",
+                  "fit": "none",
+                  "maxKB": 64
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7yfv5342",
+              "type": "label",
+              "name": "FoodLoading",
+              "x": 89,
+              "y": 112,
+              "w": 128,
+              "h": 24,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "LOADING...",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#FFF3C4",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER",
+                  "bgColor": "#000000",
+                  "bgOpa": 170,
+                  "padTop": 2
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7yg354wt",
+                  "source": "variable",
+                  "variableId": "var_6n811fyu",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x == 0",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7ynr55os",
+              "type": "label",
+              "name": "FoodName",
+              "x": 4,
+              "y": 144,
+              "w": 298,
+              "h": 30,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+                "text": "Apple",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:32",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7yny56sa",
+                  "source": "variable",
+                  "variableId": "var_6pic1oge",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7yvp57d8",
+              "type": "label",
+              "name": "FoodSays1",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "Barely a nibble.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#A32020",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7yvw58b3",
+                  "source": "variable",
+                  "variableId": "var_6pyi1qny",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x <= 0 || x >= 4",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7z3l59p0",
+              "type": "label",
+              "name": "FoodSays2",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "A decent bite.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#A85A00",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7z3r5ark",
+                  "source": "variable",
+                  "variableId": "var_6pyi1qny",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x < 4 || x >= 8",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7zbh5b6i",
+              "type": "label",
+              "name": "FoodSays3",
+              "x": 4,
+              "y": 174,
+              "w": 298,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": true,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "A proper feast.",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#1E7A1E",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7zbo5ccz",
+                  "source": "variable",
+                  "variableId": "var_6pyi1qny",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "hidden",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x < 8",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7zja5de9",
+              "type": "label",
+              "name": "FoodCap1",
+              "x": 10,
+              "y": 201,
+              "w": 100,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "HUNGER",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7zqr5e79",
+              "type": "bar",
+              "name": "FoodBar1",
+              "x": 112,
+              "y": 204,
+              "w": 132,
+              "h": 14,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "min": 0,
+                "max": 20,
+                "mode": "LV_BAR_MODE_NORMAL",
+                "orientation": "LV_BAR_ORIENTATION_AUTO",
+                "value": 4,
+                "animate": false,
+                "valueStart": 0,
+                "animTime": 0
+              },
+              "styles": {
+                "main:default": {
+                  "bgColor": "#2B2B2B",
+                  "bgOpa": 255,
+                  "radius": 0,
+                  "borderColor": "#141414",
+                  "borderWidth": 2,
+                  "padTop": 2,
+                  "padBottom": 2,
+                  "padLeft": 2,
+                  "padRight": 2
+                },
+                "indicator:default": {
+                  "bgColor": "#F08A24",
+                  "bgOpa": 255,
+                  "radius": 0
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7zr55fkh",
+                  "source": "variable",
+                  "variableId": "var_6pyi1qny",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "value",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_7zyn5g9v",
+              "type": "label",
+              "name": "FoodVal1",
+              "x": 248,
+              "y": 201,
+              "w": 50,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "4",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_7zyu5han",
+                  "source": "variable",
+                  "variableId": "var_6pyi1qny",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_806f5igu",
+              "type": "label",
+              "name": "FoodCap2",
+              "x": 10,
+              "y": 223,
+              "w": 100,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "KEEPS",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_80eb5jeh",
+              "type": "bar",
+              "name": "FoodBar2",
+              "x": 112,
+              "y": 226,
+              "w": 132,
+              "h": 14,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "min": 0,
+                "max": 20,
+                "mode": "LV_BAR_MODE_NORMAL",
+                "orientation": "LV_BAR_ORIENTATION_AUTO",
+                "value": 2,
+                "animate": false,
+                "valueStart": 0,
+                "animTime": 0
+              },
+              "styles": {
+                "main:default": {
+                  "bgColor": "#2B2B2B",
+                  "bgOpa": 255,
+                  "radius": 0,
+                  "borderColor": "#141414",
+                  "borderWidth": 2,
+                  "padTop": 2,
+                  "padBottom": 2,
+                  "padLeft": 2,
+                  "padRight": 2
+                },
+                "indicator:default": {
+                  "bgColor": "#7FD12E",
+                  "bgOpa": 255,
+                  "radius": 0
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_80ep5kc7",
+                  "source": "variable",
+                  "variableId": "var_6q6f1r7l",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "value",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_80m85l2m",
+              "type": "label",
+              "name": "FoodVal2",
+              "x": 248,
+              "y": 223,
+              "w": 50,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "2.4",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_80mf5mxg",
+                  "source": "variable",
+                  "variableId": "var_6q6f1r7l",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%.1f",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_80u25nz1",
+              "type": "label",
+              "name": "FoodLine",
+              "x": 10,
+              "y": 244,
+              "w": 200,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_DOT",
+                "text": "Stacks to 64",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#262626",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_80u95oqt",
+                  "source": "variable",
+                  "variableId": "var_6qea1sep",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "Stacks to ",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_811y5pnn",
+              "type": "label",
+              "name": "FoodAt",
+              "x": 206,
+              "y": 244,
+              "w": 44,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "1",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_RIGHT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_81255qn5",
+                  "source": "variable",
+                  "variableId": "var_6qm51txw",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "x + 1",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_819t5r7a",
+              "type": "label",
+              "name": "FoodOf",
+              "x": 254,
+              "y": 244,
+              "w": 46,
+              "h": 20,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_WRAP",
+                "text": "/ 40",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:20",
+                  "textColor": "#5A5A5A",
+                  "textAlign": "LV_TEXT_ALIGN_LEFT"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_81a15s8q",
+                  "source": "variable",
+                  "variableId": "var_6qtw1uh5",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "%d",
+                  "prefix": "/ ",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_81hq5tcz",
+              "type": "button",
+              "name": "FoodKey1",
+              "x": 43,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "FIRST",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_81i15usx",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6log163d",
+                    "which": "first",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_81pi5v1o",
+              "type": "button",
+              "name": "FoodKey2",
+              "x": 117,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "LAST",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_81pu5wfe",
+                  "trigger": "CLICKED",
+                  "action": "list_select",
+                  "params": {
+                    "list": "var_6log163d",
+                    "which": "last",
+                    "wrap": false
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_81xf5x9q",
+              "type": "button",
+              "name": "FoodKey3",
+              "x": 191,
+              "y": 278,
+              "w": 70,
+              "h": 34,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "text": "RELOAD",
+                "icon": "",
+                "iconPos": "left",
+                "iconSize": 20,
+                "iconGap": 6,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "bgOpa": 0,
+                  "bgImageSrc": "as_6s3l1wcw",
+                  "borderWidth": 0,
+                  "shadowWidth": 0,
+                  "radius": 0,
+                  "textFont": "vt323:20",
+                  "textColor": "#FFFFFF"
+                },
+                "main:pressed": {
+                  "bgImageRecolor": "#000000",
+                  "bgImageRecolorOpa": 90,
+                  "textColor": "#FFF3C4"
+                }
+              },
+              "flags": {},
+              "layout": {},
+              "events": [
+                {
+                  "id": "ev_81xr5yxr",
+                  "trigger": "CLICKED",
+                  "action": "web_request",
+                  "params": {
+                    "source": "web_6foh151d"
+                  }
+                }
+              ],
+              "bindings": [],
+              "children": [],
+              "tabIndex": 2
+            },
+            {
+              "id": "w_825b5zn8",
+              "type": "label",
+              "name": "FoodProblem",
+              "x": 10,
+              "y": 262,
+              "w": 286,
+              "h": 16,
+              "align": "LV_ALIGN_TOP_LEFT",
+              "widthMode": "px",
+              "heightMode": "px",
+              "hidden": false,
+              "locked": false,
+              "params": {
+                "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+                "text": "",
+                "recolor": false,
+                "translate": false
+              },
+              "styles": {
+                "main:default": {
+                  "textFont": "vt323:16",
+                  "textColor": "#A32020",
+                  "textAlign": "LV_TEXT_ALIGN_CENTER"
+                }
+              },
+              "flags": {
+                "LV_OBJ_FLAG_CLICKABLE": false,
+                "LV_OBJ_FLAG_SCROLLABLE": false
+              },
+              "layout": {},
+              "events": [],
+              "bindings": [
+                {
+                  "id": "bind_825j60lv",
+                  "source": "variable",
+                  "variableId": "var_6npy1gbu",
+                  "sourceNodeId": "",
+                  "sourceProperty": "",
+                  "property": "text",
+                  "seriesIndex": 0,
+                  "direction": "read",
+                  "format": "",
+                  "prefix": "",
+                  "postfix": "",
+                  "formula": "",
+                  "audioRef": ""
+                }
+              ],
+              "tabIndex": 2
+            }
+          ]
+        },
+        {
+          "id": "w_84eo61x8",
+          "type": "radioicon",
+          "name": "Radio",
+          "x": 10,
+          "y": 416,
+          "w": 26,
+          "h": 26,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "list": "var_84eo63cg",
+            "nameField": "f_name",
+            "urlField": "f_url",
+            "genreField": "f_genre",
+            "cardFolder": "",
+            "cardEnds": "next",
+            "cardGenre": "On the card",
+            "playlistFrom": "none",
+            "playlistUrl": "",
+            "playlistList": "",
+            "playlistField": "",
+            "playlistGenre": "From the playlist",
+            "size": 26,
+            "stopColor": "#2A1A0E",
+            "loadColor": "#FFF3C4",
+            "flashMs": 400,
+            "playColor": "#FFFFFF",
+            "errorColor": "#FF6B5E"
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_88jo64uf",
+          "type": "label",
+          "name": "Tune",
+          "x": 50,
+          "y": 419,
+          "w": 184,
+          "h": 20,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+            "text": "Public Domain Classical",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:20",
+              "textColor": "#FFF3C4",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bind_88jw65l6",
+              "source": "audio",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "",
+              "audioRef": "title"
+            }
+          ]
+        },
+        {
+          "id": "w_88rj66gm",
+          "type": "button",
+          "name": "Music",
+          "x": 244,
+          "y": 412,
+          "w": 70,
+          "h": 34,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "text": "MUSIC",
+            "icon": "",
+            "iconPos": "left",
+            "iconSize": 20,
+            "iconGap": 6,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "bgOpa": 0,
+              "bgImageSrc": "as_6s3l1wcw",
+              "borderWidth": 0,
+              "shadowWidth": 0,
+              "radius": 0,
+              "textFont": "vt323:20",
+              "textColor": "#FFFFFF"
+            },
+            "main:pressed": {
+              "bgImageRecolor": "#000000",
+              "bgImageRecolorOpa": 90,
+              "textColor": "#FFF3C4"
+            },
+            "main:checked": {
+              "textColor": "#B6FF8A"
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev_88rw67np",
+              "trigger": "CLICKED",
+              "action": "audio_play",
+              "params": {
+                "mode": "toggle",
+                "station": "",
+                "url": "http://relay.publicdomainradio.org/classical.mp3",
+                "variable": ""
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "id": "bind_88s168ju",
+              "source": "audio",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "checked",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "",
+              "audioRef": "playing"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "w_88zv691w",
+          "type": "icon",
+          "name": "Loud",
+          "x": 12,
+          "y": 450,
+          "w": 22,
+          "h": 22,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "icon": "speaker",
+            "size": 22
+          },
+          "styles": {
+            "main:default": {
+              "textColor": "#3A2718"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_897n6av0",
+          "type": "slider",
+          "name": "Volume",
+          "x": 50,
+          "y": 455,
+          "w": 180,
+          "h": 12,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "min": 0,
+            "max": 100,
+            "mode": "LV_SLIDER_MODE_NORMAL",
+            "value": 60,
+            "valueLeft": 0
+          },
+          "styles": {
+            "main:default": {
+              "bgColor": "#3A2718",
+              "bgOpa": 255,
+              "radius": 0
+            },
+            "indicator:default": {
+              "bgColor": "#7FD12E",
+              "bgOpa": 255,
+              "radius": 0
+            },
+            "knob:default": {
+              "bgColor": "#E6E6E6",
+              "bgOpa": 255,
+              "radius": 0,
+              "borderColor": "#141414",
+              "borderWidth": 2,
+              "padTop": 5,
+              "padBottom": 5,
+              "padLeft": 3,
+              "padRight": 3
+            }
+          },
+          "flags": {},
+          "layout": {},
+          "events": [
+            {
+              "id": "ev_89826brw",
+              "trigger": "VALUE_CHANGED",
+              "action": "audio_volume",
+              "params": {
+                "mode": "fromWidget",
+                "source": "w_897n6av0",
+                "level": 60,
+                "step": 10
+              }
+            }
+          ],
+          "bindings": []
+        },
+        {
+          "id": "w_89fk6cf4",
+          "type": "label",
+          "name": "TuneProblem",
+          "x": 244,
+          "y": 452,
+          "w": 70,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+            "text": "",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:16",
+              "textColor": "#5A1010",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bind_89fs6dde",
+              "source": "audio",
+              "variableId": "",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "",
+              "audioRef": "error"
+            }
+          ]
+        },
+        {
+          "id": "w_8etz6e3p",
+          "type": "wifiportal",
+          "name": "Wifi",
+          "x": 290,
+          "y": 6,
+          "w": 24,
+          "h": 24,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "apSsid": "Block-Explorer",
+            "apPassword": "",
+            "when": "needed",
+            "title": "Block Explorer",
+            "autoConnect": true,
+            "timeout": 20,
+            "size": 24,
+            "offColor": "#1E4A14",
+            "waitColor": "#FFFFFF",
+            "flashMs": 400,
+            "phoneColor": "#FFF3C4",
+            "joinColor": "#FFE14A",
+            "joinedColor": "#FFFFFF",
+            "troubleColor": "#FF6B5E"
+          },
+          "styles": {},
+          "flags": {},
+          "layout": {},
+          "events": [],
+          "bindings": []
+        },
+        {
+          "id": "w_8hv06hat",
+          "type": "label",
+          "name": "WifiSays",
+          "x": 10,
+          "y": 30,
+          "w": 250,
+          "h": 16,
+          "align": "LV_ALIGN_TOP_LEFT",
+          "widthMode": "px",
+          "heightMode": "px",
+          "hidden": false,
+          "locked": false,
+          "params": {
+            "longMode": "LV_LABEL_LONG_SCROLL_CIRCULAR",
+            "text": "",
+            "recolor": false,
+            "translate": false
+          },
+          "styles": {
+            "main:default": {
+              "textFont": "vt323:16",
+              "textColor": "#E6FFD6",
+              "textAlign": "LV_TEXT_ALIGN_LEFT"
+            }
+          },
+          "flags": {
+            "LV_OBJ_FLAG_CLICKABLE": false,
+            "LV_OBJ_FLAG_SCROLLABLE": false
+          },
+          "layout": {},
+          "events": [],
+          "bindings": [
+            {
+              "id": "bind_8hv86iw5",
+              "source": "variable",
+              "variableId": "var_8hg16fbd",
+              "sourceNodeId": "",
+              "sourceProperty": "",
+              "property": "text",
+              "seriesIndex": 0,
+              "direction": "read",
+              "format": "",
+              "prefix": "",
+              "postfix": "",
+              "formula": "",
+              "audioRef": ""
+            }
+          ]
+        }
+      ],
+      "bindings": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "as_6rw61viu",
+      "name": "ground.png",
+      "varName": "ui_img_ground",
+      "dataUrl": "data:image/png;base64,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",
+      "width": 320,
+      "height": 480,
+      "storage": "c_array",
+      "format": "RGB565",
+      "path": "ground.bin"
+    },
+    {
+      "id": "as_6s3l1wcw",
+      "name": "key.png",
+      "varName": "ui_img_key",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAAAiCAIAAABtKTifAAAB2UlEQVR42u1ZMW4CMRA0kYs7KZFASp5NlT+koyU/II9JQUEkX+EigrHI2Os5aLnNFhzy4bVvxzMeH6v16zosK57C4iLisvvYPfRjbN+3IYTD12HRKCH2n/vm9vA8nC/5/DG+jCGElNL17jj+tfD3ElmN04/pZ2pGnKapOxO0owXj+uASx+Zt07Sg9umUrj1u4BPaWnKovgof22sYhmZunlBCnexzq7pi9Vs+VKufeTK0+e1YmJHFlteInZsnlBQrjt/Hbo1Zcyo+mCirP7ZKaFW03I33zhpz84QSnhiKV6HBNTZRMLzgw3sLr3L+jUTA7H7MwM4e5c7jVWhYXkXDN9IfrhkjXPrm0EWeFQ85gSRQso6BV4rSVSfuIbaMsirE6sftSi07inpBmLnBDJQZYrsLqRE9eTzUEiub9UqpDWsUMnAvW0uVhzMwkytMcstDfyhxbawnqE41wmvNO4mOYxA+k/cldglo8cqleQRk7bPw1KSH92iaZYt1JJxT5fHBpXvUTJ1hlOeYd2XIjL52pXSwcvoeTykJ14YrVHkI4dnUOdQ6tMKxU+qrWW5xnncqnjweqmVrw55A4al4eoMPMXTfSdg3TdXpyxFKeKe8jFggSqv//5ceIH4BmxdauhlnnqQAAAAASUVORK5CYII=",
+      "width": 70,
+      "height": 34,
+      "storage": "c_array",
+      "format": "RGB565",
+      "path": "key.bin"
+    },
+    {
+      "id": "as_6sb41xdv",
+      "name": "arrow.png",
+      "varName": "ui_img_arrow",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAABACAIAAADJfoOfAAAC2klEQVR42u1aO04kMRR8oA7cEkggsccm4g5kXIEECS7BDQgIZqXuwMEKbO2WXa88jYQQ/diX0OofM+Vyuep5Ti6uLmxvdWo7rKn8ubu9++Yf9Prm2swenx53jnSp+4d7M5vn2cyWZfl7XOr15dXM0lnq7im1/l7frqbUvbWef38Kjz9QORKnsQqil78uOyzxzHJYuqcRP0S0Yl/uSelTPmMUpAtCzFfkt/ecuYiuq+Bx/neVR3XM/ihIq2IeK8XgcSs1n4PmTDCqPEPSSG0CIJ37c4XHrMrlTsS43jMcDXmVuTuZy/UwSE893vVbZtIBYjAyFd8wXv+kcud+NEKqB51DjJnfDuOFkjgMnnrNrrrxfqzGKop6FDVFpuJ35bnMqsL6UHRAlVo1A+v0RCtf9jna8DiP5gM7GS7UY9SK8N5jEnzKvQ8p7MdEo3ByFAZYi7xnVY7u8phP1aMB41lbUCUQ1/oUeT3WpS0JMgrSKmmjpvKsZ3RxViC6OAeUuv8MpLdktUZ9ASccJSe9f3BmqdU0IqcbZ3fozzQjk23A70bRUzraQ2oSZMTkYqNsd0QB2BkLDXZGaehz4vbynAySrWMkYtagzlmD8FNuTrrqdQ3NaeYrY4B6sqUHxymdPR1qc3l/1ennSEgr18soNr5i9l0bJs5GJcTKgO+s+xDnc1CdHic51Q1Ch80dPdQKNTJqlHjfJ5h6qJVpovwMiLLn5kRT7ufeqcrzKi/uH+mxyiIXeQesPpXN9RhH0j56jw0d1/0jvX0vVfXocbeq8STZz+HKl6Orid73YB4r1VTZ0fEqlCnxPP+v8L082nNh3ZDObqzxlGt47eTcFHdvnL0VHh9xduOVlXYoFddVtzZYRjz43pf9rsM88RSOktoPl2tzWE473iD7qyDnPF4Lt+9ZocJE53TTs0t9Gne6SuRYUE8aNgPvlW+RYx+K0+X3hXupXSJ98v9XvV9UfwCFKD8xvll4MgAAAABJRU5ErkJggg==",
+      "width": 60,
+      "height": 64,
+      "storage": "c_array",
+      "format": "RGB565",
+      "path": "arrow.bin"
+    },
+    {
+      "id": "as_6sit1yv",
+      "name": "blade.png",
+      "varName": "ui_img_blade",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAACA0lEQVR42u3dMUuCURSAYQ2H1qDBRsfcWwSXxjbnxmhr9FeEjU3RT6iGoLHRJXDMJShI0M3+gU2B07nBtT71Ps/6oeTHy5Fz0azXWGvN5uHiL59/xy0umwAEgAAQAAJAAJSm7has954/nI7Cx1+9jcPrd91TEwABIAAEgAAQAALgR8Mt2Ow9//lxaAIgAASAABAAAkAA/JbPA2z4nj+/vA6vz2bjugmAABAAAkAACAAB4BygjD3fBEAACAABIAAEgABwDlDOnm8CIAAEgAAQAAJAAJR0DlD6nm8CIAAEgAAQAAJAAKzyHCD3d+1y92B7vgmAABAAAkAACAABsLpzgNSe/f5wEO/RT6/h9bObvawXYM83ARAAAkAACAABIABWdw5Q9TnB8Uk7vN7fH9jzTQAEgAAQAAJAAAiAfzoHqPqcICX1eYNt3/NNAASAABAAAkAACIAljb/e8/vd3fDxrd60Fp8TtLPOCVLnDK1ebVHyOYEJ4C0AASAABIAAEABFyf7/AKk9f/T5Fe/xH/HjU3t46u+7PZ9n3aBt/zyBCeAtAAEgAASAABAAZZ0DpPbo+178f/iGL/H37weTi0r36Kp/z8AEQAAIAAEgAASAAFgjye8FpPb8zlEnfoJJtS+w9O//mwAIAAEgAASAABAAS7K/F2APNwEQAAJAAAgAASAANsY3lkG1rMHDyfYAAAAASUVORK5CYII=",
+      "width": 128,
+      "height": 128,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "blade.bin"
+    },
+    {
+      "id": "as_6sqi1zxv",
+      "name": "brick.png",
+      "varName": "ui_img_brick",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAACTklEQVR42u3dIU8cQRTA8YXwAYrbdZysqMSQYPBVSIJqgsM1VUgUwVU2pwiyCo8hISTIihWIw10dlZV8gXniJXO3c+3vL4fL7Oz98172cfN2tvr+Y4fp2PYVEEAACCAABBCA9bMT/eHi6ro4/vhwXxw/ODxKXfj+w2VxfPl9KI6fnH6pMn+WWuu5/PZVBEhBIIAAEEAACGi+Doieo4f+uDg+voy5K+/nPl5r/uH5OFcHdI911iMCpCAQQAAIIAAEbEAdkH1ebo1NWb8IIIAAEEAACCAAE7AV9QfMPukbqMni1ygCpCAQQAAIIAAEtEL4e0C0/z3qD1i8Lorjw/myOH7052KlN3Z7M1/peqJ9U9E8+gOkIBBAAAggAARsQh0Q7X/f7YdcHRDszxm78vxvv5ep6y73fwZ3MFRZTxfOXmceESAFEQACCAABBKClOiAiek6vRfS8Hz6PB8/1UX/vqgnrkh8iQAoCAQSAAAJAQDPoD1gT+gOkIBBAAAggAAQ0RPh7wGxvlpro7+fy/9+z++6jff3Z9/XXIrueqG9gcSYCpCAQQAAIIAAEtF8HZPfnvN0dFMfHvs579rPngq36vaFR/0TUN9B1cxEgBYEAAkAAASCg+TogS7ZuCPfRP+X6e8N+hX6aLzTbPyECpCACQAABIIAATID+gDWhP0AKAgEEgAACQEBD/HfnB2T7DLLnBEQ4P0AKAgEEgAACQMAm1AFTnR+QJXt+QHRfXThLbv3xekSAFAQCCAABBICAZgj3BUEEEAACCAABBICAf5Z3odqXidmCumgAAAAASUVORK5CYII=",
+      "width": 128,
+      "height": 128,
+      "storage": "c_array",
+      "format": "RGB565",
+      "path": "brick.bin"
+    },
+    {
+      "id": "as_6sy020tj",
+      "name": "berries.png",
+      "varName": "ui_img_berries",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABz0lEQVR42u3dIU4DQRSA4S2pwOLKEZAIjsABSBWaG1SgKrkCsmdAEBQJFoGoRCJZh0WQFAtmRrzs9m3n+yx0w5Y/M3kDbbsOAAAAaMXMU1C2WJztIo/v+/fUz/GRX3HbBCAABIAAEAACwDmAOf+fm+fY9TeXuc8JrAC2AASAABAAAkAANGXe+py/vP2uXOG4+NXta+zxVgAEgAAQAAJAAAgA5wDjzfn3q49Z5PrZ53wrAAJAAAgAASAABMAf6V8XMPScf+g/nxUAASAABIAAEAACINM5wNTn6KnfnxXAFoAAEAACQAAIAOcAY87BUdnfjz/7/VsBbAEIAAEgAASAAGhK+P0BanPu59V5eY5925avf1F+/OlDt9vnOcHU798KYAtAAAgAASAABEBTqjNydM7tVuvyHHy9jM3h1Tm5PGfX5uRDv38rgC0AASAABIAAEABNGfzzAqJzbs3m8aXyHSd7fYKz378VwBaAABAAAkAACADnAJk89V9N/4KGvn8rgC0AASAABIAAEABNCb92vvZ/83fzYefY9U/57937fn+A7PdvBbAFIAAEgAAQAALAOcCYc3KUzwvweQEIAAEgAASAABAAAAAAAAAAAEDDfgEuMHsgio2TiQAAAABJRU5ErkJggg==",
+      "width": 128,
+      "height": 128,
+      "storage": "c_array",
+      "format": "RGB565A8",
+      "path": "berries.bin"
+    }
+  ],
+  "fonts": [],
+  "fs": {
+    "type": "spiffs",
+    "letter": "S",
+    "autoFormat": true
+  },
+  "variables": [
+    {
+      "id": "var_5po62bc",
+      "name": "Find",
+      "type": "string",
+      "initial": "sword",
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false,
+      "len": 24
+    },
+    {
+      "id": "var_5xlc51s",
+      "name": "Gear",
+      "type": "list",
+      "rows": [],
+      "capacity": 24,
+      "of": "object",
+      "fields": [
+        {
+          "id": "fld_5xlc9z9",
+          "name": "Path",
+          "type": "string"
+        },
+        {
+          "id": "fld_5xlcav5",
+          "name": "Display_name",
+          "type": "string"
+        },
+        {
+          "id": "fld_5xlccsh",
+          "name": "Max_stack_size",
+          "type": "int"
+        },
+        {
+          "id": "fld_5xlcdh4",
+          "name": "Max_damage",
+          "type": "int"
+        },
+        {
+          "id": "fld_5xujevv",
+          "name": "Enchantment_value",
+          "type": "int"
+        },
+        {
+          "id": "fld_5xukfuk",
+          "name": "Rarity",
+          "type": "string"
+        }
+      ],
+      "saveToConfig": false
+    },
+    {
+      "id": "var_617tguu",
+      "name": "gear_busy",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "web",
+        "ref": "web_5s684id",
+        "channel": "@busy"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_61oth9x",
+      "name": "gear_error",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "web",
+        "ref": "web_5s684id",
+        "channel": "@error"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_62dri9r",
+      "name": "gearName",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_5xlc51s",
+        "channel": "fld_5xlcav5"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_62laj1o",
+      "name": "gearPath",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_5xlc51s",
+        "channel": "fld_5xlc9z9"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_62snkob",
+      "name": "gearUses",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_5xlc51s",
+        "channel": "fld_5xlcdh4"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6303lzi",
+      "name": "gearMagic",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_5xlc51s",
+        "channel": "fld_5xujevv"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6385myt",
+      "name": "gearRarity",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_5xlc51s",
+        "channel": "fld_5xukfuk"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 16
+    },
+    {
+      "id": "var_63frn9p",
+      "name": "gearAt",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_5xlc51s",
+        "channel": "@index"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_63nlo9a",
+      "name": "gearCount",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_5xlc51s",
+        "channel": "@count"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_66pvp6f",
+      "name": "Dig",
+      "type": "string",
+      "initial": "ore",
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "none",
+        "ref": "",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false,
+      "len": 24
+    },
+    {
+      "id": "var_6cdzsf",
+      "name": "Blocks",
+      "type": "list",
+      "rows": [],
+      "capacity": 24,
+      "of": "object",
+      "fields": [
+        {
+          "id": "fld_6cdzwyx",
+          "name": "Path",
+          "type": "string"
+        },
+        {
+          "id": "fld_6cdzxdb",
+          "name": "Display_name",
+          "type": "string"
+        },
+        {
+          "id": "fld_6cdzzns",
+          "name": "Explosion_resistance",
+          "type": "float"
+        },
+        {
+          "id": "fld_6cdz10bb",
+          "name": "Destroy_speed",
+          "type": "float"
+        },
+        {
+          "id": "fld_6cng11dn",
+          "name": "Requires_correct_tool",
+          "type": "bool"
+        }
+      ],
+      "saveToConfig": false
+    },
+    {
+      "id": "var_6dx812wd",
+      "name": "blocks_busy",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "web",
+        "ref": "web_68ixrzh",
+        "channel": "@busy"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6eeg13gv",
+      "name": "blocks_error",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "web",
+        "ref": "web_68ixrzh",
+        "channel": "@error"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_6log163d",
+      "name": "Food",
+      "type": "list",
+      "rows": [],
+      "capacity": 40,
+      "of": "object",
+      "fields": [
+        {
+          "id": "fld_6log182p",
+          "name": "Name",
+          "type": "string"
+        },
+        {
+          "id": "fld_6log19yi",
+          "name": "StackSize",
+          "type": "int"
+        },
+        {
+          "id": "fld_6log1abw",
+          "name": "DisplayName",
+          "type": "string"
+        },
+        {
+          "id": "fld_6log1b85",
+          "name": "FoodPoints",
+          "type": "int"
+        },
+        {
+          "id": "fld_6log1crs",
+          "name": "Saturation",
+          "type": "float"
+        }
+      ],
+      "saveToConfig": false
+    },
+    {
+      "id": "var_6n811fyu",
+      "name": "food_busy",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "web",
+        "ref": "web_6foh151d",
+        "channel": "@busy"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6npy1gbu",
+      "name": "food_error",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "web",
+        "ref": "web_6foh151d",
+        "channel": "@error"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_6o031hav",
+      "name": "blockName",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6cdzsf",
+        "channel": "fld_6cdzxdb"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_6o7s1i87",
+      "name": "blockPath",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6cdzsf",
+        "channel": "fld_6cdzwyx"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_6ofj1j7k",
+      "name": "blockHard",
+      "type": "float",
+      "initial": 0,
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6cdzsf",
+        "channel": "fld_6cdz10bb"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6one1kio",
+      "name": "blockBlast",
+      "type": "float",
+      "initial": 0,
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6cdzsf",
+        "channel": "fld_6cdzzns"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6ov71lf9",
+      "name": "blockTool",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6cdzsf",
+        "channel": "fld_6cng11dn"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6p2z1mly",
+      "name": "blockAt",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6cdzsf",
+        "channel": "@index"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6pal1n2b",
+      "name": "blockCount",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6cdzsf",
+        "channel": "@count"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6pic1oge",
+      "name": "foodName",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6log163d",
+        "channel": "fld_6log1abw"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_6pqd1pxd",
+      "name": "foodId",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6log163d",
+        "channel": "fld_6log182p"
+      },
+      "formula": "",
+      "persist": false,
+      "len": 48
+    },
+    {
+      "id": "var_6pyi1qny",
+      "name": "foodPoints",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6log163d",
+        "channel": "fld_6log1b85"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6q6f1r7l",
+      "name": "foodSat",
+      "type": "float",
+      "initial": 0,
+      "unit": "",
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6log163d",
+        "channel": "fld_6log1crs"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6qea1sep",
+      "name": "foodStack",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6log163d",
+        "channel": "fld_6log19yi"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6qm51txw",
+      "name": "foodAt",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6log163d",
+        "channel": "@index"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_6qtw1uh5",
+      "name": "foodCount",
+      "type": "int",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "item",
+        "ref": "var_6log163d",
+        "channel": "@count"
+      },
+      "formula": "",
+      "persist": false
+    },
+    {
+      "id": "var_84eo63cg",
+      "name": "Stations",
+      "type": "list",
+      "of": "object",
+      "fields": [
+        {
+          "id": "f_name",
+          "name": "Name",
+          "type": "string"
+        },
+        {
+          "id": "f_url",
+          "name": "URL",
+          "type": "string"
+        },
+        {
+          "id": "f_genre",
+          "name": "Genre",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        {
+          "id": "item_84eo62ta",
+          "values": {
+            "f_name": "Public Domain Classical",
+            "f_url": "http://relay.publicdomainradio.org/classical.mp3",
+            "f_genre": "Classical"
+          }
+        }
+      ],
+      "saveToConfig": false
+    },
+    {
+      "id": "var_8hg16fbd",
+      "name": "wifiSays",
+      "type": "string",
+      "initial": "",
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "wifi",
+        "ref": "setup_status",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false,
+      "len": 224
+    },
+    {
+      "id": "var_8hnl6gac",
+      "name": "online",
+      "type": "bool",
+      "initial": 0,
+      "unit": "",
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "source": {
+        "kind": "wifi",
+        "ref": "connected",
+        "channel": ""
+      },
+      "formula": "",
+      "persist": false
+    }
+  ],
+  "automations": [
+    {
+      "id": "auto_8jk66jvr",
+      "name": "Music_when_online",
+      "enabled": true,
+      "trigger": {
+        "kind": "variable_changed",
+        "params": {
+          "variable": "var_8hnl6gac",
+          "mode": "equals",
+          "value": 1
+        }
+      },
+      "actions": [
+        {
+          "id": "act_8jka6ks9",
+          "action": "audio_play",
+          "params": {
+            "mode": "station",
+            "station": "item_84eo62ta",
+            "url": "http://",
+            "variable": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto_8jrp6l5w",
+      "name": "First_gear",
+      "enabled": true,
+      "trigger": {
+        "kind": "variable_changed",
+        "params": {
+          "variable": "var_63nlo9a",
+          "mode": "any",
+          "value": 0
+        }
+      },
+      "actions": [
+        {
+          "id": "act_8jrs6mqh",
+          "action": "list_select",
+          "params": {
+            "list": "var_5xlc51s",
+            "which": "first",
+            "wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto_8jzk6nw4",
+      "name": "First_block",
+      "enabled": true,
+      "trigger": {
+        "kind": "variable_changed",
+        "params": {
+          "variable": "var_6pal1n2b",
+          "mode": "any",
+          "value": 0
+        }
+      },
+      "actions": [
+        {
+          "id": "act_8jzo6o2q",
+          "action": "list_select",
+          "params": {
+            "list": "var_6cdzsf",
+            "which": "first",
+            "wrap": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto_8k7h6p9n",
+      "name": "First_food",
+      "enabled": true,
+      "trigger": {
+        "kind": "variable_changed",
+        "params": {
+          "variable": "var_6qtw1uh5",
+          "mode": "any",
+          "value": 0
+        }
+      },
+      "actions": [
+        {
+          "id": "act_8k7k6qaa",
+          "action": "list_select",
+          "params": {
+            "list": "var_6log163d",
+            "which": "first",
+            "wrap": false
+          }
+        }
+      ]
+    }
+  ],
+  "config": [
+    {
+      "key": "wifi.ssid",
+      "label": "Network",
+      "type": "string",
+      "len": 33,
+      "def": "",
+      "secret": false,
+      "store": "nvs",
+      "autoSave": true
+    },
+    {
+      "key": "wifi.pass",
+      "label": "Password",
+      "type": "string",
+      "len": 64,
+      "def": "",
+      "secret": true,
+      "store": "nvs",
+      "autoSave": true
+    }
+  ],
+  "exportOpts": {
+    "uiPrefix": "ui",
+    "includeSketch": true,
+    "includeConfig": true,
+    "includePlatformIO": true,
+    "includeLvConf": true,
+    "bufferLines": 40,
+    "doubleBuffer": true,
+    "useDMA": true,
+    "psramBuffer": false,
+    "esphome": {
+      "homeAssistant": false
+    }
+  },
+  "webSources": [
+    {
+      "id": "web_5s684id",
+      "name": "Gear",
+      "url": "https://blocksitems.com/api/v1/items?namespace=minecraft&search={Find}&limit=24",
+      "method": "GET",
+      "contentType": "application/json",
+      "body": "",
+      "every": 3600,
+      "key": "",
+      "headers": [],
+      "sample": "",
+      "values": [],
+      "rows": {
+        "path": "data",
+        "list": "var_5xlc51s",
+        "fields": {
+          "fld_5xlc69d": "id",
+          "fld_5xlc78n": "full_id",
+          "fld_5xlc829": "namespace",
+          "fld_5xlc9z9": "path",
+          "fld_5xlcav5": "display_name",
+          "fld_5xlcb4y": "translation_key",
+          "fld_5xlccsh": "max_stack_size",
+          "fld_5xlcdh4": "max_damage",
+          "fld_5xujevv": "enchantment_value",
+          "fld_5xukfuk": "rarity"
+        }
+      }
+    },
+    {
+      "id": "web_68ixrzh",
+      "name": "Blocks",
+      "url": "https://blocksitems.com/api/v1/blocks?namespace=minecraft&search={Dig}&hardness_min=0.1&limit=24",
+      "method": "GET",
+      "contentType": "application/json",
+      "body": "",
+      "every": 3600,
+      "key": "",
+      "headers": [],
+      "sample": "",
+      "values": [],
+      "rows": {
+        "path": "data",
+        "list": "var_6cdzsf",
+        "fields": {
+          "fld_6cdztbq": "id",
+          "fld_6cdzupj": "full_id",
+          "fld_6cdzv9n": "namespace",
+          "fld_6cdzwyx": "path",
+          "fld_6cdzxdb": "display_name",
+          "fld_6cdzy1": "translation_key",
+          "fld_6cdzzns": "explosion_resistance",
+          "fld_6cdz10bb": "destroy_speed",
+          "fld_6cng11dn": "requires_correct_tool"
+        }
+      }
+    },
+    {
+      "id": "web_6foh151d",
+      "name": "Food",
+      "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/master/data/pc/1.20/foods.json",
+      "method": "GET",
+      "contentType": "application/json",
+      "body": "",
+      "every": 86400,
+      "key": "",
+      "headers": [],
+      "sample": "",
+      "values": [],
+      "rows": {
+        "path": "",
+        "list": "var_6log163d",
+        "fields": {
+          "fld_6log173c": "id",
+          "fld_6log182p": "name",
+          "fld_6log19yi": "stackSize",
+          "fld_6log1abw": "displayName",
+          "fld_6log1b85": "foodPoints",
+          "fld_6log1crs": "saturation",
+          "fld_6log1dx7": "effectiveQuality",
+          "fld_6log1ejl": "saturationRatio"
+        }
+      }
+    }
+  ],
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
+  }
+}

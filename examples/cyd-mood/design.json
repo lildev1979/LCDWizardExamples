@@ -466,7 +466,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev68",
+              "id": "ev69",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -475,7 +475,7 @@
               }
             },
             {
-              "id": "ev69",
+              "id": "ev70",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -484,7 +484,7 @@
               }
             },
             {
-              "id": "ev70",
+              "id": "ev71",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -493,7 +493,7 @@
               }
             },
             {
-              "id": "ev71",
+              "id": "ev72",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -503,7 +503,7 @@
               }
             },
             {
-              "id": "ev72",
+              "id": "ev73",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -513,7 +513,7 @@
               }
             },
             {
-              "id": "ev73",
+              "id": "ev74",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -570,7 +570,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev74",
+              "id": "ev75",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -579,7 +579,7 @@
               }
             },
             {
-              "id": "ev75",
+              "id": "ev76",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -588,7 +588,7 @@
               }
             },
             {
-              "id": "ev76",
+              "id": "ev77",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -597,7 +597,7 @@
               }
             },
             {
-              "id": "ev77",
+              "id": "ev78",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -607,7 +607,7 @@
               }
             },
             {
-              "id": "ev78",
+              "id": "ev79",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -617,7 +617,7 @@
               }
             },
             {
-              "id": "ev79",
+              "id": "ev80",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -674,7 +674,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev80",
+              "id": "ev81",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -683,7 +683,7 @@
               }
             },
             {
-              "id": "ev81",
+              "id": "ev82",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -692,7 +692,7 @@
               }
             },
             {
-              "id": "ev82",
+              "id": "ev83",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -701,7 +701,7 @@
               }
             },
             {
-              "id": "ev83",
+              "id": "ev84",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -711,7 +711,7 @@
               }
             },
             {
-              "id": "ev84",
+              "id": "ev85",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -721,7 +721,7 @@
               }
             },
             {
-              "id": "ev85",
+              "id": "ev86",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -778,7 +778,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev86",
+              "id": "ev87",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -787,7 +787,7 @@
               }
             },
             {
-              "id": "ev87",
+              "id": "ev88",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -796,7 +796,7 @@
               }
             },
             {
-              "id": "ev88",
+              "id": "ev89",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -805,7 +805,7 @@
               }
             },
             {
-              "id": "ev89",
+              "id": "ev90",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -815,7 +815,7 @@
               }
             },
             {
-              "id": "ev90",
+              "id": "ev91",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -825,7 +825,7 @@
               }
             },
             {
-              "id": "ev91",
+              "id": "ev92",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -882,7 +882,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev92",
+              "id": "ev93",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -891,7 +891,7 @@
               }
             },
             {
-              "id": "ev93",
+              "id": "ev94",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -900,7 +900,7 @@
               }
             },
             {
-              "id": "ev94",
+              "id": "ev95",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -909,7 +909,7 @@
               }
             },
             {
-              "id": "ev95",
+              "id": "ev96",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -919,7 +919,7 @@
               }
             },
             {
-              "id": "ev96",
+              "id": "ev97",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -929,7 +929,7 @@
               }
             },
             {
-              "id": "ev97",
+              "id": "ev98",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -986,7 +986,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev98",
+              "id": "ev99",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -995,7 +995,7 @@
               }
             },
             {
-              "id": "ev99",
+              "id": "ev100",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1004,7 +1004,7 @@
               }
             },
             {
-              "id": "ev100",
+              "id": "ev101",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1013,7 +1013,7 @@
               }
             },
             {
-              "id": "ev101",
+              "id": "ev102",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1023,7 +1023,7 @@
               }
             },
             {
-              "id": "ev102",
+              "id": "ev103",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1033,7 +1033,7 @@
               }
             },
             {
-              "id": "ev103",
+              "id": "ev104",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1090,7 +1090,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev104",
+              "id": "ev105",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1099,7 +1099,7 @@
               }
             },
             {
-              "id": "ev105",
+              "id": "ev106",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1108,7 +1108,7 @@
               }
             },
             {
-              "id": "ev106",
+              "id": "ev107",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1117,7 +1117,7 @@
               }
             },
             {
-              "id": "ev107",
+              "id": "ev108",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1127,7 +1127,7 @@
               }
             },
             {
-              "id": "ev108",
+              "id": "ev109",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1137,7 +1137,7 @@
               }
             },
             {
-              "id": "ev109",
+              "id": "ev110",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1194,7 +1194,7 @@
           "layout": {},
           "events": [
             {
-              "id": "ev110",
+              "id": "ev111",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1203,7 +1203,7 @@
               }
             },
             {
-              "id": "ev111",
+              "id": "ev112",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1212,7 +1212,7 @@
               }
             },
             {
-              "id": "ev112",
+              "id": "ev113",
               "trigger": "CLICKED",
               "action": "digital_write",
               "params": {
@@ -1221,7 +1221,7 @@
               }
             },
             {
-              "id": "ev113",
+              "id": "ev114",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1231,7 +1231,7 @@
               }
             },
             {
-              "id": "ev114",
+              "id": "ev115",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1241,7 +1241,7 @@
               }
             },
             {
-              "id": "ev115",
+              "id": "ev116",
               "trigger": "CLICKED",
               "action": "set_property",
               "params": {
@@ -1325,7 +1325,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd48",
+              "id": "bnd50",
               "source": "variable",
               "variableId": "v_lux",
               "sourceNodeId": "",
@@ -1418,7 +1418,7 @@
           "events": [],
           "bindings": [
             {
-              "id": "bnd49",
+              "id": "bnd51",
               "source": "variable",
               "variableId": "v_lux",
               "sourceNodeId": "",
@@ -1564,6 +1564,10 @@
     "esphome": {
       "homeAssistant": false
     }
+  },
+  "spectrumListen": true,
+  "userCode": {
+    "hooks": false
   },
   "fonts": [],
   "config": [],

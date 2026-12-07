@@ -27,6 +27,7 @@
       "colorDepth": 16,
       "invert": true,
       "rgbOrder": "bgr",
+      "madctlTurn": 2,
       "pins": {
         "sck": 18,
         "mosi": 23,
@@ -174,7 +175,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_shot",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -864,7 +867,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_last",
-                "mode": "expr",
+                "mode": "formula",
                 "expr": "elapsed"
               }
             }
@@ -925,7 +928,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_elapsed",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             }
@@ -1055,29 +1058,31 @@
       },
       "actions": [
         {
-          "id": "act10",
+          "id": "act11",
           "action": "set_variable",
           "params": {
             "variable": "v_elapsed",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "running ? elapsed + 0.1 : elapsed",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         },
         {
-          "id": "act11",
+          "id": "act12",
           "action": "set_variable",
           "params": {
             "variable": "v_good",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "elapsed >= target - 2 && elapsed <= target + 2",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]

@@ -140,7 +140,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_bench",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -1094,7 +1096,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_bench",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -1700,12 +1704,13 @@
           "action": "set_variable",
           "params": {
             "variable": "v_tripped",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "amps > limitHundredths / 100",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]

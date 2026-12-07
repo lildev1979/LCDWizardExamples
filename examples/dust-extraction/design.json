@@ -199,7 +199,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_dust",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -1527,7 +1529,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_saw",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1537,7 +1539,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_planer",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1547,7 +1549,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_sander",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1557,7 +1559,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_lathe",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             }
@@ -1773,29 +1775,31 @@
       },
       "actions": [
         {
-          "id": "act17",
+          "id": "act18",
           "action": "set_variable",
           "params": {
             "variable": "v_fan",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "saw || planer || sander || lathe",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         },
         {
-          "id": "act18",
+          "id": "act19",
           "action": "set_variable",
           "params": {
             "variable": "v_hours",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "extractor ? runHours + 0.000278 : runHours",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]
@@ -1817,16 +1821,17 @@
       },
       "actions": [
         {
-          "id": "act19",
+          "id": "act20",
           "action": "set_variable",
           "params": {
             "variable": "v_service",
-            "mode": "set",
+            "mode": "value",
             "value": 1,
             "text": "",
             "delta": 1,
             "expr": "",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]

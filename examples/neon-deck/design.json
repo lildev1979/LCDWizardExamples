@@ -180,7 +180,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_bg_radio",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -364,7 +366,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_wordmark",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,

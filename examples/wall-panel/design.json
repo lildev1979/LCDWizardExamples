@@ -105,7 +105,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_wall",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -1299,7 +1301,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_living",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1309,7 +1311,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_kitchen",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1319,7 +1321,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_hall",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1329,7 +1331,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_bed",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             }
@@ -1480,12 +1482,13 @@
           "action": "set_variable",
           "params": {
             "variable": "v_anyon",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "living || kitchen || hall || bed",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]

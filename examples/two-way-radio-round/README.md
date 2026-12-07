@@ -18,7 +18,7 @@ Drawn for Waveshare's ESP32-S3-Touch-LCD-1.46 - the 1.46B and 1.46C are one boar
 
 ## Hardware and build
 
-- **Board:** [Waveshare ESP32-S3-Touch-LCD-1.46B](https://lcdwizard.com/boards/waveshare-s3-touch-lcd-146b)
+- **Board:** [Waveshare ESP32-S3-Touch-LCD-1.46B / 1.46C](https://lcdwizard.com/boards/waveshare-s3-touch-lcd-146b)
 - **MCU:** ESP32-S3
 - **Display:** SPD2010 412 x 412, SPD2010 (touch half) touch
 - **Graphics library:** GFX Library for Arduino

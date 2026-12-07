@@ -140,7 +140,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_thermo",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -708,7 +710,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_boost",
-                "mode": "set",
+                "mode": "value",
                 "value": 30
               }
             }
@@ -806,7 +808,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_thermo",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -1294,7 +1298,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_boost",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             }
@@ -1488,12 +1492,13 @@
           "action": "set_variable",
           "params": {
             "variable": "v_heat",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "temperature < setpoint + (boost > 0 ? 2 : 0) - 0.3 ? 1 : (temperature > setpoint + (boost > 0 ? 2 : 0) + 0.2 ? 0 : heating)",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]
@@ -1515,12 +1520,13 @@
           "action": "set_variable",
           "params": {
             "variable": "v_boost",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "boost > 0 ? boost - 1 : 0",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]

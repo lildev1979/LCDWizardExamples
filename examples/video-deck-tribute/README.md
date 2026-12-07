@@ -8,7 +8,7 @@ Smooth video (but not as smooth as Volos) on the Waveshare ESP32-P4 4.3": flash,
 
 ## Hardware and build
 
-- **Board:** [Custom / breadboard wiring](https://lcdwizard.com/boards/waveshare-p4-wifi6-touch-lcd-43)
+- **Board:** [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://lcdwizard.com/boards/waveshare-p4-wifi6-touch-lcd-43)
 - **MCU:** ESP32-P4
 - **Display:** ST7701 (MIPI-DSI) 480 x 800, GT911 touch
 - **Graphics library:** GFX Library for Arduino

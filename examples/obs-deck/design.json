@@ -123,7 +123,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_deck_bg",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -457,6 +459,7 @@
           "params": {
             "mode": "up",
             "duration": 60,
+            "durationVar": "",
             "format": "mss",
             "runs": "variable",
             "runVar": "v_rec",
@@ -532,6 +535,7 @@
           "params": {
             "mode": "up",
             "duration": 60,
+            "durationVar": "",
             "format": "mss",
             "runs": "variable",
             "runVar": "v_live",
@@ -737,7 +741,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             },
             {
@@ -853,7 +858,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             },
             {
@@ -969,7 +975,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             },
             {
@@ -1085,7 +1092,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             },
             {
@@ -1201,7 +1209,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             },
             {
@@ -1837,7 +1846,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             },
             {
@@ -1851,7 +1861,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             },
             {
@@ -1865,7 +1876,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             }
           ],
@@ -2259,7 +2271,8 @@
                 "text": "",
                 "delta": 1,
                 "expr": "",
-                "source": ""
+                "source": "",
+                "from": ""
               }
             }
           ],

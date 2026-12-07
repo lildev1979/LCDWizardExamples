@@ -132,7 +132,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_gauge_fuel",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -202,7 +204,7 @@
           },
           "styles": {
             "main:default": {
-              "lineColor": "#1C3A5E",
+              "arcColor": "#1C3A5E",
               "lineWidth": 2,
               "bgOpa": 0,
               "padTop": 0,
@@ -316,7 +318,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_gauge_pointer",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,

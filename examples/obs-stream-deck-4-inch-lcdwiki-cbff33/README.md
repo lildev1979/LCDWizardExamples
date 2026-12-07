@@ -8,7 +8,7 @@ the OBS StreamDeck redone for a larger screen 4 inch capacitive.
 
 ## Hardware and build
 
-- **Board:** [Custom / breadboard wiring](https://lcdwizard.com/boards/lcdwiki-es3c40p)
+- **Board:** [LCDWIKI 4.0" ESP32-S3 (ES3C40P)](https://lcdwizard.com/boards/lcdwiki-es3c40p)
 - **MCU:** ESP32-S3
 - **Display:** ST7796 / ST7796S 320 x 480, FT6236 / FT6336U touch
 - **Graphics library:** GFX Library for Arduino

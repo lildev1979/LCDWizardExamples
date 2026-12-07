@@ -154,7 +154,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_reflow",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -1227,7 +1229,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_run",
-                "mode": "set",
+                "mode": "value",
                 "value": 1
               }
             },
@@ -1237,7 +1239,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_sec",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1247,7 +1249,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_stage",
-                "mode": "set",
+                "mode": "value",
                 "value": 1
               }
             }
@@ -1308,7 +1310,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_run",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             },
@@ -1318,7 +1320,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_stage",
-                "mode": "set",
+                "mode": "value",
                 "value": 0
               }
             }
@@ -1465,55 +1467,59 @@
       },
       "actions": [
         {
-          "id": "act12",
+          "id": "act13",
           "action": "set_variable",
           "params": {
             "variable": "v_sec",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "running ? seconds + 1 : seconds",
-            "source": ""
-          }
-        },
-        {
-          "id": "act13",
-          "action": "set_variable",
-          "params": {
-            "variable": "v_setpoint",
-            "mode": "expr",
-            "value": 0,
-            "text": "",
-            "delta": 1,
-            "expr": "running ? (seconds < 90 ? map(seconds, 0, 90, 25, 150) : (seconds < 180 ? 150 : (seconds < 240 ? map(seconds, 180, 240, 150, 245) : 0))) : 0",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         },
         {
           "id": "act14",
           "action": "set_variable",
           "params": {
-            "variable": "v_stage",
-            "mode": "expr",
+            "variable": "v_setpoint",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
-            "expr": "running ? (seconds < 90 ? 1 : (seconds < 180 ? 2 : (seconds < 240 ? 3 : 4))) : 0",
-            "source": ""
+            "expr": "running ? (seconds < 90 ? map(seconds, 0, 90, 25, 150) : (seconds < 180 ? 150 : (seconds < 240 ? map(seconds, 180, 240, 150, 245) : 0))) : 0",
+            "source": "",
+            "from": ""
           }
         },
         {
           "id": "act15",
           "action": "set_variable",
           "params": {
+            "variable": "v_stage",
+            "mode": "formula",
+            "value": 0,
+            "text": "",
+            "delta": 1,
+            "expr": "running ? (seconds < 90 ? 1 : (seconds < 180 ? 2 : (seconds < 240 ? 3 : 4))) : 0",
+            "source": "",
+            "from": ""
+          }
+        },
+        {
+          "id": "act16",
+          "action": "set_variable",
+          "params": {
             "variable": "v_heat",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "running && setpoint > 0 && temperature < setpoint - 2",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]
@@ -1532,7 +1538,7 @@
       },
       "actions": [
         {
-          "id": "act16",
+          "id": "act17",
           "action": "digital_write",
           "params": {
             "output": "dio_heat",

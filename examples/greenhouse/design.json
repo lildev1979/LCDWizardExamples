@@ -143,7 +143,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_green",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -749,7 +751,7 @@
               "action": "set_variable",
               "params": {
                 "variable": "v_pump",
-                "mode": "set",
+                "mode": "value",
                 "value": 1
               }
             }
@@ -847,7 +849,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_green",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -1648,16 +1652,17 @@
       },
       "actions": [
         {
-          "id": "act7",
+          "id": "act8",
           "action": "set_variable",
           "params": {
             "variable": "v_pump",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "automatic && lockout == 0 && moisture < target ? 1 : pumping",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]
@@ -1675,7 +1680,7 @@
       },
       "actions": [
         {
-          "id": "act8",
+          "id": "act9",
           "action": "digital_write",
           "params": {
             "output": "dio_pump",
@@ -1683,16 +1688,17 @@
           }
         },
         {
-          "id": "act9",
+          "id": "act10",
           "action": "set_variable",
           "params": {
             "variable": "v_lock",
-            "mode": "expr",
+            "mode": "formula",
             "value": 0,
             "text": "",
             "delta": 1,
             "expr": "lockout > 0 ? lockout - 1 : 0",
-            "source": ""
+            "source": "",
+            "from": ""
           }
         }
       ]

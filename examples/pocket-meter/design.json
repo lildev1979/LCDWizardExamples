@@ -17,7 +17,7 @@
     "psram": true,
     "flashMB": 16,
     "psramMB": 8,
-    "usbCdc": false,
+    "usbCdc": true,
     "display": {
       "driver": "st7789",
       "interface": "par8",
@@ -66,11 +66,13 @@
       "opts": {
         "i2cAddr": "0x15",
         "freqKhz": 400,
-        "sharedI2C": false
+        "sharedI2C": false,
+        "rstLowMs": 200,
+        "cst328Read": "lilygo"
       },
       "swapXY": false,
       "invertX": false,
-      "invertY": false
+      "invertY": true
     },
     "extraSetup": [
       {
@@ -146,7 +148,9 @@
           "hidden": false,
           "locked": false,
           "params": {
+            "srcFrom": "picture",
             "src": "as_px_pocket",
+            "srcFormula": "",
             "pivotX": 0,
             "pivotY": 0,
             "rotation": 0,
@@ -912,11 +916,40 @@
         "ref": "",
         "channel": ""
       },
-      "formula": "temperature - (100 - humidity) / 5",
+      "formula": "",
       "persist": false
     }
   ],
-  "automations": [],
+  "automations": [
+    {
+      "id": "auto_dew",
+      "name": "Work out the dew point",
+      "enabled": true,
+      "trigger": {
+        "kind": "timer",
+        "params": {
+          "intervalMs": 5000,
+          "runAtStart": false
+        }
+      },
+      "actions": [
+        {
+          "id": "act7",
+          "action": "set_variable",
+          "params": {
+            "variable": "v_dew",
+            "mode": "formula",
+            "value": 0,
+            "text": "",
+            "delta": 1,
+            "expr": "temperature - (100 - humidity) / 5",
+            "source": "",
+            "from": ""
+          }
+        }
+      ]
+    }
+  ],
   "exportOpts": {
     "uiPrefix": "ui",
     "includeSketch": true,
